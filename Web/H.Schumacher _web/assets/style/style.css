@@ -37,18 +37,14 @@
 
 body {
   font-family:
-    "Franklin Gothic Book",
-    "Franklin Gothic",
-    "ITC Franklin Gothic",
-    "Inter",
-    Arial,
-    sans-serif;
+    "Franklin Gothic Book", "Franklin Gothic", "ITC Franklin Gothic", "Inter",
+    Arial, sans-serif;
   color: var(--text);
   background: #080f1e;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  user-select: none;
-  -webkit-user-select: none;
+  user-select: auto;
+  -webkit-user-select: auto;
 }
 
 .container {
@@ -158,7 +154,9 @@ a {
   height: 2px;
   background: #fff;
   border-radius: 2px;
-  transition: transform 0.25s, opacity 0.25s;
+  transition:
+    transform 0.25s,
+    opacity 0.25s;
 }
 .burger[aria-expanded="true"] span:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
@@ -265,7 +263,9 @@ a {
   padding: 5px 12px;
   border-radius: 16px;
   cursor: pointer;
-  transition: color 0.2s, background 0.2s;
+  transition:
+    color 0.2s,
+    background 0.2s;
 }
 .lang-switch button:hover {
   color: var(--text);
@@ -446,7 +446,10 @@ a {
   border-radius: 10px;
   font-weight: 700;
   line-height: 1.2;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .btn-primary {
@@ -476,7 +479,7 @@ a {
 
 .stat-card {
   background: rgba(10, 25, 70, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.20);
+  border: 1px solid rgba(255, 255, 255, 0.2);
   padding: 28px;
   border-radius: var(--radius-sm);
   backdrop-filter: blur(12px);
@@ -613,7 +616,9 @@ a {
   color: #fff;
   font-weight: 700;
   font-size: 0.95rem;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -716,7 +721,11 @@ a {
   color: inherit;
   text-decoration: none;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
-  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .competence-column:last-child {
@@ -831,7 +840,9 @@ a {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.35s ease, filter 0.35s ease;
+  transition:
+    transform 0.35s ease,
+    filter 0.35s ease;
 }
 
 .competence-column-image:hover img,
@@ -907,7 +918,9 @@ a {
   background-size: cover;
   filter: blur(4px) saturate(0.95);
   transform: scale(1.025);
-  transition: opacity 0.2s ease, background-image 0.35s ease;
+  transition:
+    opacity 0.2s ease,
+    background-image 0.35s ease;
 }
 
 .competence-feature::after {
@@ -916,7 +929,11 @@ a {
   z-index: 1;
   inset: 0;
   background:
-    radial-gradient(circle at 85% 15%, rgba(38, 153, 211, 0.14), transparent 34%),
+    radial-gradient(
+      circle at 85% 15%,
+      rgba(38, 153, 211, 0.14),
+      transparent 34%
+    ),
     linear-gradient(135deg, rgba(5, 15, 28, 0.38), rgba(4, 13, 24, 0.58));
 }
 
@@ -1009,7 +1026,9 @@ a {
   background: #0d1a2e;
   color: white;
   cursor: pointer;
-  transition: border-color 0.2s, transform 0.2s;
+  transition:
+    border-color 0.2s,
+    transform 0.2s;
 }
 
 .competence-thumb:hover,
@@ -1110,7 +1129,6 @@ a {
 .footer-bottom a:hover {
   color: var(--secondary);
 }
-
 
 /* =========================================================
    REFERENCES PAGE
@@ -1391,7 +1409,7 @@ a {
 }
 
 .ref-close:hover {
-  background: rgba(0, 0, 0, 0.12);
+  background: rgba(60, 60, 60, 0.95);
 }
 
 .ref-close span {

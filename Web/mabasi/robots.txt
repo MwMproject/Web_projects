@@ -1,6 +1,9 @@
 User-agent: *
 Allow: /
-Disallow: *?lightbox=
+Disallow: /*?lightbox=
+Disallow: /commandes/
+Disallow: /includes/
+Disallow: /instagram/
 
 User-agent: PetalBot
 Disallow: /

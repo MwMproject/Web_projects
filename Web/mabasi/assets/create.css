@@ -1,0 +1,127 @@
+/* MABASI — page "Create your print" (configurateur de planches) */
+.cr-intro { text-align: center; }
+.cr-lead { max-width: 640px; margin: -20px auto 26px; font-size: 15px; color: var(--grey); }
+.cr-steps { list-style: none; display: flex; justify-content: center; gap: 28px; padding: 0; margin: 0 0 40px; font: 600 13px "Bai Jamjuree", sans-serif; text-transform: uppercase; flex-wrap: wrap; }
+.cr-steps span, .cr-h span { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--gold); color: #fff; font-size: 12px; margin-right: 6px; }
+
+.cr-app { width: min(1360px, calc(100% - 32px)); display: grid; grid-template-columns: 280px minmax(0, 1fr) 300px; gap: 20px; align-items: start; padding-bottom: 80px; }
+.cr-panel { display: flex; flex-direction: column; gap: 16px; position: sticky; top: 16px; }
+.cr-box { border: 1px solid var(--line); padding: 18px; background: #fff; }
+.cr-h { margin: 0 0 14px; font: 700 15px "Bai Jamjuree", sans-serif; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; }
+
+/* Produits */
+.cr-products { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cr-product { border: 1px solid var(--line); background: #fff; padding: 10px 6px 8px; cursor: pointer; text-align: center; font: 600 12px/1.2 "Bai Jamjuree", sans-serif; transition: border-color .2s, background .2s; }
+.cr-product svg { display: block; margin: 0 auto 6px; width: 40px; height: 40px; }
+.cr-product[aria-checked="true"] { border-color: var(--ink); background: #f7f5ef; box-shadow: inset 0 0 0 1px var(--ink); }
+.cr-product:hover { border-color: var(--gold); }
+.cr-options { margin-top: 14px; display: grid; gap: 12px; font-size: 13px; }
+.cr-options label, .cr-form label { display: grid; gap: 4px; font-size: 12px; font-weight: 600; }
+.cr-options select, .cr-form input:not([type=checkbox]), .cr-form textarea, .cr-props input {
+  width: 100%; border: 1px solid #bbb; padding: 7px 8px; font: 400 14px "Bai Jamjuree", sans-serif; background: #fff; border-radius: 0;
+}
+.cr-options small { color: var(--grey); font-weight: 400; }
+.cr-swatches { display: flex; flex-wrap: wrap; gap: 6px; }
+.cr-swatch { width: 24px; height: 24px; border-radius: 50%; border: 1px solid #999; cursor: pointer; padding: 0; }
+.cr-swatch[aria-checked="true"] { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Dépôt de fichiers */
+.cr-drop { display: grid; justify-items: center; gap: 4px; padding: 22px 12px; border: 2px dashed #bbb; text-align: center; cursor: pointer; transition: border-color .2s, background .2s; font-size: 13px; }
+.cr-drop:hover, .cr-drop.drag { border-color: var(--gold); background: #faf8f2; }
+.cr-drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.cr-drop small { color: var(--grey); font-size: 11px; line-height: 1.4; margin-top: 4px; }
+.cr-drop:focus-within { outline: 2px solid var(--ink); }
+.cr-files { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+.cr-file { display: grid; grid-template-columns: 44px 1fr auto; gap: 8px; align-items: center; font-size: 12px; border: 1px solid var(--line); padding: 6px; }
+.cr-file .thumb { width: 44px; height: 44px; object-fit: contain; background: repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0/10px 10px; }
+.cr-file .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.cr-file .meta { color: var(--grey); }
+.cr-file .tools { display: flex; flex-direction: column; gap: 4px; }
+.cr-file button { border: 1px solid #bbb; background: #fff; font-size: 11px; padding: 3px 6px; cursor: pointer; white-space: nowrap; }
+.cr-file button:hover { border-color: var(--ink); }
+.badge-q { display: inline-block; padding: 1px 5px; font-size: 10px; font-weight: 700; color: #fff; border-radius: 2px; }
+.q-good { background: #2e7d32; } .q-ok { background: #e09b00; } .q-bad { background: #c62828; } .q-vec { background: #455a64; }
+
+/* Plan de travail */
+.cr-stage-wrap { min-width: 0; }
+.cr-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+.cr-side { display: flex; gap: 4px; }
+.cr-side button, .cr-zoom button, .cr-actions button { border: 1px solid #bbb; background: #fff; padding: 6px 12px; cursor: pointer; font: 600 12px "Bai Jamjuree", sans-serif; }
+.cr-side button[aria-selected="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.cr-zoom { display: flex; gap: 4px; }
+.cr-viewport { position: relative; height: min(72vh, 760px); overflow: auto; background: #ececea; border: 1px solid var(--line); outline: none; overscroll-behavior: contain; }
+.cr-viewport:focus-visible { box-shadow: inset 0 0 0 2px var(--gold); }
+.cr-stage { position: relative; margin: 30px auto; transform-origin: 0 0; }
+.cr-mockup { position: absolute; inset: 0; }
+.cr-mockup svg { width: 100%; height: 100%; display: block; }
+.cr-zone { position: absolute; outline: 1px dashed rgba(0,0,0,.45); }
+.cr-zone.sheet {
+  outline: 0; box-shadow: 0 2px 12px rgba(0,0,0,.18);
+  background-color: #fff;
+  background-image:
+    linear-gradient(rgba(0,0,0,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.06) 1px, transparent 1px),
+    linear-gradient(rgba(0,0,0,.14) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,.14) 1px, transparent 1px),
+    repeating-conic-gradient(#f2f2f2 0 25%, #fff 0 50%);
+}
+.cr-zone-label { position: absolute; left: 0; top: -20px; font: 600 11px "Bai Jamjuree", sans-serif; color: #555; white-space: nowrap; }
+.cr-empty { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); margin: 0; padding: 10px 16px; background: rgba(255,255,255,.9); font-weight: 600; pointer-events: none; }
+.cr-status { font-size: 12px; color: var(--grey); padding: 6px 0; min-height: 26px; }
+
+/* Éléments placés */
+.cr-item { position: absolute; cursor: move; touch-action: none; user-select: none; }
+.cr-item img { width: 100%; height: 100%; object-fit: fill; pointer-events: none; -webkit-user-drag: none; }
+.cr-item.out img { opacity: .55; }
+.cr-item.out::after { content: ""; position: absolute; inset: 0; outline: 2px solid #c62828; }
+.cr-item.sel { outline: 1px solid #1e88e5; }
+.cr-item .h { position: absolute; width: 14px; height: 14px; background: #fff; border: 2px solid #1e88e5; border-radius: 50%; display: none; touch-action: none; }
+.cr-item.sel .h { display: block; }
+.cr-item .h-resize { right: -8px; bottom: -8px; cursor: nwse-resize; }
+.cr-item .h-rotate { left: 50%; top: -30px; margin-left: -7px; cursor: grab; }
+.cr-item .h-rotate::after { content: ""; position: absolute; left: 4px; top: 12px; width: 1px; height: 16px; background: #1e88e5; }
+.cr-item .size-tag { position: absolute; left: 0; bottom: -20px; font: 600 10px "Bai Jamjuree", sans-serif; color: #1e88e5; white-space: nowrap; display: none; }
+.cr-item.sel .size-tag { display: block; }
+
+/* Propriétés */
+.cr-props { border: 1px solid var(--line); padding: 12px; margin-top: 8px; background: #fff; }
+.cr-props-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; }
+.cr-props label { display: grid; gap: 3px; font-size: 11px; font-weight: 600; }
+.cr-unit { display: flex; align-items: center; gap: 4px; font-weight: 400; }
+.cr-props input { width: 76px; padding: 5px 6px; }
+.cr-lock { border: 1px solid #bbb; background: #fff; padding: 5px; cursor: pointer; }
+.cr-lock[aria-pressed="false"] { opacity: .4; }
+.cr-actions { margin-top: 10px; }
+.cr-actions .danger { color: #c62828; }
+.cr-actions button:hover, .cr-side button:hover, .cr-zoom button:hover { border-color: var(--ink); }
+.cr-quality { margin: 8px 0 0; font-size: 12px; }
+.cr-sheet-tools { display: flex; gap: 8px; margin-top: 10px; }
+.cr-app:not(.is-sheet) .only-sheet { display: none !important; }
+
+/* Récap */
+.cr-recap { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 0; font-size: 13px; }
+.cr-recap dt { color: var(--grey); }
+.cr-recap dd { margin: 0; font-weight: 600; text-align: right; }
+.cr-warnings { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 6px; font-size: 12px; }
+.cr-warnings li { padding: 7px 9px; background: #fff4e5; border-left: 3px solid #e09b00; }
+.cr-warnings li.err { background: #fdecea; border-color: #c62828; }
+.cr-warnings li.ok { background: #edf7ed; border-color: #2e7d32; }
+.cr-price { margin: 12px 0 0; font-size: 13px; }
+.cr-price strong { font-size: 20px; }
+.cr-form { display: grid; gap: 10px; }
+.cr-sizes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; font-size: 11px; text-align: center; }
+.cr-sizes input { padding: 5px 2px !important; text-align: center; }
+.cr-check { display: flex !important; align-items: flex-start; gap: 8px; font-weight: 400 !important; }
+.cr-send { justify-content: center; text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+.cr-progress { height: 4px; background: #eee; } .cr-progress span { display: block; height: 100%; width: 0; background: var(--gold); transition: width .2s; }
+.cr-msg { margin: 0; font-size: 13px; }
+.cr-msg.ok { color: #2e7d32; font-weight: 600; } .cr-msg.err { color: #c62828; }
+
+@media (max-width: 1150px) {
+  .cr-app { grid-template-columns: 260px minmax(0, 1fr); }
+  .cr-summary { grid-column: 1 / -1; position: static; display: grid; grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 760px) {
+  .cr-app { grid-template-columns: 1fr; }
+  .cr-panel { position: static; }
+  .cr-summary { grid-template-columns: 1fr; }
+  .cr-viewport { height: 62vh; }
+}

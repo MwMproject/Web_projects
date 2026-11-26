@@ -45,26 +45,38 @@ if (heroAnimatedTitle) {
 
       if (elapsed < eraseDuration) {
         const removedCharacters = Math.floor(elapsed / eraseCharacterDuration);
-        heroAnimatedTitle.textContent = source.slice(0, Math.max(source.length - removedCharacters, 0));
+        heroAnimatedTitle.textContent = source.slice(
+          0,
+          Math.max(source.length - removedCharacters, 0),
+        );
       } else if (elapsed < eraseDuration + pauseDuration) {
         heroAnimatedTitle.textContent = "";
       } else if (elapsed < duration) {
         const writingElapsed = elapsed - eraseDuration - pauseDuration;
-        const writtenCharacters = Math.floor(writingElapsed / writeCharacterDuration);
+        const writtenCharacters = Math.floor(
+          writingElapsed / writeCharacterDuration,
+        );
         const settledText = target.slice(0, writtenCharacters);
         const activeCharacter = target[writtenCharacters];
 
         if (!activeCharacter || activeCharacter === " ") {
-          heroAnimatedTitle.textContent = target.slice(0, writtenCharacters + 1);
+          heroAnimatedTitle.textContent = target.slice(
+            0,
+            writtenCharacters + 1,
+          );
         } else {
-          const scrambledCharacter = scrambleCharacters[Math.floor(Math.random() * scrambleCharacters.length)];
+          const scrambledCharacter =
+            scrambleCharacters[
+              Math.floor(Math.random() * scrambleCharacters.length)
+            ];
           heroAnimatedTitle.textContent = `${settledText}${scrambledCharacter}`;
         }
       } else {
         heroAnimatedTitle.textContent = target;
       }
 
-      if (elapsed < duration) animationFrame = window.requestAnimationFrame(render);
+      if (elapsed < duration)
+        animationFrame = window.requestAnimationFrame(render);
     }
 
     animationFrame = window.requestAnimationFrame(render);
@@ -82,14 +94,20 @@ if (heroAnimatedTitle) {
     }, delay);
   }
 
-  function startHeroTitleAnimation(lang = document.documentElement.lang || "fr") {
+  function startHeroTitleAnimation(
+    lang = document.documentElement.lang || "fr",
+  ) {
     window.clearTimeout(changeTimer);
     window.cancelAnimationFrame(animationFrame);
     phraseIndex = 0;
     const phrases = heroPhrases[lang] || heroPhrases.fr;
     heroAnimatedTitle.textContent = phrases[0];
 
-    if (heroTitleAnimationEnabled && !reducedMotion.matches && phrases.length > 1) {
+    if (
+      heroTitleAnimationEnabled &&
+      !reducedMotion.matches &&
+      phrases.length > 1
+    ) {
       scheduleNextPhrase(6000);
     }
   }
@@ -187,36 +205,71 @@ if (revealElements.length) {
 const competenceContent = {
   sanitaire: {
     title: "Sanitaire",
-    description: "Conception et réalisation d’installations sanitaires performantes, de la distribution à la gestion durable de l’eau.",
-    items: ["Distribution et évacuation", "Gestion et revalorisation des eaux météorologiques", "STEP", "Pisciculture"],
+    description:
+      "Conception et réalisation d’installations sanitaires performantes, de la distribution à la gestion durable de l’eau.",
+    items: [
+      "Distribution et évacuation",
+      "Gestion et revalorisation des eaux météorologiques",
+      "STEP",
+      "Pisciculture",
+    ],
     image: "assets/img/competences/competence-sanitaire.webp",
     anchor: "sanitaire",
   },
   piscineAquarium: {
     title: "Piscine – Aquarium",
-    description: "Planification générale des installations aquatiques, du traitement d’eau aux équipements de loisirs et de sécurité.",
-    items: ["Traitement d’eau", "Bassins et fonds mobiles", "Attractions, pataugeoires et spray-parks", "Plongeoirs", "Mise aux normes", "Installations de ventilation"],
+    description:
+      "Planification générale des installations aquatiques, du traitement d’eau aux équipements de loisirs et de sécurité.",
+    items: [
+      "Traitement d’eau",
+      "Bassins et fonds mobiles",
+      "Attractions, pataugeoires et spray-parks",
+      "Plongeoirs",
+      "Mise aux normes",
+      "Installations de ventilation",
+    ],
     image: "assets/img/competences/competence-piscine-aquarium.webp",
     anchor: "piscine-aquarium",
   },
   medical: {
     title: "Médical",
-    description: "Conception et réalisation de réseaux médicaux fiables, avec une attention particulière portée à la sécurité et à la continuité de service.",
-    items: ["Gaz médicaux", "Analyse de risques", "Production et distribution", "Eau ultrapure", "Planification générale", "Stérilisation centrale"],
+    description:
+      "Conception et réalisation de réseaux médicaux fiables, avec une attention particulière portée à la sécurité et à la continuité de service.",
+    items: [
+      "Gaz médicaux",
+      "Analyse de risques",
+      "Production et distribution",
+      "Eau ultrapure",
+      "Planification générale",
+      "Stérilisation centrale",
+    ],
     image: "assets/img/competences/competence-medical.webp",
     anchor: "medical",
   },
   industriel: {
     title: "Industriel",
-    description: "Planification de systèmes de production et de distribution adaptés aux contraintes des environnements industriels.",
-    items: ["Gaz et air comprimé", "Fluides et produits chimiques, zones EX", "Encres d’imprimerie", "Processus de production industrielle"],
+    description:
+      "Planification de systèmes de production et de distribution adaptés aux contraintes des environnements industriels.",
+    items: [
+      "Gaz et air comprimé",
+      "Fluides et produits chimiques, zones EX",
+      "Encres d’imprimerie",
+      "Processus de production industrielle",
+    ],
     image: "assets/img/competences/competence-industriel.webp",
     anchor: "industriel",
   },
   expertise: {
     title: "Expertise",
-    description: "Un accompagnement indépendant pour analyser, sécuriser et évaluer les installations techniques complexes.",
-    items: ["Expertises devant les tribunaux", "Installations sanitaires", "Conception de piscines", "Traitement d’eau de piscine", "Fluides et gaz"],
+    description:
+      "Un accompagnement indépendant pour analyser, sécuriser et évaluer les installations techniques complexes.",
+    items: [
+      "Expertises devant les tribunaux",
+      "Installations sanitaires",
+      "Conception de piscines",
+      "Traitement d’eau de piscine",
+      "Fluides et gaz",
+    ],
     image: "assets/img/competences/competence-expertise.webp",
     anchor: "expertise",
   },
@@ -228,7 +281,12 @@ const competenceDescription = document.getElementById("competenceDescription");
 const competenceList = document.getElementById("competenceList");
 const competenceFeature = document.getElementById("competenceFeature");
 const competenceLink = document.getElementById("competenceLink");
-if (competenceButtons.length && competenceTitle && competenceDescription && competenceList) {
+if (
+  competenceButtons.length &&
+  competenceTitle &&
+  competenceDescription &&
+  competenceList
+) {
   competenceButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const content = competenceContent[button.dataset.competence];
@@ -242,13 +300,18 @@ if (competenceButtons.length && competenceTitle && competenceDescription && comp
 
       competenceTitle.textContent = content.title;
       competenceDescription.textContent = content.description;
-      competenceList.innerHTML = content.items.map((item) => `<li>${item}</li>`).join("");
+      competenceList.innerHTML = content.items
+        .map((item) => `<li>${item}</li>`)
+        .join("");
       if (competenceLink) {
         competenceLink.href = `competences.html#${content.anchor}`;
       }
       if (competenceFeature) {
         const backgroundImage = content.image.replace("assets/", "../");
-        competenceFeature.style.setProperty("--competence-background", `url("${backgroundImage}")`);
+        competenceFeature.style.setProperty(
+          "--competence-background",
+          `url("${backgroundImage}")`,
+        );
       }
     });
   });
@@ -273,8 +336,12 @@ const modalServicesSection = document.getElementById("modalServicesSection");
 const modalServices = document.getElementById("modalServices");
 const gallery = document.getElementById("modalGallery");
 const mainImage = document.getElementById("modalMainImage");
-const suppliedReferenceDetails = Array.isArray(window.REFERENCE_DETAILS) ? window.REFERENCE_DETAILS : [];
-const suppliedReferenceImages = Array.isArray(window.REFERENCE_IMAGES) ? window.REFERENCE_IMAGES : [];
+const suppliedReferenceDetails = Array.isArray(window.REFERENCE_DETAILS)
+  ? window.REFERENCE_DETAILS
+  : [];
+const suppliedReferenceImages = Array.isArray(window.REFERENCE_IMAGES)
+  ? window.REFERENCE_IMAGES
+  : [];
 const referenceProjects = Array.isArray(window.REFERENCE_CATALOG)
   ? window.REFERENCE_CATALOG.map((entry, index) => {
       const suppliedDetails = suppliedReferenceDetails[index] || {};
@@ -285,7 +352,9 @@ const referenceProjects = Array.isArray(window.REFERENCE_CATALOG)
         order: index,
         category: entry.tags[0],
         // Les références publiées utilisent exclusivement les images validées dans 02-Photos.
-        images: Array.isArray(suppliedReferenceImages[index]) ? suppliedReferenceImages[index] : [],
+        images: Array.isArray(suppliedReferenceImages[index])
+          ? suppliedReferenceImages[index]
+          : [],
       };
     })
   : [];
@@ -318,10 +387,14 @@ if (filters.length && referenceProjects.length) {
     }
   });
 
-  const availableFilters = new Set(Array.from(filters, (button) => button.dataset.filter));
+  const availableFilters = new Set(
+    Array.from(filters, (button) => button.dataset.filter),
+  );
 
   const applyReferenceFilters = (selectedFilters, updateUrl = false) => {
-    const activeFilters = selectedFilters.filter((filter) => availableFilters.has(filter));
+    const activeFilters = selectedFilters.filter((filter) =>
+      availableFilters.has(filter),
+    );
     const showAll = !activeFilters.length || activeFilters.includes("all");
     const normalizedFilters = showAll ? ["all"] : activeFilters;
 
@@ -333,7 +406,11 @@ if (filters.length && referenceProjects.length) {
 
     const projects = showAll
       ? referenceProjects
-      : referenceProjects.filter((project) => getProjectTags(project).some((tag) => normalizedFilters.includes(tag)));
+      : referenceProjects.filter((project) =>
+          getProjectTags(project).some((tag) =>
+            normalizedFilters.includes(tag),
+          ),
+        );
     renderReferences(projects);
 
     if (updateUrl) {
@@ -341,7 +418,10 @@ if (filters.length && referenceProjects.length) {
       url.searchParams.delete("filter");
       url.searchParams.delete("filters");
       if (!showAll) {
-        url.searchParams.set(normalizedFilters.length > 1 ? "filters" : "filter", normalizedFilters.join(","));
+        url.searchParams.set(
+          normalizedFilters.length > 1 ? "filters" : "filter",
+          normalizedFilters.join(","),
+        );
       }
       window.history.replaceState({}, "", url);
     }
@@ -365,7 +445,11 @@ if (filters.length && referenceProjects.length) {
       }
 
       const activeFilters = Array.from(filters)
-        .filter((button) => button.classList.contains("active") && button.dataset.filter !== "all")
+        .filter(
+          (button) =>
+            button.classList.contains("active") &&
+            button.dataset.filter !== "all",
+        )
         .map((button) => button.dataset.filter);
       const nextFilters = activeFilters.includes(selectedFilter)
         ? activeFilters.filter((filter) => filter !== selectedFilter)
@@ -398,7 +482,10 @@ function renderReferences(projects) {
       ? `<img src="${image}" alt="${escapeHtml(project.title)}" loading="lazy" />`
       : `<div class="ref-image-placeholder" aria-label="Images à venir"><span>Images à venir</span></div>`;
     const tagMarkup = getProjectTags(project)
-      .map((tag) => `<span class="ref-tag">${escapeHtml(getReferenceTagLabel(tag))}</span>`)
+      .map(
+        (tag) =>
+          `<span class="ref-tag">${escapeHtml(getReferenceTagLabel(tag))}</span>`,
+      )
       .join("");
     card.innerHTML = `
       <div class="ref-img">
@@ -421,11 +508,15 @@ function renderReferences(projects) {
 
 function getReferenceYear(project) {
   const years = String(project.period || "").match(/\b(?:19|20)\d{2}\b/g);
-  return years?.length ? Math.max(...years.map(Number)) : Number.NEGATIVE_INFINITY;
+  return years?.length
+    ? Math.max(...years.map(Number))
+    : Number.NEGATIVE_INFINITY;
 }
 
 function getProjectTags(project) {
-  return Array.isArray(project.tags) && project.tags.length ? project.tags : [project.category];
+  return Array.isArray(project.tags) && project.tags.length
+    ? project.tags
+    : [project.category];
 }
 
 function escapeHtml(value) {
@@ -466,7 +557,9 @@ function openReference(project) {
   setMetaValue("modalClientRow", modalClient, project.client);
   setMetaValue("modalArchitectRow", modalArchitect, project.architect);
   setMetaValue("modalPeriodRow", modalPeriod, project.period);
-  const descriptionParts = String(project.description || "").split(/\n\nPrestations réalisées\s*:\s*/i);
+  const descriptionParts = String(project.description || "").split(
+    /\n\nPrestations réalisées\s*:\s*/i,
+  );
   modalDescription.textContent = descriptionParts[0] || "";
   const servicesText = descriptionParts.slice(1).join("\n\n").trim();
   if (modalServicesSection && modalServices) {
@@ -495,7 +588,9 @@ function openReference(project) {
     thumb.loading = "lazy";
     thumb.addEventListener("click", () => {
       mainImage.src = image;
-      gallery.querySelectorAll("img").forEach((item) => item.classList.toggle("active", item === thumb));
+      gallery
+        .querySelectorAll("img")
+        .forEach((item) => item.classList.toggle("active", item === thumb));
     });
     gallery.appendChild(thumb);
   });
@@ -509,9 +604,12 @@ function closeModal() {
   document.body.style.overflow = "auto";
 }
 
-const requestedProjectId = new URLSearchParams(window.location.search).get("project");
+const requestedProjectId = new URLSearchParams(window.location.search).get(
+  "project",
+);
 if (requestedProjectId && referenceProjects.length) {
-  const requestedProject = referenceProjects.find((project) => project.id === requestedProjectId);
+  const requestedProject = referenceProjects.find(
+    (project) => project.id === requestedProjectId,
+  );
   if (requestedProject) openReference(requestedProject);
 }
-

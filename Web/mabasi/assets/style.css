@@ -1,476 +1,294 @@
-@import url("https://fonts.googleapis.com/css2?family=Anton&family=Bai+Jamjuree:wght@400;600;700&display=swap");
+/* ==========================================================================
+   MABASI — feuille de style principale
+   Reprend le design du site Wix (mabasi.com) : largeur 980 px, Bai Jamjuree,
+   header par-dessus la photo, footer couleur sable.
+   ========================================================================== */
+
+@font-face { font-family: "Bai Jamjuree"; font-weight: 400; font-display: swap; src: url("fonts/bai-jamjuree-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bai Jamjuree"; font-weight: 600; font-display: swap; src: url("fonts/bai-jamjuree-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Bai Jamjuree"; font-weight: 700; font-display: swap; src: url("fonts/bai-jamjuree-latin-700-normal.woff2") format("woff2"); }
+/* Remplaçant libre d'Avenir Light (utilisé dans le texte du footer sur Wix) */
+@font-face { font-family: "Nunito Sans"; font-weight: 300; font-display: swap; src: url("fonts/nunito-sans-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Nunito Sans"; font-weight: 400; font-display: swap; src: url("fonts/nunito-sans-latin-400-normal.woff2") format("woff2"); }
+
 :root {
   --ink: #181818;
-  --sand: #dcd1af;
-  --paper: #fff;
-  --muted: #f4f4f2;
-  --footer: #eee;
+  --grey: #555;
+  --line: #d6d6d6;
+  --sand: #dcd1af;      /* lien actif du menu */
+  --gold: #b1a378;      /* footer, boutons */
+  --gold-dark: #9a8c62;
+  --white: #fff;
   --max: 980px;
+  --header-h: 129px;
+  --title: 700 30px/1.2 "Bai Jamjuree", Arial, sans-serif;
+  --hero-blur: 9px;     /* flou des photos d'en-tête des pages internes (0 = net) */
 }
-* {
-  box-sizing: border-box;
-}
-html {
-  scroll-behavior: smooth;
-}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
   margin: 0;
   color: var(--ink);
   background: #fff;
-  font:
-    400 15px/1.55 Arial,
-    sans-serif;
+  font: 400 15px/1.5 "Bai Jamjuree", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
-a {
-  color: inherit;
-}
-img {
-  display: block;
-  max-width: 100%;
-}
-.skip {
-  position: absolute;
-  left: -9999px;
-}
-.skip:focus {
-  left: 12px;
-  top: 12px;
-  z-index: 100;
-  background: #fff;
-  padding: 10px;
-}
-.site-header {
-  position: relative;
-  height: 194px;
-  background: #000 url("img/banner.png") center/cover no-repeat;
-  color: #fff;
-}
-.header-inner {
-  width: min(var(--max), calc(100% - 32px));
-  height: 100%;
-  margin: auto;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.brand img {
-  width: 129px;
-  height: 129px;
-  object-fit: contain;
-}
-.nav {
-  display: flex;
-  gap: 28px;
-  align-items: center;
-}
-.nav a {
-  font:
-    600 15px "Bai Jamjuree",
-    Arial,
-    sans-serif;
-  text-decoration: none;
-  letter-spacing: 0.02em;
-}
-.nav a:hover,
-.nav a:focus-visible,
-.nav a[aria-current="page"] {
-  color: var(--sand);
-}
-.menu-toggle {
-  display: none;
-  border: 0;
-  background: none;
-  color: #fff;
-  font-size: 30px;
-  padding: 8px;
-}
-main {
-  min-height: 420px;
-}
-.hero-image {
-  height: 500px;
-  background: #222 center/cover no-repeat;
-}
-.page-section {
-  width: min(var(--max), calc(100% - 32px));
-  margin: 0 auto;
-  padding: 64px 0;
-}
-.section-title {
-  margin: 0 0 34px;
-  font:
-    400 30px/1.15 Anton,
-    Impact,
-    sans-serif;
-  letter-spacing: 0.03em;
-}
-.intro-grid {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  gap: 58px;
-  align-items: center;
-}
-.intro-grid img {
-  width: 100%;
-  height: 430px;
-  object-fit: cover;
-}
-.copy p {
-  margin: 0 0 18px;
-}
-.copy .lead {
-  font-size: 18px;
-}
-.services {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-}
-.service-card {
-  position: relative;
-  min-height: 470px;
-  overflow: hidden;
-  background: #111;
-  color: #fff;
-}
-.service-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.5s;
-}
-.service-card:hover img {
-  transform: scale(1.025);
-}
-.service-card .overlay {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 32px 28px;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.88));
-}
-.service-card h2 {
-  font:
-    400 28px Anton,
-    sans-serif;
-  margin: 0 0 8px;
-}
-.service-card p {
-  margin: 0 0 14px;
-}
-.service-card button {
-  border: 1px solid #fff;
-  background: transparent;
-  color: #fff;
-  padding: 9px 15px;
-  cursor: pointer;
-}
-.supply-band {
-  background: #111;
-  color: #fff;
+img { display: block; max-width: 100%; height: auto; }
+[hidden] { display: none !important; }
+a { color: inherit; }
+button { font: inherit; }
+.container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 12px; top: 12px; z-index: 200; background: #fff; padding: 10px; }
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Titres ---------- */
+.title {
+  margin: 0 0 40px;
+  font: var(--title);
+  letter-spacing: 3px;
   text-align: center;
-  padding: 62px 20px;
+  text-transform: uppercase;
 }
-.supply-band h2 {
-  font:
-    400 30px Anton,
-    sans-serif;
-}
-.supply-band img {
-  max-width: 440px;
-  max-height: 150px;
-  margin: 25px auto;
-  object-fit: contain;
-  filter: brightness(0) invert(1);
-}
-.gallery-block {
-  margin-bottom: 64px;
-}
-.gallery-block h2 {
-  font:
-    400 30px Anton,
-    sans-serif;
-}
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-.gallery-grid img {
-  width: 100%;
-  aspect-ratio: 1/1;
-  object-fit: cover;
-}
-.gallery-grid img:nth-child(3n + 2) {
-  aspect-ratio: 1/1;
-}
-.partner-grid,
-.brand-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
-}
-.partner-grid a,
-.brand-grid a {
-  min-height: 145px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #ddd;
-  padding: 22px;
-  background: #fff;
-}
-.partner-grid img,
-.brand-grid img {
-  max-height: 90px;
-  object-fit: contain;
-}
-.supplier-columns {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 45px;
-}
-.supplier-columns section {
-  border-top: 3px solid #181818;
-  padding-top: 18px;
-}
-.supplier-columns h2 {
-  font:
-    400 20px Anton,
-    sans-serif;
-}
-.supplier-columns ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.supplier-columns li {
-  margin: 7px 0;
-}
-.supplier-columns a {
-  text-decoration: none;
-}
-.supplier-columns a:hover {
-  text-decoration: underline;
-}
-.contact-layout {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 48px;
-}
-.contact-layout h3 {
-  font:
-    600 16px "Bai Jamjuree",
-    sans-serif;
-}
-.contact-layout p {
-  margin: 0;
-}
-.contact-layout a {
-  text-decoration: none;
-}
-.legal {
-  max-width: 760px;
-}
-.legal h2,
-.legal h3 {
-  font-family: Anton, sans-serif;
-  font-weight: 400;
-}
-.legal h3 {
-  font-size: 24px;
-  margin-top: 42px;
-}
-.download {
-  display: inline-block;
-  border: 1px solid #181818;
-  padding: 13px 18px;
-  text-decoration: none;
-}
-.download:hover {
-  background: #181818;
-  color: #fff;
-}
-.site-footer {
-  background: var(--footer);
-  padding: 54px 0;
-}
-.footer-inner {
-  width: min(var(--max), calc(100% - 32px));
-  margin: auto;
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr 1fr;
-  gap: 44px;
-}
-.footer-inner p {
-  margin: 0;
-}
-.footer-links {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.footer-social {
-  display: flex;
-  gap: 14px;
-  margin-top: 18px;
-}
-.footer-social img {
-  width: 28px;
-  height: 28px;
-}
-.contact-form {
-  display: grid;
-  gap: 9px;
-}
-.contact-form h2 {
-  font:
-    400 18px Anton,
-    sans-serif;
-  margin: 0 0 5px;
-}
-.contact-form label {
-  font-size: 13px;
-}
-.contact-form input,
-.contact-form textarea {
-  width: 100%;
-  border: 1px solid #aaa;
-  background: transparent;
-  padding: 9px;
-  font: inherit;
-}
-.contact-form button {
-  justify-self: start;
-  border: 1px solid #181818;
-  background: #181818;
-  color: #fff;
-  padding: 9px 18px;
-  cursor: pointer;
-}
-.form-note {
-  font-size: 12px;
-  color: #555;
-}
-.modal {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  display: none;
-  place-items: center;
-  background: rgba(0, 0, 0, 0.83);
-  padding: 20px;
-}
-.modal.open {
-  display: grid;
-}
-.modal-dialog {
-  position: relative;
-  max-width: 760px;
-  width: 100%;
-  background: #fff;
-  padding: 35px;
-}
-.modal-close {
+.title--left { text-align: left; }
+
+/* ---------- Header (par-dessus la photo) ---------- */
+.site-header {
   position: absolute;
-  right: 12px;
-  top: 8px;
-  border: 0;
-  background: none;
-  font-size: 28px;
-  cursor: pointer;
+  inset: 0 0 auto 0;
+  z-index: 50;
+  height: var(--header-h);
+  background: url("img/banner.png") center top / 100% 100% no-repeat;
+  color: #fff;
 }
-.modal h2 {
-  font:
-    400 28px Anton,
-    sans-serif;
+.header-inner { display: flex; align-items: flex-start; justify-content: space-between; height: 100%; }
+.brand { display: block; width: 129px; height: 129px; flex: none; }
+.brand img { width: 100%; height: 100%; }
+.nav { display: flex; gap: 26px; padding-top: 52px; }
+.nav a {
+  font: 700 13px/1 "Bai Jamjuree", Arial, sans-serif;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color .2s;
 }
-.fade {
-  animation: rise 0.55s both;
+.nav a:hover, .nav a:focus-visible, .nav a[aria-current="page"] { color: var(--sand); }
+.nav .nav-cta { border: 1px solid var(--sand); padding: 6px 10px; margin-top: -7px; }
+.menu-toggle { display: none; background: none; border: 0; color: #fff; padding: 10px; margin-top: 36px; cursor: pointer; }
+.menu-toggle span { display: block; width: 26px; height: 2px; background: currentColor; margin: 6px 0; transition: transform .25s, opacity .25s; }
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* Pages sans photo d'en-tête : on réserve la hauteur du header */
+.no-hero main { padding-top: calc(var(--header-h) + 30px); }
+
+/* ---------- Héros ---------- */
+.hero { position: relative; height: 372px; overflow: hidden; background: #333; }
+.hero img {
+  position: absolute; inset: calc(var(--hero-blur) * -3);
+  width: calc(100% + var(--hero-blur) * 6); height: calc(100% + var(--hero-blur) * 6); max-width: none;
+  object-fit: cover; filter: blur(var(--hero-blur));
 }
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-  }
+.hero--home { height: 786px; background: #222; overflow: visible; }
+.hero--home .hero-media { position: absolute; inset: 0; overflow: hidden; background: #222 url("img/home-hero.jpg") center / cover no-repeat; }
+.hero--home video, .hero--home .hero-media img { width: 100%; height: 100%; object-fit: cover; }
+.hero-box {
+  position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: 357px; max-width: calc(100% - 40px);
+  padding: 26px 20px 14px; background: #fff; text-align: center; text-decoration: none;
 }
-@media (max-width: 760px) {
-  .site-header {
-    height: 145px;
-  }
-  .brand img {
-    width: 98px;
-    height: 98px;
-  }
-  .menu-toggle {
-    display: block;
-  }
+.hero-box .title { margin: 0; }
+.hero-box svg { display: block; margin: 8px auto 0; color: var(--gold); }
+
+/* ---------- Sections ---------- */
+.section { padding: 70px 0; }
+.section--tight { padding-top: 50px; }
+
+/* Services (accueil) */
+.services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 0 10px; }
+.service { text-align: center; display: flex; flex-direction: column; }
+.service-img { aspect-ratio: 1 / 1; overflow: hidden; background: #eee; }
+.service-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+.service:hover .service-img img { transform: scale(1.04); }
+.service h2 { margin: 26px 0 10px; font: 700 26px/1.1 "Bai Jamjuree", Arial, sans-serif; text-transform: uppercase; }
+.service p { margin: 0 auto 16px; max-width: 300px; font-size: 15px; line-height: 18px; color: var(--ink); }
+.service .more { margin-top: auto; font: 700 15px/18px "Bai Jamjuree", Arial, sans-serif; text-decoration: none; padding: 6px 0; }
+.service .more:hover { color: var(--gold); }
+
+/* Carrousel "We also supply" */
+.carousel { position: relative; width: min(640px, 100%); margin: 0 auto; }
+.carousel-track { overflow: hidden; }
+.carousel-slides { display: flex; transition: transform .6s ease; }
+.carousel-slide { flex: 0 0 100%; display: flex; align-items: center; justify-content: center; height: 220px; }
+.carousel-slide img { max-width: 472px; max-height: 196px; width: auto; object-fit: contain; }
+.carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); background: none; border: 0; padding: 12px; cursor: pointer; color: var(--ink); }
+.carousel-btn.prev { left: -40px; } .carousel-btn.next { right: -40px; }
+.carousel-dots { display: flex; justify-content: center; gap: 10px; margin-top: 22px; }
+.carousel-dots button { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 50%; background: #bbb; cursor: pointer; }
+.carousel-dots button[aria-current="true"] { background: var(--ink); }
+
+/* Instagram */
+.insta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.insta-item { position: relative; display: block; aspect-ratio: 1 / 1; overflow: hidden; background: #eee; }
+.insta-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.insta-item:hover img { transform: scale(1.05); }
+.insta-item .insta-caption {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 18px;
+  background: rgba(0,0,0,.6); color: #fff; font-size: 13px; line-height: 1.35; text-align: center;
+  opacity: 0; transition: opacity .3s; overflow: hidden;
+}
+.insta-item:hover .insta-caption, .insta-item:focus-visible .insta-caption { opacity: 1; }
+.insta-item .badge { position: absolute; top: 10px; right: 10px; color: #fff; filter: drop-shadow(0 0 3px rgba(0,0,0,.5)); }
+.insta-actions { text-align: center; margin-top: 30px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  border: 1px solid var(--ink); background: transparent; color: var(--ink);
+  padding: 11px 26px; font: 600 13px/1 "Bai Jamjuree", Arial, sans-serif; letter-spacing: .5px;
+  text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background .2s, color .2s;
+}
+.btn:hover { background: var(--ink); color: #fff; }
+.btn--gold { background: var(--gold); border-color: var(--gold); color: #fff; text-transform: none; font-size: 13px; padding: 18px 22px; }
+.btn--gold:hover { background: var(--gold-dark); border-color: var(--gold-dark); }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+
+/* ---------- Galeries ---------- */
+.gallery-section { padding: 60px 0 30px; }
+.gallery-head { display: flex; align-items: center; justify-content: center; gap: 14px; margin-bottom: 34px; }
+.gallery-head .title { margin: 0; font-size: 22px; }
+.info { position: relative; display: inline-flex; }
+.info button { width: 18px; height: 18px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; font: 700 11px/18px Georgia, serif; cursor: pointer; padding: 0; }
+.info .tip {
+  position: absolute; left: 50%; top: 28px; transform: translateX(-50%); z-index: 5;
+  width: 280px; padding: 14px 16px; background: #fff; box-shadow: 0 6px 24px rgba(0,0,0,.15);
+  font-size: 13px; line-height: 1.45; text-align: left; display: none;
+}
+.info:hover .tip, .info:focus-within .tip { display: block; }
+.gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.gallery-grid button { border: 0; padding: 0; background: #eee; cursor: zoom-in; aspect-ratio: 1 / 1; overflow: hidden; }
+.gallery-grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s, opacity .3s; }
+.gallery-grid button:hover img { transform: scale(1.04); }
+
+/* Lightbox */
+.lightbox { position: fixed; inset: 0; z-index: 300; display: none; align-items: center; justify-content: center; background: rgba(255,255,255,.97); }
+.lightbox.open { display: flex; }
+.lightbox img { max-width: calc(100% - 140px); max-height: calc(100% - 80px); object-fit: contain; }
+.lightbox button { position: absolute; background: none; border: 0; cursor: pointer; color: var(--ink); padding: 14px; }
+.lightbox .lb-close { top: 10px; right: 14px; }
+.lightbox .lb-prev { left: 10px; top: 50%; transform: translateY(-50%); }
+.lightbox .lb-next { right: 10px; top: 50%; transform: translateY(-50%); }
+.lightbox .lb-count { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; font-size: 13px; color: var(--grey); }
+
+/* ---------- Suppliers ---------- */
+.brand-grid { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid #999; border-left: 1px solid #999; width: min(988px, 100%); margin: 0 auto; }
+.brand-grid a { display: flex; align-items: center; justify-content: center; height: 300px; padding: 40px; border-right: 1px solid #999; border-bottom: 1px solid #999; }
+.brand-grid img { max-width: 70%; max-height: 120px; object-fit: contain; transition: transform .3s; }
+.brand-grid a:hover img { transform: scale(1.05); }
+.supplier-block { border-top: 1px solid var(--line); padding: 34px 0 30px; text-align: center; }
+.supplier-block:last-child { border-bottom: 1px solid var(--line); }
+.supplier-block h3 { margin: 0 0 24px; font: 700 13px "Bai Jamjuree", Arial, sans-serif; text-transform: uppercase; letter-spacing: .5px; }
+.supplier-block ul { list-style: none; margin: 0 auto; padding: 0; width: min(var(--max), 100%); columns: 3; column-gap: 40px; font-size: 13px; line-height: 1.6; }
+.supplier-block li { break-inside: avoid; }
+
+/* ---------- Partners ---------- */
+.partner-list { display: flex; flex-direction: column; align-items: center; gap: 56px; padding-bottom: 40px; }
+.partner-list a { display: block; width: min(540px, 90%); }
+.partner-list img { width: 100%; max-height: 130px; object-fit: contain; transition: opacity .2s; }
+.partner-list a:hover img { opacity: .75; }
+
+/* ---------- About ---------- */
+.about { display: grid; grid-template-columns: 310px 1fr; column-gap: 72px; align-items: start; }
+.about .title { grid-column: 1 / -1; margin-bottom: 30px; }
+.about .copy { font-size: 13px; line-height: 1.45; text-align: justify; }
+.about .copy p { margin: 0 0 16px; }
+.about img { width: 100%; aspect-ratio: 610 / 475; object-fit: cover; }
+
+/* ---------- Contact ---------- */
+.contact-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; font-size: 13px; padding: 0 28px; }
+.contact-cols h3 { margin: 0 0 22px; font: 700 13px "Bai Jamjuree", Arial, sans-serif; }
+.contact-cols p { margin: 0; line-height: 1.75; }
+.contact-cols a { text-decoration: none; }
+.contact-cols a[href^="mailto"] { text-decoration: underline; }
+.hours { display: grid; grid-template-columns: auto 1fr; column-gap: 22px; line-height: 1.75; }
+.social { display: flex; gap: 12px; margin-top: 26px; padding: 0 28px; }
+.social a { display: inline-flex; }
+
+/* ---------- Pages légales ---------- */
+.legal { max-width: 760px; margin: 0 auto; font-size: 15px; }
+.legal h2 { font: 700 20px "Bai Jamjuree", Arial, sans-serif; margin: 38px 0 12px; }
+.legal-center { text-align: center; padding: 50px 0 80px; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--gold); color: #fff; padding: 74px 0 70px; }
+.footer-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; padding: 0 20px; }
+.footer-about { font: 300 13px/1.55 "Avenir Next", Avenir, "Nunito Sans", Arial, sans-serif; }
+.footer-about p { margin: 0 0 14px; max-width: 220px; }
+.footer-links { display: flex; flex-direction: column; font-size: 13px; line-height: 30px; }
+.footer-links a { text-decoration: none; width: fit-content; }
+.footer-links a:hover { text-decoration: underline; }
+.footer-social { display: flex; gap: 16px; margin-top: 42px; }
+.footer-social a { color: #fff; }
+
+/* Formulaire de contact (footer) */
+.contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 26px; align-content: start; max-width: 460px; }
+.contact-form h2 { grid-column: 1 / -1; margin: 0 0 4px; font: 700 13px "Bai Jamjuree", Arial, sans-serif; }
+.contact-form .full { grid-column: 1 / -1; }
+.contact-form label { display: block; font-size: 12px; }
+.contact-form input, .contact-form textarea {
+  width: 100%; margin-top: 4px; padding: 6px 0;
+  border: 0; border-bottom: 1px solid #fff; background: transparent; color: #fff; font: 400 14px "Bai Jamjuree", Arial, sans-serif;
+  border-radius: 0; outline: none;
+}
+.contact-form textarea { height: 34px; resize: vertical; }
+.contact-form input:focus, .contact-form textarea:focus { border-bottom-width: 2px; }
+.contact-form button { grid-column: 1 / -1; justify-self: start; width: 150px; height: 40px; border: 0; background: #fff; color: var(--gold); cursor: pointer; font-size: 13px; transition: background .2s, color .2s; }
+.contact-form button:hover { background: var(--ink); color: #fff; }
+.form-status { grid-column: 1 / -1; font-size: 13px; min-height: 1em; margin: 0; }
+.hp { position: absolute !important; left: -9999px !important; }
+
+/* ---------- Animations d'apparition ---------- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1000px) {
+  .nav { gap: 18px; }
+  .carousel-btn.prev { left: 0; } .carousel-btn.next { right: 0; }
+}
+@media (max-width: 860px) {
+  :root { --header-h: 90px; }
+  .brand { width: 90px; height: 90px; }
+  .menu-toggle { display: block; margin-top: 18px; }
   .nav {
-    position: absolute;
-    z-index: 20;
+    position: absolute; top: var(--header-h); left: 0; right: 0;
+    flex-direction: column; gap: 0; padding: 10px 24px 20px; background: #111;
     display: none;
-    left: 0;
-    right: 0;
-    top: 145px;
-    background: #111;
-    padding: 22px 24px;
-    flex-direction: column;
-    align-items: flex-start;
   }
-  .nav.open {
-    display: flex;
-  }
-  .hero-image {
-    height: 360px;
-  }
-  .intro-grid,
-  .contact-layout,
-  .footer-inner {
-    grid-template-columns: 1fr;
-  }
-  .services {
-    grid-template-columns: 1fr;
-  }
-  .service-card {
-    min-height: 420px;
-  }
-  .gallery-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .partner-grid,
-  .brand-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .supplier-columns {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  .page-section {
-    padding: 46px 0;
-  }
-  .footer-inner {
-    gap: 30px;
-  }
+  .nav.open { display: flex; }
+  .nav a { padding: 14px 0; font-size: 15px; border-bottom: 1px solid #2a2a2a; }
+  .nav .nav-cta { border: 0; border-bottom: 1px solid #2a2a2a; padding: 14px 0; margin: 0; color: var(--sand); }
+  .hero--home { height: 560px; }
+  .hero { height: 260px; }
+  .services { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
+  .insta-grid, .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+  .about { grid-template-columns: 1fr; gap: 30px; }
+  .contact-cols { grid-template-columns: 1fr; gap: 26px; }
+  .footer-inner { grid-template-columns: 1fr; gap: 44px; }
+  .supplier-block ul { columns: 2; }
 }
-@media (max-width: 480px) {
-  .hero-image {
-    height: 280px;
-  }
-  .gallery-grid,
-  .partner-grid,
-  .brand-grid,
-  .supplier-columns {
-    grid-template-columns: 1fr;
-  }
-  .section-title {
-    font-size: 27px;
-  }
-  .service-card {
-    min-height: 370px;
-  }
+@media (max-width: 520px) {
+  .title { font-size: 24px; letter-spacing: 2px; }
+  .hero--home { height: 440px; }
+  .services { grid-template-columns: 1fr; padding: 0 20px; }
+  .insta-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .brand-grid { grid-template-columns: 1fr; }
+  .brand-grid a { height: 200px; }
+  .supplier-block ul { columns: 1; }
+  .contact-form { grid-template-columns: 1fr; }
+  .lightbox img { max-width: calc(100% - 20px); }
+  .lightbox .lb-prev, .lightbox .lb-next { top: auto; bottom: 4px; transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  * {
-    scroll-behavior: auto !important;
-    animation: none !important;
-    transition: none !important;
-  }
+  * { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+  .reveal { opacity: 1; transform: none; }
 }

@@ -23,7 +23,8 @@ if (contactForm) {
       submitButton.disabled = false;
       status.textContent = "";
     } catch (_error) {
-      status.textContent = "Le formulaire est momentanément indisponible. Vous pouvez nous écrire à h2o@hschumacher.ch.";
+      status.textContent =
+        "Le formulaire est momentanément indisponible. Vous pouvez nous écrire à h2o@hschumacher.ch.";
     }
   }
 

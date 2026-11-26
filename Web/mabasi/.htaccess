@@ -1,7 +1,79 @@
-Options -MultiViews
+# ===========================================================================
+#  MABASI — configuration Apache (Infomaniak)
+# ===========================================================================
+Options -MultiViews -Indexes
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+AddDefaultCharset UTF-8
+
+<IfModule mod_rewrite.c>
 RewriteEngine On
+
+# --- 1. Forcer HTTPS --------------------------------------------------------
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# --- 2. Domaine principal : www.mabasi.com ----------------------------------
+# mabasi.ch, www.mabasi.ch et mabasi.com redirigent vers https://www.mabasi.com
+# (pour passer sur mabasi.ch : remplacer les deux "www.mabasi.com" ci-dessous,
+#  ainsi que dans sitemap.xml, robots.txt et les balises canonical)
+RewriteCond %{HTTP_HOST} ^(www\.)?mabasi\.(ch|com)$ [NC]
+RewriteCond %{HTTP_HOST} !^www\.mabasi\.com$ [NC]
+RewriteRule ^ https://www.mabasi.com%{REQUEST_URI} [L,R=301]
+
+# --- 3. Dossiers privés : jamais accessibles depuis le web ------------------
+RewriteRule ^(_sources|includes|commandes|instagram/data|outils)(/|$) - [F,L]
+RewriteRule (^|/)\.(?!well-known) - [F,L]
+RewriteRule \.(md|bat|ps1|py|log|json)$ - [F,L,NC]
+
+# --- 4. Anciennes adresses Wix -> nouvelles pages (301 = Google suit) -----
+RewriteRule ^services-4(\.html)?/?$ /galleries.html [R=301,L,NC]
+RewriteRule ^copy-of-galleries(\.html)?/?$ /suppliers.html [R=301,L,NC]
+RewriteRule ^copy-of-suppliers(\.html)?/?$ /partners.html [R=301,L,NC]
+RewriteRule ^about-us(\.html)?/?$ /about.html [R=301,L,NC]
+RewriteRule ^copy-of-about(\.html)?/?$ /terms.html [R=301,L,NC]
+RewriteRule ^copy-of-terms-conditions(\.html)?/?$ /privacy.html [R=301,L,NC]
+RewriteRule ^(galerie|galeries|gallery)/?$ /galleries.html [R=301,L,NC]
+RewriteRule ^(creer|create-your-print)/?$ /create.html [R=301,L,NC]
+
+# --- 5. Adresses sans .html (mabasi.com/about -> about.html) ---------------
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(.+?)/?$ $1.html [L]
-DirectoryIndex index.html
+</IfModule>
+
+# --- Cache navigateur --------------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault "access plus 1 hour"
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType image/jpeg "access plus 6 months"
+  ExpiresByType image/png "access plus 6 months"
+  ExpiresByType image/webp "access plus 6 months"
+  ExpiresByType image/svg+xml "access plus 6 months"
+  ExpiresByType video/mp4 "access plus 6 months"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType application/pdf "access plus 1 month"
+</IfModule>
+
+# --- Compression -------------------------------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml application/javascript text/javascript application/json image/svg+xml application/xml
+</IfModule>
+
+# --- En-têtes de sécurité ----------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+  Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+</IfModule>
+
+AddType font/woff2 .woff2
+AddType video/mp4 .mp4

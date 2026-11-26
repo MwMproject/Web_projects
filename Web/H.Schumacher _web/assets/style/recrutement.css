@@ -59,7 +59,9 @@ body.page-recrutement main {
   font-size: 0.9rem;
   border-radius: 10px;
   text-decoration: none;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
 }
 .email-btn:hover {
   background: var(--primary-hover);

@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="assets/img/Logo_HS.png" type="image/png" />
     <title>Contact — H. Schumacher ingénieurs conseils SA</title>
     <meta
       name="description"
@@ -11,22 +12,43 @@
     <link rel="canonical" href="https://www.hschumacher.ch/contact.html" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fr_CH" />
-    <meta property="og:site_name" content="H. Schumacher ingénieurs conseils SA" />
-    <meta property="og:title" content="Contact — H. Schumacher ingénieurs conseils SA" />
-    <meta property="og:description" content="Contactez H. Schumacher ingénieurs conseils SA : nos bureaux à Savigny, Vernier, Fribourg, et notre partenaire Kannewischer Group à Cham." />
+    <meta
+      property="og:site_name"
+      content="H. Schumacher ingénieurs conseils SA"
+    />
+    <meta
+      property="og:title"
+      content="Contact — H. Schumacher ingénieurs conseils SA"
+    />
+    <meta
+      property="og:description"
+      content="Contactez H. Schumacher ingénieurs conseils SA : nos bureaux à Savigny, Vernier, Fribourg, et notre partenaire Kannewischer Group à Cham."
+    />
     <meta property="og:url" content="https://www.hschumacher.ch/contact.html" />
-    <meta property="og:image" content="https://www.hschumacher.ch/assets/img/AQUATIS.webp" />
+    <meta
+      property="og:image"
+      content="https://www.hschumacher.ch/assets/img/AQUATIS.webp"
+    />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Contact — H. Schumacher ingénieurs conseils SA" />
-    <meta name="twitter:description" content="Contactez H. Schumacher ingénieurs conseils SA : nos bureaux à Savigny, Vernier, Fribourg, et notre partenaire Kannewischer Group à Cham." />
-    <meta name="twitter:image" content="https://www.hschumacher.ch/assets/img/AQUATIS.webp" />
+    <meta
+      name="twitter:title"
+      content="Contact — H. Schumacher ingénieurs conseils SA"
+    />
+    <meta
+      name="twitter:description"
+      content="Contactez H. Schumacher ingénieurs conseils SA : nos bureaux à Savigny, Vernier, Fribourg, et notre partenaire Kannewischer Group à Cham."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.hschumacher.ch/assets/img/AQUATIS.webp"
+    />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="assets/style/style.css?v=18" />
+    <link rel="stylesheet" href="assets/style/style.css?v=25" />
     <link rel="stylesheet" href="assets/style/contact.css?v=5" />
   </head>
   <body class="page-contact">
@@ -46,12 +68,32 @@
           <nav class="nav" id="nav">
             <ul class="nav-list">
               <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
-              <li><a href="competences.html" data-i18n="nav.prestation">Compétences</a></li>
-              <li><a href="references.html" data-i18n="nav.references">Références</a></li>
+              <li>
+                <a href="competences.html" data-i18n="nav.prestation"
+                  >Compétences</a
+                >
+              </li>
+              <li>
+                <a href="references.html" data-i18n="nav.references"
+                  >Références</a
+                >
+              </li>
               <li><a href="bureau.html" data-i18n="nav.bureau">Bureau</a></li>
-              <li><a href="actualites.html" data-i18n="nav.actualites">Actualités</a></li>
-              <li><a href="recrutement.html" data-i18n="nav.recrutement">Recrutement</a></li>
-              <li><a href="contact.html" class="active" data-i18n="nav.contact">Contact</a></li>
+              <li>
+                <a href="actualites.html" data-i18n="nav.actualites"
+                  >Actualités</a
+                >
+              </li>
+              <li>
+                <a href="recrutement.html" data-i18n="nav.recrutement"
+                  >Recrutement</a
+                >
+              </li>
+              <li>
+                <a href="contact.html" class="active" data-i18n="nav.contact"
+                  >Contact</a
+                >
+              </li>
             </ul>
             <div class="lang-switch">
               <button data-lang="fr" onclick="setLang('fr')">FR</button>
@@ -74,46 +116,101 @@
       </header>
 
       <main class="contact-page">
-
         <!-- FORMULAIRE -->
         <section class="section">
           <div class="container">
             <div class="contact-header">
               <h1>Contact</h1>
-              <p>Vous avez un projet ou une question technique ? Notre équipe vous répond dans les meilleurs délais.</p>
+              <p>
+                Vous avez un projet ou une question technique ? Notre équipe
+                vous répond dans les meilleurs délais.
+              </p>
             </div>
             <div class="contact-form-wrap">
               <form action="contact.php" method="post" class="contact-form">
                 <input type="hidden" name="csrf_token" value="" />
                 <div class="form-honeypot" aria-hidden="true">
                   <label for="contact-website">Ne pas remplir ce champ</label>
-                  <input id="contact-website" type="text" name="website" tabindex="-1" autocomplete="off" />
+                  <input
+                    id="contact-website"
+                    type="text"
+                    name="website"
+                    tabindex="-1"
+                    autocomplete="off"
+                  />
                 </div>
                 <div class="form-row">
                   <label class="form-field">
                     <span>Nom</span>
-                    <input type="text" name="nom" placeholder="Nom" autocomplete="name" maxlength="120" required />
+                    <input
+                      type="text"
+                      name="nom"
+                      placeholder="Nom"
+                      autocomplete="name"
+                      maxlength="120"
+                      required
+                    />
                   </label>
                   <label class="form-field">
                     <span>Email</span>
-                    <input type="email" name="email" placeholder="Email" autocomplete="email" maxlength="254" required />
+                    <input
+                      type="email"
+                      name="email"
+                      placeholder="Email"
+                      autocomplete="email"
+                      maxlength="254"
+                      required
+                    />
                   </label>
                 </div>
                 <label class="form-field">
                   <span>Société</span>
-                  <input type="text" name="societe" placeholder="Société" autocomplete="organization" maxlength="160" />
+                  <input
+                    type="text"
+                    name="societe"
+                    placeholder="Société"
+                    autocomplete="organization"
+                    maxlength="160"
+                  />
                 </label>
                 <div class="form-checkbox">
-                  <label><input type="checkbox" name="technique[]" value="sanitaire" /> Technique sanitaire</label>
-                  <label><input type="checkbox" name="technique[]" value="gaz" /> Gaz médicaux</label>
-                  <label><input type="checkbox" name="technique[]" value="piscine" /> Technique piscine</label>
+                  <label
+                    ><input
+                      type="checkbox"
+                      name="technique[]"
+                      value="sanitaire"
+                    />
+                    Technique sanitaire</label
+                  >
+                  <label
+                    ><input type="checkbox" name="technique[]" value="gaz" />
+                    Gaz médicaux</label
+                  >
+                  <label
+                    ><input
+                      type="checkbox"
+                      name="technique[]"
+                      value="piscine"
+                    />
+                    Technique piscine</label
+                  >
                 </div>
                 <label class="form-field">
                   <span>Votre message</span>
-                  <textarea name="message" placeholder="Votre message" minlength="10" maxlength="5000" required></textarea>
+                  <textarea
+                    name="message"
+                    placeholder="Votre message"
+                    minlength="10"
+                    maxlength="5000"
+                    required
+                  ></textarea>
                 </label>
                 <button type="submit" class="btn btn-primary">Envoyer</button>
-                <p class="form-security-status" role="status" aria-live="polite"></p>
+                <p
+                  class="form-security-status"
+                  role="status"
+                  aria-live="polite"
+                ></p>
               </form>
             </div>
           </div>
@@ -127,19 +224,25 @@
               <h2>Nos bureaux</h2>
             </div>
             <div class="offices-grid">
-
               <div class="office-card reveal">
                 <div class="office-map">
                   <iframe
                     src="https://maps.google.com/maps?q=Chemin+du+Publoz+11,+1073+Savigny,+Suisse&output=embed"
-                    width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy">
+                    width="100%"
+                    height="220"
+                    style="border: 0"
+                    allowfullscreen=""
+                    loading="lazy"
+                  >
                   </iframe>
                 </div>
                 <div class="office-info">
                   <h3>H. Schumacher ingénieurs conseils SA</h3>
                   <p>Chemin du Publoz 11 &nbsp;1073 Savigny</p>
                   <p><a href="tel:+41216443777">+41 21 644 37 77</a></p>
-                  <p><a href="mailto:h2o@hschumacher.ch">h2o@hschumacher.ch</a></p>
+                  <p>
+                    <a href="mailto:h2o@hschumacher.ch">h2o@hschumacher.ch</a>
+                  </p>
                 </div>
               </div>
 
@@ -147,14 +250,21 @@
                 <div class="office-map">
                   <iframe
                     src="https://maps.google.com/maps?q=Avenue+du+Lignon+41,+1219+Le+Lignon,+Suisse&output=embed"
-                    width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy">
+                    width="100%"
+                    height="220"
+                    style="border: 0"
+                    allowfullscreen=""
+                    loading="lazy"
+                  >
                   </iframe>
                 </div>
                 <div class="office-info">
                   <h3>H. Schumacher Vernier Sàrl</h3>
                   <p>Avenue du Lignon 41 &nbsp;1219 Le Lignon</p>
                   <p><a href="tel:+41223001313">+41 22 300 13 13</a></p>
-                  <p><a href="mailto:h2o@hschumacher.ch">h2o@hschumacher.ch</a></p>
+                  <p>
+                    <a href="mailto:h2o@hschumacher.ch">h2o@hschumacher.ch</a>
+                  </p>
                 </div>
               </div>
 
@@ -162,14 +272,21 @@
                 <div class="office-map">
                   <iframe
                     src="https://maps.google.com/maps?q=Rue+de+Champ+Riond+3,+1609+St-Martin+FR,+Suisse&output=embed"
-                    width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy">
+                    width="100%"
+                    height="220"
+                    style="border: 0"
+                    allowfullscreen=""
+                    loading="lazy"
+                  >
                   </iframe>
                 </div>
                 <div class="office-info">
                   <h3>H. Schumacher FR Sàrl</h3>
                   <p>Rue de Champ Riond 3 &nbsp;1609 St-Martin FR</p>
                   <p><a href="tel:+41264224344">+41 26 422 43 44</a></p>
-                  <p><a href="mailto:h2o@hschumacher.ch">h2o@hschumacher.ch</a></p>
+                  <p>
+                    <a href="mailto:h2o@hschumacher.ch">h2o@hschumacher.ch</a>
+                  </p>
                 </div>
               </div>
 
@@ -177,21 +294,28 @@
                 <div class="office-map">
                   <iframe
                     src="https://maps.google.com/maps?q=Gewerbestrasse+5,+6330+Cham,+Suisse&output=embed"
-                    width="100%" height="220" style="border:0;" allowfullscreen="" loading="lazy">
+                    width="100%"
+                    height="220"
+                    style="border: 0"
+                    allowfullscreen=""
+                    loading="lazy"
+                  >
                   </iframe>
                 </div>
                 <div class="office-info">
                   <h3>Kannewischer Group</h3>
                   <p>Gewerbestrasse 5 &nbsp;6330 Cham</p>
                   <p><a href="tel:+41417253051">+41 41 725 30 51</a></p>
-                  <p><a href="mailto:info@kannewischer.ch">info@kannewischer.ch</a></p>
+                  <p>
+                    <a href="mailto:info@kannewischer.ch"
+                      >info@kannewischer.ch</a
+                    >
+                  </p>
                 </div>
               </div>
-
             </div>
           </div>
         </section>
-
       </main>
 
       <!-- FOOTER -->
@@ -236,23 +360,46 @@
           <div class="footer-column">
             <h3 data-i18n="footer.nav.title">Navigation</h3>
             <ul class="footer-links">
-              <li><a href="competences.html" data-i18n="nav.prestation">Compétences</a></li>
-              <li><a href="references.html" data-i18n="nav.references">Références</a></li>
-              <li><a href="actualites.html" data-i18n="nav.actualites">Actualités</a></li>
-              <li><a href="contact.html" data-i18n="nav.contact">Contact</a></li>
+              <li>
+                <a href="competences.html" data-i18n="nav.prestation"
+                  >Compétences</a
+                >
+              </li>
+              <li>
+                <a href="references.html" data-i18n="nav.references"
+                  >Références</a
+                >
+              </li>
+              <li>
+                <a href="actualites.html" data-i18n="nav.actualites"
+                  >Actualités</a
+                >
+              </li>
+              <li>
+                <a href="contact.html" data-i18n="nav.contact">Contact</a>
+              </li>
             </ul>
           </div>
         </div>
 
         <div class="container footer-swiss-made">
-          <img class="footer-swiss-made-flag" src="assets/img/swiss-made-icon.svg" alt="" aria-hidden="true" />
+          <img
+            class="footer-swiss-made-flag"
+            src="assets/img/swiss-made-icon.svg"
+            alt=""
+            aria-hidden="true"
+          />
           <span>Swiss made</span>
         </div>
         <div class="container footer-bottom">
           <p>
-            <span data-i18n="footer.bottom">© 2026 H. Schumacher — Tous droits réservés</span>
+            <span data-i18n="footer.bottom"
+              >© 2026 H. Schumacher — Tous droits réservés</span
+            >
             - <span data-i18n="footer.createdBy">site créé par</span>
-            <a href="https://mwm-project.ch/" target="_blank" rel="noopener">MwM Project</a>
+            <a href="https://mwm-project.ch/" target="_blank" rel="noopener"
+              >MwM Project</a
+            >
           </p>
         </div>
       </footer>
@@ -260,8 +407,8 @@
       <button id="toTop" class="to-top" aria-label="Remonter en haut">↑</button>
     </div>
 
-    <script src="assets/script/translations.js?v=6"></script>
-    <script src="assets/script/script.js"></script>
+    <script src="assets/script/translations.js?v=7"></script>
+    <script src="assets/script/script.js?v=14"></script>
     <script src="assets/script/contact-form.js?v=1"></script>
     <script src="assets/script/bubbles.js?v=2"></script>
   </body>

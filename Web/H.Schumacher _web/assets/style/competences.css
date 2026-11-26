@@ -65,7 +65,11 @@
   position: absolute;
   inset: 0 0 auto;
   height: 3px;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0.28), transparent 70%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.28),
+    transparent 70%
+  );
 }
 
 .competence-detail:hover {
@@ -175,7 +179,9 @@
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 10px;
   background: rgba(3, 10, 19, 0.72);
-  transition: border-color 0.2s ease, background 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
 }
 
 .competence-accordion:hover,
@@ -326,7 +332,10 @@
   font-size: 0.88rem;
   font-weight: 700;
   line-height: 1.2;
-  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .competence-references-link:hover {
