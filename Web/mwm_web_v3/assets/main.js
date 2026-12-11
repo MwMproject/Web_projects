@@ -8,7 +8,9 @@ if (contactForm) {
   const startedField = document.getElementById("form_started");
   if (startedField) startedField.value = Math.floor(Date.now() / 1000);
 
-  const requestedOffer = new URLSearchParams(window.location.search).get("offer");
+  const requestedOffer = new URLSearchParams(window.location.search).get(
+    "offer",
+  );
   const offerField = document.getElementById("offer");
   if (requestedOffer && offerField) {
     const match = [...offerField.options].find(
@@ -126,7 +128,9 @@ tabBtns.forEach((btn) => {
     const filter = btn.dataset.filter;
 
     projectCards.forEach((card) => {
-      if (filter === "all" || card.dataset.category === filter) {
+      // « Tout » = projets clients et concepts ; les mini-jeux restent dans l'onglet Labo
+      const showInAll = filter === "all" && card.dataset.category !== "game";
+      if (showInAll || card.dataset.category === filter) {
         card.classList.remove("hidden");
         card.style.animation = "fadeInUp 0.5s var(--ease-out) both";
       } else {

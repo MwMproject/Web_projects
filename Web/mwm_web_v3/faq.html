@@ -5,13 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-290MTYK7XM"></script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-290MTYK7XM"
+    ></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
 
-      gtag('config', 'G-290MTYK7XM');
+      gtag("config", "G-290MTYK7XM");
     </script>
     <title>
       FAQ – Questions fréquentes sur la création de sites web | MwM Project
@@ -90,9 +95,17 @@
           <a href="portfolio.html" class="nav-link">Portfolio</a>
           <a href="a-propos.html" class="nav-link">À propos</a>
           <a href="faq.html" class="nav-link active-page">FAQ</a>
+          <a href="blog/index.html" class="nav-link">Blog</a>
           <a href="contact.html" class="nav-link nav-cta">Contact</a>
         </nav>
-        <div class="theme-toggle" id="themeToggle" role="button" tabindex="0" aria-label="Changer de thème" aria-pressed="false">
+        <div
+          class="theme-toggle"
+          id="themeToggle"
+          role="button"
+          tabindex="0"
+          aria-label="Changer de thème"
+          aria-pressed="false"
+        >
           <div class="toggle-circle"></div>
         </div>
         <button id="burger-btn" class="burger" aria-label="Menu">
@@ -106,6 +119,7 @@
         <a href="portfolio.html">Portfolio</a>
         <a href="a-propos.html">À propos</a>
         <a href="faq.html">FAQ</a>
+        <a href="blog/index.html">Blog</a>
         <a href="contact.html">Contact</a>
       </nav>
     </header>
@@ -202,20 +216,79 @@
             <div class="faq-item reveal-el">
               <button class="faq-question">
                 <span
-                  >Quelle est la différence avec un site à 500 ou 1500
-                  CHF ?</span
+                  >Quelle est la différence avec un site à 500 ou 1500 CHF
+                  ?</span
                 >
                 <span class="faq-icon">+</span>
               </button>
               <div class="faq-answer">
                 <div class="faq-answer-inner">
-                  Un site à prix unique est souvent livré "fini" mais figé :
-                  une fois en ligne, toute modification, mise à jour SEO ou
-                  problème technique reste à votre charge. Avec mon offre en
-                  abonnement, l'hébergement, le nom de domaine, la sécurité et
-                  un forfait de modifications mensuelles sont inclus en
-                  continu — votre site reste vivant et à jour sans facture
-                  surprise.
+                  Un site à prix unique est souvent livré "fini" mais figé : une
+                  fois en ligne, toute modification, mise à jour SEO ou problème
+                  technique reste à votre charge. Avec mon offre en abonnement,
+                  l'hébergement, le nom de domaine, la sécurité et un forfait de
+                  modifications mensuelles sont inclus en continu — votre site
+                  reste vivant et à jour sans facture surprise.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal-el">
+              <button class="faq-question">
+                <span>À qui appartient le nom de domaine ?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Pendant les 24 mois, le nom de domaine et l'hébergement sont
+                  inclus dans l'abonnement et gérés par MwM Project. À la fin du
+                  contrat, ils vous sont transférés sur votre propre compte
+                  Infomaniak : vous en devenez titulaire, et leurs frais annuels
+                  sont dès lors à votre charge.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal-el">
+              <button class="faq-question">
+                <span>Que se passe-t-il à la fin des 24 mois ?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Le nom de domaine et l'hébergement passent à votre nom, sur
+                  votre compte Infomaniak. Pour la suite, vous pouvez garder MwM
+                  Project pour la maintenance et les modifications de votre
+                  site, avec un abonnement à 49&nbsp;CHF/mois, ou gérer votre
+                  site de manière autonome. Nous faisons le point ensemble avant
+                  l'échéance.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal-el">
+              <button class="faq-question">
+                <span>Puis-je arrêter avant la fin des 24 mois ?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  Oui. Les mensualités restantes jusqu'au terme des 24 mois sont
+                  alors dues. Les conditions exactes figurent dans le devis,
+                  avant toute signature.
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item reveal-el">
+              <button class="faq-question">
+                <span>Les prix incluent-ils la TVA ?</span>
+                <span class="faq-icon">+</span>
+              </button>
+              <div class="faq-answer">
+                <div class="faq-answer-inner">
+                  MwM Project n'est pas assujetti à la TVA pour le moment : les
+                  prix affichés sont ceux que vous payez, sans TVA en plus.
                 </div>
               </div>
             </div>
@@ -241,7 +314,8 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <p class="footer-text">
-          © <span id="year"></span> MwM Project — Vos solutions digitales.
+          © <span id="year"></span> MwM Project — Vos solutions digitales. ·
+          <a href="mentions-legales.html">Mentions légales</a>
         </p>
         <div class="footer-links">
           <a
@@ -283,6 +357,7 @@
           <a href="portfolio.html">Portfolio</a>
           <a href="a-propos.html">À propos</a>
           <a href="faq.html">FAQ</a>
+          <a href="blog/index.html">Blog</a>
           <a href="contact.html">Contact</a>
         </div>
       </div>
@@ -339,6 +414,38 @@
             "acceptedAnswer": {
               "@type": "Answer",
               "text": "Un site à prix unique est souvent livré \"fini\" mais figé : une fois en ligne, toute modification, mise à jour SEO ou problème technique reste à votre charge. Avec mon offre en abonnement, l'hébergement, le nom de domaine, la sécurité et un forfait de modifications mensuelles sont inclus en continu — votre site reste vivant et à jour sans facture surprise."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "À qui appartient le nom de domaine ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Pendant les 24 mois, le nom de domaine et l'hébergement sont inclus dans l'abonnement et gérés par MwM Project. À la fin du contrat, ils vous sont transférés sur votre propre compte Infomaniak : vous en devenez titulaire, et leurs frais annuels sont dès lors à votre charge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Que se passe-t-il à la fin des 24 mois ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Le nom de domaine et l'hébergement passent à votre nom, sur votre compte Infomaniak. Pour la suite, vous pouvez garder MwM Project pour la maintenance et les modifications de votre site, avec un abonnement à 49 CHF/mois, ou gérer votre site de manière autonome. Nous faisons le point ensemble avant l'échéance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Puis-je arrêter avant la fin des 24 mois ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui. Les mensualités restantes jusqu'au terme des 24 mois sont alors dues. Les conditions exactes figurent dans le devis, avant toute signature."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Les prix incluent-ils la TVA ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "MwM Project n'est pas assujetti à la TVA pour le moment : les prix affichés sont ceux que vous payez, sans TVA en plus."
             }
           }
         ]

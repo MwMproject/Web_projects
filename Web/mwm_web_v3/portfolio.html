@@ -5,13 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-290MTYK7XM"></script>
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=G-290MTYK7XM"
+    ></script>
     <script>
       window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
 
-      gtag('config', 'G-290MTYK7XM');
+      gtag("config", "G-290MTYK7XM");
     </script>
     <title>
       Portfolio – Projets web réalisés en Suisse romande | MwM Project
@@ -90,9 +95,17 @@
           <a href="portfolio.html" class="nav-link active-page">Portfolio</a>
           <a href="a-propos.html" class="nav-link">À propos</a>
           <a href="faq.html" class="nav-link">FAQ</a>
+          <a href="blog/index.html" class="nav-link">Blog</a>
           <a href="contact.html" class="nav-link nav-cta">Contact</a>
         </nav>
-        <div class="theme-toggle" id="themeToggle" role="button" tabindex="0" aria-label="Changer de thème" aria-pressed="false">
+        <div
+          class="theme-toggle"
+          id="themeToggle"
+          role="button"
+          tabindex="0"
+          aria-label="Changer de thème"
+          aria-pressed="false"
+        >
           <div class="toggle-circle"></div>
         </div>
         <button id="burger-btn" class="burger" aria-label="Menu">
@@ -106,6 +119,7 @@
         <a href="portfolio.html">Portfolio</a>
         <a href="a-propos.html">À propos</a>
         <a href="faq.html">FAQ</a>
+        <a href="blog/index.html">Blog</a>
         <a href="contact.html">Contact</a>
       </nav>
     </header>
@@ -114,10 +128,11 @@
       <section class="page-hero">
         <div class="container">
           <h1 class="page-hero-title reveal-el">
-            Nos <span class="accent">réalisations</span>
+            Mes <span class="accent">réalisations</span>
           </h1>
           <p class="page-hero-subtitle reveal-el">
-            Une sélection de projets clients, concepts et démonstrations techniques.
+            Une sélection de projets clients, concepts et démonstrations
+            techniques.
           </p>
         </div>
       </section>
@@ -133,12 +148,12 @@
             <button class="tab-btn" data-filter="vitrine">
               Concepts vitrines
             </button>
-            <button class="tab-btn" data-filter="app">App</button>
-            <button class="tab-btn" data-filter="game">Mini-jeux</button>
+            <button class="tab-btn" data-filter="game">Labo · mini-jeux</button>
           </div>
 
           <div class="portfolio-grid" id="portfolio-grid">
             <!-- === EN LIGNE === -->
+
             <article class="project-card reveal-el" data-category="online">
               <div
                 class="project-thumb"
@@ -146,26 +161,27 @@
                 role="button"
                 aria-label="Agrandir l'aperçu du projet"
                 style="
-                  background-image: url(&quot;assets/img/projet5_mwm.webp&quot;);
-                  background-size: contain;
+                  background-image: url(&quot;assets/img/projet8_hschumacher.webp&quot;);
+                  background-size: cover;
                   background-repeat: no-repeat;
-                  background-position: center;
+                  background-position: center top;
                   background-color: var(--bg);
                 "
-                data-img="assets/img/projet5_mwm.webp"
-                data-link="https://mwm-project.ch"
+                data-img="assets/img/projet8_hschumacher.webp"
+                data-link="https://www.hschumacher.ch/"
               >
                 <span class="project-status online">En ligne</span>
               </div>
               <div class="project-body">
-                <h3>MwM Project — Portfolio</h3>
+                <h3>H. Schumacher ingénieurs conseils SA</h3>
                 <p>
-                  Ce site même ! Studio digital basé en Suisse romande, conçu et
-                  développé sur mesure pour présenter mes services, offres et
-                  réalisations.
+                  Site trilingue (FR / DE / EN) pour un bureau d'ingénieurs en
+                  technique sanitaire, piscines et gaz médicaux : compétences,
+                  références, actualités et recrutement.
                 </p>
                 <div class="project-tags">
                   <span class="tag">HTML / CSS / JS</span
+                  ><span class="tag">Multilingue</span
                   ><span class="tag">SEO</span>
                 </div>
               </div>
@@ -254,7 +270,72 @@
               <div class="project-body">
                 <h3>NP Auto-école</h3>
                 <p>
-                  Site web sur mesure pour une auto-école suisse avec design premium, SEO optimisé et réservation simplifiée.
+                  Site web sur mesure pour une auto-école suisse avec design
+                  premium, SEO optimisé et réservation simplifiée.
+                </p>
+                <div class="project-tags">
+                  <span class="tag">HTML / CSS / JS</span
+                  ><span class="tag">SEO</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-el" data-category="online">
+              <div
+                class="project-thumb"
+                tabindex="0"
+                role="button"
+                aria-label="Agrandir l'aperçu du projet"
+                style="
+                  background-image: url(&quot;assets/img/projet9_hibouetoile.webp&quot;);
+                  background-size: cover;
+                  background-repeat: no-repeat;
+                  background-position: center top;
+                  background-color: var(--bg);
+                "
+                data-img="assets/img/projet9_hibouetoile.webp"
+                data-link="https://www.hibou-etoile.com/"
+              >
+                <span class="project-status online">En ligne</span>
+              </div>
+              <div class="project-body">
+                <h3>L'Hibou Étoilé — Chalets en Valais</h3>
+                <p>
+                  Site vitrine pour la location de deux chalets à Morgins et
+                  Troistorrents : galeries photos, liens de réservation Booking
+                  et Abritel, avis voyageurs mis en avant.
+                </p>
+                <div class="project-tags">
+                  <span class="tag">Site vitrine</span
+                  ><span class="tag">Tourisme</span><span class="tag">SEO</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="project-card reveal-el" data-category="online">
+              <div
+                class="project-thumb"
+                tabindex="0"
+                role="button"
+                aria-label="Agrandir l'aperçu du projet"
+                style="
+                  background-image: url(&quot;assets/img/projet5_mwm.webp&quot;);
+                  background-size: contain;
+                  background-repeat: no-repeat;
+                  background-position: center;
+                  background-color: var(--bg);
+                "
+                data-img="assets/img/projet5_mwm.webp"
+                data-link="https://mwm-project.ch"
+              >
+                <span class="project-status online">En ligne</span>
+              </div>
+              <div class="project-body">
+                <h3>MwM Project — Portfolio</h3>
+                <p>
+                  Ce site même ! Studio digital basé en Suisse romande, conçu et
+                  développé sur mesure pour présenter mes services, offres et
+                  réalisations.
                 </p>
                 <div class="project-tags">
                   <span class="tag">HTML / CSS / JS</span
@@ -345,7 +426,7 @@
             </article>
 
             <!-- === GAMES === -->
-            <article class="project-card reveal-el" data-category="game">
+            <article class="project-card reveal-el hidden" data-category="game">
               <div
                 class="project-thumb"
                 tabindex="0"
@@ -372,7 +453,7 @@
               </div>
             </article>
 
-            <article class="project-card reveal-el" data-category="game">
+            <article class="project-card reveal-el hidden" data-category="game">
               <div
                 class="project-thumb"
                 tabindex="0"
@@ -397,7 +478,7 @@
               </div>
             </article>
 
-            <article class="project-card reveal-el" data-category="game">
+            <article class="project-card reveal-el hidden" data-category="game">
               <div
                 class="project-thumb"
                 tabindex="0"
@@ -425,16 +506,42 @@
           </div>
         </div>
       </section>
-      <section class="section section-cta"><div class="container"><h2 class="reveal-el">Votre projet pourrait être le prochain</h2><p class="reveal-el">Présentez-moi votre activité et le résultat que vous souhaitez obtenir.</p><a href="contact.html" class="btn btn-primary reveal-el">Discuter de mon projet →</a></div></section>
+      <section class="section section-cta">
+        <div class="container">
+          <h2 class="reveal-el">Votre projet pourrait être le prochain</h2>
+          <p class="reveal-el">
+            Présentez-moi votre activité et le résultat que vous souhaitez
+            obtenir.
+          </p>
+          <a href="contact.html" class="btn btn-primary reveal-el"
+            >Discuter de mon projet →</a
+          >
+        </div>
+      </section>
     </main>
 
     <!-- ZOOM OVERLAY -->
-    <div id="zoomOverlay" class="zoom-overlay" role="dialog" aria-modal="true" aria-label="Aperçu du projet">
+    <div
+      id="zoomOverlay"
+      class="zoom-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Aperçu du projet"
+    >
       <div class="zoom-content">
-        <button class="zoom-close" id="zoomClose" type="button" aria-label="Fermer l'aperçu">×</button>
+        <button
+          class="zoom-close"
+          id="zoomClose"
+          type="button"
+          aria-label="Fermer l'aperçu"
+        >
+          ×
+        </button>
         <img id="zoomImage" src="" alt="Aperçu du projet" />
         <div class="zoom-btn-link">
-          <a id="zoomLink" href="#" target="_blank" rel="noopener noreferrer">Voir le projet →</a>
+          <a id="zoomLink" href="#" target="_blank" rel="noopener noreferrer"
+            >Voir le projet →</a
+          >
         </div>
       </div>
     </div>
@@ -442,7 +549,8 @@
     <footer class="site-footer">
       <div class="container footer-inner">
         <p class="footer-text">
-          © <span id="year"></span> MwM Project — Vos solutions digitales.
+          © <span id="year"></span> MwM Project — Vos solutions digitales. ·
+          <a href="mentions-legales.html">Mentions légales</a>
         </p>
         <div class="footer-links">
           <a
@@ -484,6 +592,7 @@
           <a href="portfolio.html">Portfolio</a>
           <a href="a-propos.html">À propos</a>
           <a href="faq.html">FAQ</a>
+          <a href="blog/index.html">Blog</a>
           <a href="contact.html">Contact</a>
         </div>
       </div>
