@@ -1097,6 +1097,11 @@ main section[tabindex="-1"]:focus { outline: none; }
 @media (max-width: 780px) {
   .header-phone { display: none; }
 
+  /* Bouton retour en haut plus petit et marge sous le footer,
+     pour qu'il ne recouvre plus le texte tout en bas de la page */
+  .back-to-top { right: 16px; bottom: 16px; width: 44px; height: 44px; }
+  .site-footer { padding-bottom: 84px; }
+
 
   .watermark-logo {
     width: 100vw;
