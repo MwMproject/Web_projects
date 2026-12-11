@@ -24,10 +24,11 @@
 <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon/favicon-192x192.png">
 <link rel="apple-touch-icon" href="assets/img/favicon/favicon-180x180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Bebas+Neue&family=Bitter:wght@700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=20261024">
+<!-- Polices hébergées sur le site (plus de requête vers Google Fonts).
+     Préchargement des deux polices visibles dès l'arrivée sur la page. -->
+<link rel="preload" href="assets/fonts/bebas-neue-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css?v=20261211k">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -36,7 +37,7 @@
   "url": "https://pranagym.ch/",
   "image": "https://pranagym.ch/assets/img/photos/DSC_0216.jpg",
   "telephone": "+41774415676",
-  "priceRange": "CHF 75–1300",
+  "priceRange": "CHF 75–1500",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Rue des Champs Lovats 15",
@@ -71,12 +72,12 @@
 </head>
 <body>
 
-<img src="assets/img/logo/prana-gym-logo.png" alt="" class="watermark-logo">
+<img src="assets/img/logo/prana-gym-logo-720.webp" alt="" class="watermark-logo" width="720" height="720" fetchpriority="low" decoding="async">
 
 <header class="site-header" id="top">
   <div class="container header-inner">
     <a href="#accueil" class="logo">
-      <img src="assets/img/logo/prana-gym-logo.png" alt="Prana Gym Yverdon">
+      <img src="assets/img/logo/prana-gym-logo-200.webp" alt="Prana Gym Yverdon" width="200" height="200">
     </a>
 
     <nav class="main-nav" id="main-nav" aria-label="Navigation principale">
@@ -87,6 +88,7 @@
         <li><a href="#coachs" class="nav-link">Coachs</a></li>
         <li><a href="#horaires" class="nav-link">Horaires</a></li>
         <li><a href="#partenaires" class="nav-link">Partenaires</a></li>
+        <li><a href="#faq" class="nav-link">FAQ</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
     </nav>
@@ -104,13 +106,17 @@
 <main>
 
   <!-- HERO -->
-  <section id="accueil" class="hero">
+  <section id="accueil" tabindex="-1" class="hero">
     <div class="hero-media">
-      <video autoplay muted loop playsinline preload="metadata" poster="assets/img/photos/DSC_0216.jpg" aria-hidden="true">
-        <source src="assets/video/prana_hero.webm" type="video/webm">
-        <source src="assets/video/prana_hero.mp4" type="video/mp4">
+      <!-- Vidéo verticale réservée au mobile : les sources ne sont chargées par
+           main.js que si l'écran est étroit, sans « réduire les animations »
+           ni économie de données. Sinon (et sans JS), la photo s'affiche. -->
+      <video class="hero-video" muted loop playsinline preload="none" width="540" height="828" aria-hidden="true"
+             data-poster="assets/video/prana_hero-mobile-poster.webp">
+        <source data-src="assets/video/prana_hero-mobile.webm" type="video/webm">
+        <source data-src="assets/video/prana_hero-mobile.mp4" type="video/mp4">
       </video>
-      <img class="hero-fallback" src="assets/img/photos/DSC_0216.jpg" alt="Boxeur de Muay Thaï, poings bandés, Prana Gym Yverdon">
+      <img class="hero-fallback" src="assets/img/photos/DSC_0216-1600.webp" srcset="assets/img/photos/DSC_0216-960.webp 960w, assets/img/photos/DSC_0216-1600.webp 1600w, assets/img/photos/DSC_0216-2560.webp 2560w" sizes="100vw" width="1600" height="1067" fetchpriority="high" alt="Boxeur de Muay Thaï, poings bandés, Prana Gym Yverdon">
     </div>
     <div class="hero-overlay"></div>
     <div class="container hero-content">
@@ -144,7 +150,7 @@
   </section>
 
   <!-- COURS -->
-  <section id="cours" class="section">
+  <section id="cours" tabindex="-1" class="section">
     <div class="container">
       <p class="section-eyebrow">Nos cours</p>
       <h2 class="section-title">Découvrez nos cours</h2>
@@ -152,43 +158,43 @@
 
       <div class="card-grid">
         <article class="card">
-          <img src="assets/img/icons/muay_thai.png" alt="" class="card-icon" loading="lazy" decoding="async">
+          <img src="assets/img/icons/muay_thai.webp" alt="" class="card-icon" width="240" height="240" loading="lazy" decoding="async">
           <h3>Muay thaï<small class="card-level">Tous niveaux</small></h3>
           <p>Apprenez les techniques du Muay Thaï, développez votre cardio et progressez à votre rythme dans une ambiance respectueuse.</p>
         </article>
         <article class="card">
-          <img src="assets/img/icons/bjj_mma.png" alt="" class="card-icon" loading="lazy" decoding="async">
+          <img src="assets/img/icons/bjj_mma.webp" alt="" class="card-icon" width="240" height="240" loading="lazy" decoding="async">
           <h3>Brazilian Jiu-Jitsu / MMA<small class="card-level">Tous niveaux</small></h3>
           <p>Découvrez les techniques du BJJ et du MMA à votre rythme dans une ambiance respectueuse.</p>
         </article>
         <article class="card">
-          <img src="assets/img/icons/running.png" alt="" class="card-icon" loading="lazy" decoding="async">
+          <img src="assets/img/icons/running.webp" alt="" class="card-icon" width="240" height="240" loading="lazy" decoding="async">
           <h3>Running</h3>
           <p>Améliorez votre endurance et votre technique de course, du premier kilomètre à la préparation d'un trail.</p>
           <p class="card-contact">Coach André : <a href="tel:+41791976010">+41&nbsp;79&nbsp;197&nbsp;60&nbsp;10</a></p>
         </article>
         <article class="card">
-          <img src="assets/img/icons/trx.png" alt="" class="card-icon" loading="lazy" decoding="async">
+          <img src="assets/img/icons/trx.webp" alt="" class="card-icon" width="240" height="240" loading="lazy" decoding="async">
           <h3>TRX</h3>
           <p>Travaillez force, gainage, mobilité et endurance au poids du corps grâce aux sangles de suspension.</p>
         </article>
         <article class="card">
-          <img src="assets/img/icons/kids.png" alt="" class="card-icon" loading="lazy" decoding="async">
+          <img src="assets/img/icons/kids.webp" alt="" class="card-icon" width="240" height="240" loading="lazy" decoding="async">
           <h3>Muay thaï Kids</h3>
           <p>Un cadre sûr et ludique pour se dépenser, apprendre le respect et développer confiance et maîtrise de soi.</p>
         </article>
         <article class="card">
-          <img src="assets/img/icons/renforcement_fitness.png" alt="" class="card-icon" loading="lazy" decoding="async">
+          <img src="assets/img/icons/renforcement_fitness.webp" alt="" class="card-icon" width="240" height="240" loading="lazy" decoding="async">
           <h3>Renforcement / fitness</h3>
           <p>Renforcez tout votre corps avec des séances accessibles, variées et adaptées à votre niveau comme à vos objectifs.</p>
         </article>
         <article class="card">
-          <img src="assets/img/icons/competition.png" alt="" class="card-icon" loading="lazy" decoding="async">
+          <img src="assets/img/icons/competition.webp" alt="" class="card-icon" width="240" height="240" loading="lazy" decoding="async">
           <h3>Compétition</h3>
           <p>Préparez-vous avec rigueur dans un espace équipé d'un ring de 5 × 5 m et d'un encadrement dédié.</p>
         </article>
         <article class="card">
-          <img src="assets/img/icons/cours_prives.png" alt="" class="card-icon" loading="lazy" decoding="async">
+          <img src="assets/img/icons/cours_prives.webp" alt="" class="card-icon" width="240" height="240" loading="lazy" decoding="async">
           <h3>Cours privés</h3>
           <p>Profitez d'un suivi individuel construit autour de vos besoins, de votre niveau et de vos objectifs.</p>
         </article>
@@ -197,7 +203,7 @@
   </section>
 
   <!-- TARIFS -->
-  <section id="tarifs" class="section section-alt">
+  <section id="tarifs" tabindex="-1" class="section section-alt">
     <div class="container">
       <p class="section-eyebrow">Tarifs</p>
       <h2 class="section-title">Nos tarifs</h2>
@@ -234,7 +240,7 @@
             <h4>Full access</h4>
             <p>Accès à tous les cours sauf cours spéciaux, et accès libre à la salle en dehors des créneaux de cours.</p>
             <p class="price">
-              <span class="amount" data-mois="CHF 120" data-annee="CHF 1300">CHF 120</span>
+              <span class="amount" data-mois="CHF 140" data-annee="CHF 1500">CHF 140</span>
               <span class="unit" data-mois="par mois" data-annee="par année">par mois</span>
             </p>
           </div>
@@ -276,14 +282,14 @@
   </section>
 
   <!-- COACHS -->
-  <section id="coachs" class="section">
+  <section id="coachs" tabindex="-1" class="section">
     <div class="container">
       <p class="section-eyebrow">L'équipe</p>
       <h2 class="section-title">Découvrez nos coachs</h2>
 
       <div class="coach-grid">
         <article class="coach-card">
-          <img src="assets/img/coachs/coach-1.jpg" alt="Fabrice Lesquereux" class="coach-photo" loading="lazy" decoding="async">
+          <img src="assets/img/coachs/coach-1-400.webp" srcset="assets/img/coachs/coach-1-400.webp 400w, assets/img/coachs/coach-1-800.webp 800w" sizes="(max-width: 780px) calc(100vw - 48px), (max-width: 900px) calc(50vw - 36px), 360px" width="400" height="400" alt="Fabrice Lesquereux" class="coach-photo" loading="lazy" decoding="async">
           <div class="coach-body">
             <h3>Fabrice Lesquereux</h3>
             <p class="coach-role">Coach de Muay thaï</p>
@@ -291,7 +297,7 @@
           </div>
         </article>
         <article class="coach-card">
-          <img src="assets/img/coachs/coach-2.jpg" alt="Leonardo Diamantini" class="coach-photo" loading="lazy" decoding="async">
+          <img src="assets/img/coachs/coach-2-400.webp" srcset="assets/img/coachs/coach-2-400.webp 400w, assets/img/coachs/coach-2-800.webp 800w" sizes="(max-width: 780px) calc(100vw - 48px), (max-width: 900px) calc(50vw - 36px), 360px" width="400" height="400" alt="Leonardo Diamantini" class="coach-photo" loading="lazy" decoding="async">
           <div class="coach-body">
             <h3>Leonardo Diamantini</h3>
             <p class="coach-role">Coach fitness et Muay thaï</p>
@@ -299,7 +305,7 @@
           </div>
         </article>
         <article class="coach-card">
-          <img src="assets/img/coachs/coach-3.jpg" alt="Rosine Zosso" class="coach-photo" loading="lazy" decoding="async">
+          <img src="assets/img/coachs/coach-3-400.webp" srcset="assets/img/coachs/coach-3-400.webp 400w, assets/img/coachs/coach-3-800.webp 800w" sizes="(max-width: 780px) calc(100vw - 48px), (max-width: 900px) calc(50vw - 36px), 360px" width="400" height="400" alt="Rosine Zosso" class="coach-photo" loading="lazy" decoding="async">
           <div class="coach-body">
             <h3>Rosine Zosso</h3>
             <p class="coach-role">Coach TRX</p>
@@ -307,7 +313,7 @@
           </div>
         </article>
         <article class="coach-card">
-          <img src="assets/img/coachs/coach-4.jpg" alt="André Nicod" class="coach-photo" loading="lazy" decoding="async">
+          <img src="assets/img/coachs/coach-4-400.webp" srcset="assets/img/coachs/coach-4-400.webp 400w, assets/img/coachs/coach-4-800.webp 800w" sizes="(max-width: 780px) calc(100vw - 48px), (max-width: 900px) calc(50vw - 36px), 360px" width="400" height="400" alt="André Nicod" class="coach-photo" loading="lazy" decoding="async">
           <div class="coach-body">
             <h3>André Nicod</h3>
             <p class="coach-role">Coach Running</p>
@@ -315,7 +321,7 @@
           </div>
         </article>
         <article class="coach-card">
-          <img src="assets/img/coachs/coach-5.jpg" alt="Mélanie Jacquerez" class="coach-photo" loading="lazy" decoding="async">
+          <img src="assets/img/coachs/coach-5-400.webp" srcset="assets/img/coachs/coach-5-400.webp 400w, assets/img/coachs/coach-5-800.webp 800w" sizes="(max-width: 780px) calc(100vw - 48px), (max-width: 900px) calc(50vw - 36px), 360px" width="400" height="292" alt="Mélanie Jacquerez" class="coach-photo" loading="lazy" decoding="async">
           <div class="coach-body">
             <h3>Mélanie Jacquerez</h3>
             <p class="coach-role">Coach de self-défense et coach certifiée DEKA Spartan</p>
@@ -327,7 +333,7 @@
   </section>
 
   <!-- HORAIRES -->
-  <section id="horaires" class="section section-alt">
+  <section id="horaires" tabindex="-1" class="section section-alt">
     <div class="container">
       <p class="section-eyebrow">Horaires</p>
       <h2 class="section-title">Nos horaires</h2>
@@ -407,7 +413,7 @@
           <p class="programme-cta">Intéressé par un coaching Spartan ? <a href="tel:+41774415676">+41&nbsp;77&nbsp;441&nbsp;56&nbsp;76</a></p>
         </article>
         <article class="programme-card">
-          <img src="assets/img/partenaires/ld-workout-logo.png" alt="LD Workout" class="programme-logo">
+          <img src="assets/img/partenaires/ld-workout-logo.webp" alt="LD Workout" class="programme-logo" width="195" height="200" loading="lazy" decoding="async">
           <h3>LD Workout</h3>
           <p>Pour tous vos entraînements fitness, cardio et renforcement musculaire, votre coach Leonardo (LD Workout) se fera un plaisir de vous accompagner quel que soit votre objectif.</p>
           <p class="programme-cta">Envie d'atteindre vos objectifs ? <a href="tel:+41793774113">+41&nbsp;79&nbsp;377&nbsp;41&nbsp;13</a> &middot; <a href="https://ldworkout.ch" target="_blank" rel="noopener">ldworkout.ch</a></p>
@@ -439,18 +445,18 @@
   </section>
 
   <!-- PARTENAIRES -->
-  <section id="partenaires" class="section">
+  <section id="partenaires" tabindex="-1" class="section">
     <div class="container">
       <p class="section-eyebrow">Partenaires</p>
       <h2 class="section-title">Ils nous font confiance</h2>
 
       <div class="partner-grid">
-        <div class="partner-logo"><img src="assets/img/partenaires/EkmyLogo.png" alt="Ekmy"></div>
-        <div class="partner-logo"><img src="assets/img/partenaires/atlassecurite.png" alt="Atlas Sécurité"></div>
-        <div class="partner-logo"><img src="assets/img/partenaires/centreTir.png" alt="Centre de Tir"></div>
-        <div class="partner-logo"><img src="assets/img/partenaires/sentoo.png" alt="Sentoo"></div>
-        <div class="partner-logo"><img src="assets/img/partenaires/ld-workout-logo.png" alt="LD Workout"></div>
-        <div class="partner-logo"><img src="assets/img/partenaires/mynature-logo.png" alt="&amp;myNature"></div>
+        <div class="partner-logo"><img src="assets/img/partenaires/EkmyLogo.webp" width="204" height="200" loading="lazy" decoding="async" alt="Ekmy"></div>
+        <div class="partner-logo"><img src="assets/img/partenaires/atlassecurite.webp" width="300" height="150" loading="lazy" decoding="async" alt="Atlas Sécurité"></div>
+        <div class="partner-logo"><img src="assets/img/partenaires/centreTir.webp" width="300" height="57" loading="lazy" decoding="async" alt="Centre de Tir"></div>
+        <div class="partner-logo"><img src="assets/img/partenaires/sentoo.webp" width="300" height="142" loading="lazy" decoding="async" alt="Sentoo"></div>
+        <div class="partner-logo"><img src="assets/img/partenaires/ld-workout-logo.webp" width="195" height="200" loading="lazy" decoding="async" alt="LD Workout"></div>
+        <div class="partner-logo"><img src="assets/img/partenaires/mynature-logo.webp" width="200" height="200" loading="lazy" decoding="async" alt="&amp;myNature"></div>
       </div>
     </div>
   </section>
@@ -470,43 +476,116 @@
         </a>
       </div>
       <section class="review-carousel" aria-roledescription="carrousel" aria-label="Avis des membres">
-        <div class="review-track" aria-live="off">
-        <figure class="review-card" data-review-slide>
+        <div class="review-controls">
+          <button type="button" class="review-arrow" data-review-prev aria-label="Afficher les avis précédents"><span aria-hidden="true">←</span></button>
+          <div class="review-dots" role="group" aria-label="Choisir un groupe d'avis"></div>
+          <button type="button" class="review-arrow" data-review-next aria-label="Afficher les avis suivants"><span aria-hidden="true">→</span></button>
+          <button type="button" class="review-arrow review-pause" data-review-pause aria-label="Mettre en pause le défilement automatique" hidden><span aria-hidden="true">❚❚</span></button>
+        </div>
+        <div class="review-track" tabindex="0" role="group" aria-label="Liste des avis">
+        <figure class="review-card" role="group" aria-roledescription="avis" aria-label="1 sur 6" data-review-slide>
           <p>Super club de Muay Thaï, les coachs sont sérieux et prennent le temps d'aider tout le monde. L'ambiance est super cool ainsi que les entraînements. Je recommande !</p>
           <figcaption>Mark <small>Avis Google · il y a 2 mois</small></figcaption>
         </figure>
-        <figure class="review-card" data-review-slide>
+        <figure class="review-card" role="group" aria-roledescription="avis" aria-label="2 sur 6" data-review-slide>
           <p>Très bon club ! Bons coachs, belle salle, bonne ambiance ! De quoi bien se défouler et progresser !</p>
           <figcaption>Anthony P. <small>Avis Google · il y a 2 mois</small></figcaption>
         </figure>
-        <figure class="review-card" data-review-slide>
+        <figure class="review-card" role="group" aria-roledescription="avis" aria-label="3 sur 6" data-review-slide>
           <p>Super club ! Ambiance bienveillante, niveaux variés, vraie entraide entre femmes et hommes. Coachs créatifs et motivants. Je recommande !</p>
           <figcaption>Estelle-Marie F. <small>Avis Google · il y a 3 mois</small></figcaption>
         </figure>
-        <figure class="review-card" data-review-slide>
+        <figure class="review-card" role="group" aria-roledescription="avis" aria-label="4 sur 6" data-review-slide>
           <p>Ma fille (7 ans) y prend des cours et on voit vraiment les progrès ! Elle adore, l'ambiance est top et Fabrice est très sympa.</p>
           <figcaption>Savine D. <small>Avis Google · il y a 9 mois</small></figcaption>
         </figure>
-        <figure class="review-card" data-review-slide>
+        <figure class="review-card" role="group" aria-roledescription="avis" aria-label="5 sur 6" data-review-slide>
           <p>Respect, tradition, dévouement et une excellente ambiance. Et bien sûr, les coachs sont incroyables !</p>
           <figcaption>Telmo N. <small>Avis Google · il y a 2 mois</small></figcaption>
         </figure>
-        <figure class="review-card" data-review-slide>
+        <figure class="review-card" role="group" aria-roledescription="avis" aria-label="6 sur 6" data-review-slide>
           <p>Club à taille humaine tenu par un passionné. Chaque cours est fait dans le respect et la bienveillance. Tous les niveaux et tous les genres sont les bienvenus.</p>
           <figcaption>Kilian G. <small>Avis Google · il y a un an</small></figcaption>
         </figure>
         </div>
-        <div class="review-controls">
-          <button type="button" class="review-arrow" data-review-prev aria-label="Afficher les avis précédents">←</button>
-          <div class="review-dots" role="group" aria-label="Choisir un groupe d'avis"></div>
-          <button type="button" class="review-arrow" data-review-next aria-label="Afficher les avis suivants">→</button>
-        </div>
+        <p class="visually-hidden" role="status" aria-live="polite" data-review-status></p>
       </section>
     </div>
   </section>
 
+  <!-- FAQ -->
+  <section id="faq" tabindex="-1" class="section faq-section" aria-labelledby="faq-title">
+    <div class="container faq-grid">
+      <div class="faq-intro">
+        <img src="assets/img/icons/question.webp" alt="" class="faq-icon" width="240" height="240" loading="lazy" decoding="async">
+        <p class="section-eyebrow">Questions fréquentes</p>
+        <h2 id="faq-title" class="section-title">Avant votre premier cours</h2>
+        <p>Vous hésitez encore ? Voici les réponses aux questions qu'on nous pose le plus souvent. Pour le reste, écrivez-nous sur WhatsApp.</p>
+        <a href="https://wa.me/41774415676?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20un%20cours%20d%27essai%20gratuit." class="btn btn-accent" target="_blank" rel="noopener">Poser ma question</a>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Je débute, est-ce que je peux venir&nbsp;?</summary>
+          <div class="faq-answer">
+            <p>Oui, bien sûr. Tous nos cours sont ouverts à tous les niveaux, débutants compris. Pas besoin d'avoir déjà pratiqué un sport de combat&nbsp;: vous progressez à votre rythme, encadré par nos coachs.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Comment réserver mon cours d'essai&nbsp;?</summary>
+          <div class="faq-answer">
+            <p>Le cours d'essai est entièrement gratuit. Il suffit de prendre rendez-vous par <a href="https://wa.me/41774415676?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20un%20cours%20d%27essai%20gratuit." target="_blank" rel="noopener">WhatsApp</a>. Une seule chose&nbsp;: merci d'être présent au rendez-vous, car nos coachs prennent du temps pour vous accueillir.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Que dois-je apporter pour le cours d'essai&nbsp;?</summary>
+          <div class="faq-answer">
+            <p>Une simple tenue de sport suffit. Nous vous prêtons les gants, les bandes et le reste du matériel.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Quel équipement faut-il après l'inscription&nbsp;?</summary>
+          <div class="faq-answer">
+            <p>Vous avez 3 mois après votre inscription pour vous équiper&nbsp;:</p>
+            <ul class="faq-checklist">
+              <li>un short de Muay Thaï</li>
+              <li>des bandes</li>
+              <li>des gants</li>
+              <li>des protège-tibias</li>
+              <li>un protège-dents</li>
+            </ul>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Y a-t-il un engagement&nbsp;?</summary>
+          <div class="faq-answer">
+            <p>L'abonnement se résilie avec un préavis de 3 mois. Une pause est possible selon votre situation&nbsp;: parlez-en simplement avec votre coach. Des frais d'inscription uniques de CHF&nbsp;100.- s'ajoutent au premier abonnement.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Le sparring et la compétition sont-ils obligatoires&nbsp;?</summary>
+          <div class="faq-answer">
+            <p>Non, ni l'un ni l'autre. Vous choisissez votre façon de pratiquer. Ceux qui le souhaitent peuvent se préparer à la compétition avec un encadrement dédié.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Y a-t-il des vestiaires et une douche&nbsp;?</summary>
+          <div class="faq-answer">
+            <p>Oui, la salle dispose de vestiaires séparés pour les hommes et pour les femmes, ainsi que d'une douche commune.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Le cours de self-défense est-il réservé aux femmes&nbsp;?</summary>
+          <div class="faq-answer">
+            <p>Oui, ce cours est 100&nbsp;% femmes. Il a lieu le mercredi de 20h à 21h, avec Mélanie Jacquerez, instructrice de self-défense.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
   <!-- CONTACT -->
-  <section id="contact" class="section contact-section">
+  <section id="contact" tabindex="-1" class="section contact-section">
     <div class="container contact-grid">
       <div class="contact-info">
         <p class="section-eyebrow">Contact</p>
@@ -534,12 +613,17 @@
         </div>
       </div>
 
-      <div class="contact-map">
-        <iframe
-          src="https://www.google.com/maps?q=Rue+des+Champs+Lovats+15,+1400+Yverdon-les-Bains&output=embed"
-          allowfullscreen="" loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade" title="Prana Gym Yverdon sur la carte">
-        </iframe>
+      <!-- Carte Google chargée seulement au clic : aucune requête ni cookie
+           Google tant que le visiteur ne l'a pas demandée (nLPD / RGPD). -->
+      <div class="contact-map" data-map-src="https://www.google.com/maps?q=Rue+des+Champs+Lovats+15,+1400+Yverdon-les-Bains&amp;output=embed">
+        <div class="map-placeholder">
+          <p class="map-address"><strong>Prana Gym Yverdon</strong>Rue des Champs Lovats 15<br>1400 Yverdon-les-Bains</p>
+          <div class="map-actions">
+            <button type="button" class="btn btn-ghost" data-map-load>Afficher la carte</button>
+            <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Rue+des+Champs+Lovats+15%2C+1400+Yverdon-les-Bains" target="_blank" rel="noopener">Ouvrir dans Google Maps</a>
+          </div>
+          <p class="map-note">La carte est fournie par Google. En l'affichant, des données (dont votre adresse IP) sont transmises à Google.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -548,12 +632,12 @@
 
 <footer class="site-footer">
   <div class="container footer-inner">
-    <img src="assets/img/logo/prana-gym-logo.png" alt="Prana Gym Yverdon" class="footer-logo">
+    <img src="assets/img/logo/prana-gym-logo-200.webp" alt="Prana Gym Yverdon" class="footer-logo" width="200" height="200" loading="lazy" decoding="async">
     <p>Rue des Champs Lovats 15, 1400 Yverdon-les-Bains &middot; <a href="tel:+41774415676">+41&nbsp;77&nbsp;441&nbsp;56&nbsp;76</a></p>
     <div class="footer-socials" role="group" aria-label="Réseaux sociaux">
       <a href="https://www.instagram.com/prana_gym_yverdon/" target="_blank" rel="noopener" aria-label="Prana Gym sur Instagram">Instagram</a>
     </div>
-    <p class="footer-copy">&copy; <span id="year"></span> Prana Gym Yverdon - site créé par <a href="https://mwm-project.ch/" target="_blank" rel="noopener">MwM Project</a></p>
+    <p class="footer-copy">&copy; <span id="year"></span> Prana Gym Yverdon &middot; <a href="mentions-legales.html">Mentions légales</a> &middot; site créé par <a href="https://mwm-project.ch/" target="_blank" rel="noopener">MwM Project</a></p>
   </div>
 </footer>
 
@@ -561,6 +645,6 @@
   <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
 </button>
 
-<script src="js/main.js?v=20260813"></script>
+<script src="js/main.js?v=20261211f"></script>
 </body>
 </html>
