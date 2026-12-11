@@ -1,3 +1,18 @@
+@font-face {
+  font-family: "Raleway";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("fonts/raleway-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Roboto Slab";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("fonts/roboto-slab-latin.woff2") format("woff2");
+}
+
 :root {
   --pine: #76533f;
   --pine-2: #9b765c;
@@ -122,7 +137,7 @@ textarea:focus-visible {
   height: 92vh;
   overflow: hidden;
   color: #fff;
-  background: url("img/about.webp") center 44% / cover no-repeat;
+  background: url("img/about-1920.webp") center 44% / cover no-repeat;
 }
 .hero::after {
   content: "";
@@ -718,7 +733,7 @@ textarea:focus-visible {
   position: fixed;
   z-index: -2;
   inset: -18px;
-  background: url("img/about.webp") center 46% / cover no-repeat;
+  background: url("img/about-1200.webp") center 46% / cover no-repeat;
   filter: blur(5px);
   transform: scale(1.035);
 }
@@ -1050,6 +1065,7 @@ footer a:hover {
   .hero {
     min-height: 680px;
     height: 84vh;
+    background-image: url("img/about-1200.webp");
   }
   .hero-shell,
   .white-panel,

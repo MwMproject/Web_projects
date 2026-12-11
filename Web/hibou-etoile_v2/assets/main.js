@@ -223,7 +223,8 @@ document.querySelectorAll("[data-gallery]").forEach((card) => {
     thumb.className = `gallery-thumb${index === 0 ? " active" : ""}`;
     thumb.type = "button";
     thumb.setAttribute("aria-label", `Afficher la photo ${index + 1}`);
-    thumb.innerHTML = `<img src="${source}" alt="" loading="lazy">`;
+    const thumbSource = source.replace("assets/img/", "assets/img/thumbs/");
+    thumb.innerHTML = `<img src="${thumbSource}" alt="" loading="lazy" decoding="async" width="104" height="68">`;
     thumb.addEventListener("click", () => show(index));
     thumbs.appendChild(thumb);
   });
