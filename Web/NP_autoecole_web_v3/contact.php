@@ -148,7 +148,7 @@ if (
     textLength($telephone) > MAX_PHONE_LENGTH ||
     textLength($message) > MAX_MESSAGE_LENGTH
 ) {
-    redirectTo('index.html?erreur=champs#contact');
+    redirectTo('contact.html?erreur=champs#contact');
 }
 
 preg_match_all('~(?:https?://|www\.)~i', $message, $links);
@@ -168,7 +168,7 @@ if ($needsBooking) {
     $isWeekday = $dateIsValid && (int) $date->format('N') <= 5;
 
     if (!$dateIsValid || $date < $today || !$isWeekday || !in_array($heureCours, $allowedTimes, true)) {
-        redirectTo('index.html?erreur=champs#contact');
+        redirectTo('contact.html?erreur=champs#contact');
     }
 }
 
@@ -251,5 +251,5 @@ try {
 
 } catch (Exception $e) {
     error_log("Erreur PHPMailer NP Auto-école: " . $mail->ErrorInfo);
-    redirectTo('index.html?erreur=envoi#contact');
+    redirectTo('contact.html?erreur=envoi#contact');
 }

@@ -18,45 +18,46 @@ nav?.querySelectorAll("a").forEach((link) => {
 });
 
 // MODAL SERVICES
-const modal = document.querySelector(".service-modal");
+// <dialog> natif : le navigateur gère le focus, Échap et le retour du focus
+const modal = document.querySelector("#service-modal");
+const modalTitle = document.querySelector("#service-modal-title");
 const modalBody = document.querySelector(".modal-body");
 const closeBtn = document.querySelector(".modal-close");
 
-function openModal(content) {
-  if (!modal || !modalBody) return;
-
-  modalBody.innerHTML = content;
-  modal.classList.add("active");
-  modal.setAttribute("aria-hidden", "false");
-  document.body.style.overflow = "hidden";
-}
-
-function closeModal() {
-  if (!modal) return;
-
-  modal.classList.remove("active");
-  modal.setAttribute("aria-hidden", "true");
-  document.body.style.overflow = "";
-}
-
 document.querySelectorAll(".service-item").forEach((item) => {
-  item.addEventListener("click", () => {
-    const details = item.querySelector(".card-details");
-    if (!details) return;
+  const trigger = item.querySelector(".service-name");
+  const details = item.querySelector(".card-details");
+  if (!trigger || !details || !modal) return;
 
-    openModal(details.innerHTML);
+  // Le ::after du bouton couvre toute la carte : un clic n'importe où l'active
+  trigger.addEventListener("click", () => {
+    modalTitle.textContent = trigger.textContent.trim();
+    modalBody.replaceChildren(...details.cloneNode(true).childNodes);
+    modal.showModal();
   });
 });
 
-closeBtn?.addEventListener("click", closeModal);
+closeBtn?.addEventListener("click", () => modal.close());
 
-modal?.addEventListener("click", (e) => {
-  if (e.target === modal) closeModal();
-});
-
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && modal?.classList.contains("active")) closeModal();
-});
+// Repli pour la fermeture au clic extérieur (closedby="any" absent sur Safari)
+if (modal && !("closedBy" in HTMLDialogElement.prototype)) {
+  const isOutside = (e) => {
+    const r = modal.getBoundingClientRect();
+    return (
+      e.clientX < r.left ||
+      e.clientX > r.right ||
+      e.clientY < r.top ||
+      e.clientY > r.bottom
+    );
+  };
+  let pressedOutside = false;
+  modal.addEventListener("pointerdown", (e) => {
+    pressedOutside = isOutside(e);
+  });
+  modal.addEventListener("pointerup", (e) => {
+    if (pressedOutside && isOutside(e)) modal.close();
+  });
+}
 
 // DATES SENSIBILISATION
 function getTodayStart() {
@@ -104,9 +105,12 @@ function renderSensibilisationDates() {
     .sort((a, b) => a.parsedDate - b.parsedDate);
 
   containers.forEach((container) => {
+    // Garde le niveau de titre prévu dans le HTML (h3 ou h4 selon la page)
+    const headingTag =
+      container.querySelector("h2, h3, h4, h5")?.tagName.toLowerCase() || "h4";
     container.innerHTML = "";
 
-    const title = document.createElement("h4");
+    const title = document.createElement(headingTag);
     title.textContent = "Prochaines dates";
     container.append(title);
 
@@ -154,6 +158,7 @@ const reviewPrev = document.querySelector(".review-prev");
 const reviewNext = document.querySelector(".review-next");
 const reviewsCarousel = document.querySelector(".reviews-carousel");
 const reviewIndicators = document.createElement("div");
+const reviewStatus = document.createElement("p");
 let reviewIndex = 0;
 let reviewAutoplay = null;
 const reviewDelay = 6500;
@@ -173,6 +178,11 @@ function updateReviews() {
     indicator.classList.toggle("active", isActive);
     indicator.setAttribute("aria-current", isActive ? "true" : "false");
   });
+}
+
+// Annonce l'avis affiché, seulement après une action de l'utilisateur (pas en lecture auto)
+function announceReview() {
+  reviewStatus.textContent = `Avis ${reviewIndex + 1} sur ${reviewCards.length}`;
 }
 
 function stopReviewAutoplay() {
@@ -207,22 +217,27 @@ if (reviewCards.length) {
     indicator.addEventListener("click", () => {
       reviewIndex = i;
       updateReviews();
+      announceReview();
       restartReviewAutoplay();
     });
     reviewIndicators.append(indicator);
   });
 
-  reviewsCarousel?.append(reviewIndicators);
+  reviewStatus.className = "visually-hidden";
+  reviewStatus.setAttribute("role", "status");
+  reviewsCarousel?.append(reviewIndicators, reviewStatus);
 
   reviewNext?.addEventListener("click", () => {
     reviewIndex = (reviewIndex + 1) % reviewCards.length;
     updateReviews();
+    announceReview();
     restartReviewAutoplay();
   });
 
   reviewPrev?.addEventListener("click", () => {
     reviewIndex = (reviewIndex - 1 + reviewCards.length) % reviewCards.length;
     updateReviews();
+    announceReview();
     restartReviewAutoplay();
   });
 
@@ -340,6 +355,7 @@ function updateBookingVisibility() {
     if (!needsBooking) {
       dateCours.value = "";
       heureCours.value = "";
+      dateCours.setCustomValidity("");
     }
   }
 }
@@ -351,27 +367,47 @@ function isWeekend(value) {
   return day === 0 || day === 6;
 }
 
+// Message de validation natif (affiché près du champ, lu par les lecteurs d'écran)
+function checkWeekday() {
+  dateCours.setCustomValidity(
+    isWeekend(dateCours.value)
+      ? "Merci de choisir une date du lundi au vendredi."
+      : "",
+  );
+}
+
 if (dateCours) {
   dateCours.min = formatDateForInput(new Date());
+  dateCours.addEventListener("input", () => dateCours.setCustomValidity(""));
   dateCours.addEventListener("change", () => {
-    if (isWeekend(dateCours.value)) {
-      alert("Merci de choisir une date du lundi au vendredi.");
-      dateCours.value = "";
-    }
+    checkWeekday();
+    dateCours.reportValidity();
   });
+}
+
+// Service présélectionné depuis un lien « Réserver » (ex. contact.html?service=Cours+Cat+B)
+const requestedService = new URLSearchParams(window.location.search).get("service");
+if (
+  serviceSelect &&
+  requestedService &&
+  [...serviceSelect.options].some((option) => option.value === requestedService)
+) {
+  serviceSelect.value = requestedService;
 }
 
 serviceSelect?.addEventListener("change", updateBookingVisibility);
 updateBookingVisibility();
 
 // Email submit — native form POST to contact.php
-form?.addEventListener("submit", function (e) {
-  const needsBooking = servicesAvecCreneau.includes(serviceSelect?.value);
-  if (needsBooking && isWeekend(dateCours?.value)) {
-    e.preventDefault();
-    alert("Merci de choisir une date du lundi au vendredi.");
-  }
-  // Let the form POST natively to contact.php
+// La validation native bloque l'envoi si la date tombe un week-end (checkWeekday)
+form?.addEventListener("submit", () => {
+  // Évite les doubles envois une fois le formulaire valide
+  form.querySelector('[type="submit"]')?.setAttribute("disabled", "");
+});
+
+// Retour arrière depuis la page de remerciement : réactive le bouton
+window.addEventListener("pageshow", () => {
+  form?.querySelector('[type="submit"]')?.removeAttribute("disabled");
 });
 
 // WHATSAPP FLOTTANT — masquer sur section contact
