@@ -3,9 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Les animations d'apparition ne s'appliquent que si le JS tourne.
+         Filet de sécurité : si script.js ne s'est pas lancé après 3 s, tout s'affiche. -->
+    <script>
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.npRevealReady) document.documentElement.classList.remove("js");
+      }, 3000);
+    </script>
 
     <title>NP Auto-école | Moniteur de conduite à Lausanne, Yverdon &amp; Vaud</title>
-    <meta name="description" content="NP Auto-école : leçons de conduite personnalisées dans le canton de Vaud. Permis voiture (cat. B), remorque (cat. BE), sensibilisation, premiers secours. Moniteur diplômé, patient et à l&#039;écoute. Cours entre Lausanne et Yverdon." />
+    <meta name="description" content="Auto-école entre Lausanne et Yverdon : permis voiture B et remorque BE, sensibilisation, premiers secours. Leçons personnalisées, à votre rythme." />
     <meta name="theme-color" content="#b5741c" />
     <link rel="canonical" href="https://www.np-autoecole.ch/" />
 
@@ -14,7 +22,7 @@
     <meta property="og:locale" content="fr_CH" />
     <meta property="og:site_name" content="NP Auto-école" />
     <meta property="og:title" content="NP Auto-école — Moniteur de conduite dans le canton de Vaud" />
-    <meta property="og:description" content="NP Auto-école : leçons de conduite personnalisées dans le canton de Vaud. Permis voiture (cat. B), remorque (cat. BE), sensibilisation, premiers secours. Moniteur diplômé, patient et à l&#039;écoute. Cours entre Lausanne et Yverdon." />
+    <meta property="og:description" content="Auto-école entre Lausanne et Yverdon : permis voiture B et remorque BE, sensibilisation, premiers secours. Leçons personnalisées, à votre rythme." />
     <meta property="og:url" content="https://www.np-autoecole.ch/" />
     <meta property="og:image" content="https://www.np-autoecole.ch/assets/img/og-image.jpg" />
     <meta property="og:image:alt" content="NP Auto-école - Moniteur de conduite dans le canton de Vaud" />
@@ -28,42 +36,70 @@
     <!-- Polices hébergées sur le site ; les deux plus utilisées sont préchargées -->
     <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/poppins-latin-700.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/style/fonts.css?v=11" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
-    <link rel="stylesheet" href="assets/style/style.css?v=11" />
+    <link rel="stylesheet" href="assets/style/fonts.css?v=15" />
+    <link rel="stylesheet" href="assets/style/style.css?v=15" />
 
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "additionalType": "https://schema.org/DrivingSchool",
+        "@type": "DrivingSchool",
+        "@id": "https://www.np-autoecole.ch/#ecole",
         "name": "NP Auto-école",
         "alternateName": "NP Auto-école — Nicolas Peneveyre",
-        "url": "https://www.np-autoecole.ch",
+        "url": "https://www.np-autoecole.ch/",
         "telephone": "+41797660994",
         "email": "contact@np-autoecole.ch",
-        "description": "Auto-école dans le canton de Vaud proposant des leçons de conduite personnalisées entre Lausanne et Yverdon. Moniteur diplômé avec brevet fédéral.",
-        "image": "https://www.np-autoecole.ch/assets/img/logo_np_autoecole_png.png",
-        "priceRange": "CHF 60 - 200",
+        "description": "Auto-école dans le canton de Vaud : permis voiture B et remorque BE, cours de sensibilisation et de premiers secours. Leçons personnalisées entre Lausanne et Yverdon, avec un moniteur au bénéfice du brevet fédéral.",
+        "image": [
+          "https://www.np-autoecole.ch/assets/img/og-image.jpg",
+          "https://www.np-autoecole.ch/assets/img/logo_np_autoecole_png.png"
+        ],
+        "priceRange": "CHF 60 - 250",
         "address": {
           "@type": "PostalAddress",
-          "addressLocality": "Chavornay",
+          "addressLocality": "Bercher",
+          "postalCode": "1038",
           "addressRegion": "Vaud",
           "addressCountry": "CH"
         },
         "geo": {
           "@type": "GeoCoordinates",
-          "latitude": 46.7068,
-          "longitude": 6.5713
+          "latitude": 46.6917,
+          "longitude": 6.7083
         },
         "areaServed": [
-          { "@type": "City", "name": "Lausanne" },
-          { "@type": "City", "name": "Yverdon-les-Bains" },
-          { "@type": "City", "name": "Chavornay" },
-          { "@type": "City", "name": "Cossonay" }
+          {
+            "@type": "City",
+            "name": "Lausanne"
+          },
+          {
+            "@type": "City",
+            "name": "Épalinges"
+          },
+          {
+            "@type": "City",
+            "name": "Renens"
+          },
+          {
+            "@type": "City",
+            "name": "Échallens"
+          },
+          {
+            "@type": "City",
+            "name": "Bercher"
+          },
+          {
+            "@type": "City",
+            "name": "Cheseaux-sur-Lausanne"
+          },
+          {
+            "@type": "City",
+            "name": "Yverdon-les-Bains"
+          },
+          {
+            "@type": "City",
+            "name": "Chavornay"
+          }
         ],
         "founder": {
           "@type": "Person",
@@ -76,39 +112,75 @@
           "itemListElement": [
             {
               "@type": "Offer",
-              "name": "Cours de conduite catégorie B",
+              "name": "Leçon de conduite catégorie B",
               "price": "98",
               "priceCurrency": "CHF",
-              "description": "Leçon de conduite personnalisée de 50 minutes"
+              "description": "Leçon personnalisée de 50 minutes sur Cupra Formentor automatique"
             },
             {
               "@type": "Offer",
-              "name": "Cours de conduite catégorie BE",
+              "name": "Cours remorque catégorie BE",
               "price": "170",
               "priceCurrency": "CHF",
-              "description": "Cours de conduite avec remorque de 90 minutes"
+              "description": "90 minutes avec votre véhicule et votre remorque (250.- avec le véhicule et la remorque de l'auto-école)"
             },
             {
               "@type": "Offer",
               "name": "Cours de sensibilisation",
               "price": "200",
               "priceCurrency": "CHF",
-              "description": "Cours obligatoire de sensibilisation au trafic"
+              "description": "Cours obligatoire de 8 heures"
             },
             {
               "@type": "Offer",
               "name": "Cours de premiers secours",
               "price": "120",
               "priceCurrency": "CHF",
-              "description": "Formation aux gestes de premiers secours"
+              "description": "Gestes de premiers secours et réanimation (ABC)"
+            },
+            {
+              "@type": "Offer",
+              "name": "Aide théorique",
+              "price": "60",
+              "priceCurrency": "CHF",
+              "description": "Cours individuel de 60 minutes"
             }
           ]
         },
-        "sameAs": ["https://www.instagram.com/npautoecole/"]
+        "sameAs": [
+          "https://www.instagram.com/npautoecole/"
+        ],
+        "logo": "https://www.np-autoecole.ch/assets/img/logo_np_autoecole_png.png",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday"
+            ],
+            "opens": "10:00",
+            "closes": "18:00"
+          }
+        ]
       }
     </script>
   </head>
   <body>
+    <!-- Icônes (tracés inspirés de Lucide, licence ISC) -->
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position: absolute; width: 0; height: 0; overflow: hidden">
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" transform="translate(7.2 6.8) scale(.42)" stroke-width="3.6" /></symbol>
+      <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M8 12h.01M12 12h.01M16 12h.01" /></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></symbol>
+    </svg>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
 
     <header class="site-header">
@@ -137,12 +209,36 @@
 
         <ul class="nav-links" id="site-menu">
           <li><a href="./" aria-current="page">Accueil</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li class="has-sub">
+            <a href="services.html">Formations</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-formations">
+              <span class="visually-hidden">Afficher le sous-menu Formations</span>
+            </button>
+            <ul class="sub-menu" id="sub-formations">
+              <li><a href="services.html#permis-b">Permis voiture B</a></li>
+              <li><a href="services.html#permis-be">Permis remorque BE</a></li>
+              <li><a href="services.html#sensibilisation">Cours de sensibilisation</a></li>
+              <li><a href="services.html#premiers-secours">Premiers secours</a></li>
+              <li><a href="services.html#aide-theorique">Aide théorique</a></li>
+              <li><a href="services.html#reprise-confiance">Reprise de confiance</a></li>
+              <li><a href="services.html#permis-etranger">Permis étranger</a></li>
+            </ul>
+          </li>
+          <li><a href="pricing.html">Tarifs</a></li>
+          <li class="has-sub">
+            <a href="procedure.html">Guide du permis</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-guide">
+              <span class="visually-hidden">Afficher le sous-menu Guide du permis</span>
+            </button>
+            <ul class="sub-menu" id="sub-guide">
+              <li><a href="procedure.html">Obtenir son permis B</a></li>
+              <li><a href="procedure-be.html">Obtenir son permis BE</a></li>
+              <li><a href="faq.html">Questions fréquentes</a></li>
+            </ul>
+          </li>
           <li><a href="about.html">À propos</a></li>
           <li><a href="success.html">Réussites</a></li>
-          <li><a href="procedure.html">Procédure</a></li>
-          <li><a href="faq.html">FAQ</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="contact.html" class="nav-cta">Réserver</a></li>
         </ul>
       </nav>
     </header>
@@ -158,74 +254,75 @@
         />
         <img
           src="assets/img/seat-np-autoecole.webp"
-          alt="Voiture de conduite NP Auto-école"
+          alt="Voiture d'auto-école NP Auto-école"
           class="hero-bg"
           width="1672"
           height="941"
           fetchpriority="high"
         />
         <div class="hero-content">
-          <span class="eyebrow"
-            >Auto-école dans le canton de Vaud</span
-          >
-          <h1>Votre permis, à votre rythme.</h1>
+          <h1 class="hero-title">
+            <span class="eyebrow">Auto-école dans le canton de Vaud · Catégories B &amp; BE</span>
+            <span class="hero-title-main">Votre permis, à votre rythme.</span>
+          </h1>
           <h2>Bienvenue chez NP auto-école.</h2>
           <p>
-            Mon objectif n’est pas seulement de vous faire réussir l’examen,
-            mais surtout de vous aider à devenir un conducteur sûr, confiant et
-            responsable sur la route.
+            Apprenez à conduire en toute confiance, avec un accompagnement
+            personnalisé. Permis voiture ou remorque, je vous accompagne à
+            chaque étape, avec patience, pédagogie et bonne humeur.
           </p>
 
           <div class="hero-actions">
-            <a href="services.html" class="btn">Voir les services</a>
-            <a href="contact.html" class="btn btn-secondary">Me contacter</a>
+            <a href="contact.html" class="btn">Réserver un cours</a>
+            <a href="services.html" class="btn btn-secondary">Découvrir les formations</a>
           </div>
+
+          <a class="hero-rating" href="https://www.google.com/search?q=NP+Auto-%C3%A9cole+Avis" target="_blank" rel="noopener">
+            <span class="rating-stars" aria-hidden="true">★★★★★</span>
+            <strong>5,0</strong> · 18 avis Google
+          </a>
         </div>
       </section>
 
       <section class="section home-services">
         <div class="container">
-          <h2>Les cours</h2>
+          <h2>Bien plus qu'un permis</h2>
           <p class="section-intro">
-            Du premier tour de volant à l'examen pratique, entre Lausanne et
-            Yverdon.
+            Du premier apprentissage à la préparation de l'examen, des
+            formations pour prendre la route avec confiance, autonomie et
+            sécurité.
           </p>
-          <div class="link-cards">
-            <a class="link-card" href="services.html">
-              <img src="assets/img/services_sensi.webp" alt="" class="service-icon" width="200" height="200" loading="lazy" />
-              <span class="link-card-body">
-                <span class="service-name">Cours de sensibilisation</span>
-                <span class="service-desc">Obligatoire avant l'examen pratique</span>
-              </span>
-              <span class="service-price">200.-</span>
-            </a>
-            <a class="link-card" href="services.html">
-              <img src="assets/img/services_premiers_secours.webp" alt="" class="service-icon" width="200" height="200" loading="lazy" />
-              <span class="link-card-body">
-                <span class="service-name">Premiers secours</span>
-                <span class="service-desc">Les gestes qui sauvent, avant le permis d'élève</span>
-              </span>
-              <span class="service-price">120.-</span>
-            </a>
-            <a class="link-card" href="services.html">
+
+          <div class="link-cards link-cards-3">
+            <a class="link-card" href="services.html#permis-b">
               <img src="assets/img/services_cat_B.webp" alt="" class="service-icon" width="200" height="200" loading="lazy" />
               <span class="link-card-body">
                 <span class="service-name">Permis voiture B</span>
-                <span class="service-desc">Leçons personnalisées sur Seat Leon automatique</span>
+                <span class="service-desc">Apprenez à conduire à votre rythme, au volant d'une Cupra Formentor automatique.</span>
               </span>
               <span class="service-price">98.- / 50 min</span>
             </a>
-            <a class="link-card" href="services.html">
-              <img src="assets/img/services_cat_B.webp" alt="" class="service-icon" width="200" height="200" loading="lazy" />
+            <a class="link-card" href="services.html#permis-be">
+              <img src="assets/img/services_cat_BE.webp" alt="" class="service-icon" width="200" height="200" loading="lazy" />
               <span class="link-card-body">
-                <span class="service-name">Packs 5 ou 10 leçons</span>
-                <span class="service-desc">Jusqu'à 80.- d'économie</span>
+                <span class="service-name">Permis remorque BE</span>
+                <span class="service-desc">Maîtrisez la conduite et les manœuvres avec une remorque, en toute sécurité.</span>
               </span>
-              <span class="service-price">dès 450.-</span>
+              <span class="service-price">dès 170.- / 90 min</span>
+            </a>
+            <a class="link-card" href="services.html#sensibilisation">
+              <img src="assets/img/services_sensi.webp" alt="" class="service-icon" width="200" height="200" loading="lazy" />
+              <span class="link-card-body">
+                <span class="service-name">Cours théoriques</span>
+                <span class="service-desc">Sensibilisation et premiers secours, deux étapes obligatoires du permis.</span>
+              </span>
+              <span class="service-price">dès 120.-</span>
             </a>
           </div>
+
           <p class="section-more">
-            <a href="services.html" class="btn-outline">Tous les services et tarifs</a>
+            <a href="services.html" class="btn-outline">Toutes les formations</a>
+            <a href="pricing.html" class="btn-outline">Voir les tarifs</a>
           </p>
         </div>
       </section>
@@ -253,44 +350,115 @@
               progressez à votre rythme, dans un climat détendu.
             </p>
             <ul class="home-facts">
-              <li>Seat Leon automatique</li>
+              <li>Permis B et BE</li>
+              <li>Cupra Formentor automatique</li>
               <li>Entre Lausanne, Yverdon et le Gros-de-Vaud</li>
               <li>Examens de Cossonay et Yverdon</li>
-              <li>Salle de théorie à Chavornay</li>
             </ul>
             <a href="about.html" class="btn-outline">En savoir plus</a>
           </div>
         </div>
       </section>
 
-      <section class="section home-reviews">
+      <section class="section values">
         <div class="container">
-          <h2>Avis élèves</h2>
-          <div class="google-rating">
-            <span class="rating-stars" aria-hidden="true">★★★★★</span>
-            <strong>5.0 / 5</strong>
-            <span>sur Google</span>
+          <h2>Pourquoi choisir NP Auto-école ?</h2>
+          <ul class="values-grid">
+            <li class="value-item">
+              <h3>Sans jugement</h3>
+              <p>Les erreurs font partie de l'apprentissage. Vous êtes là pour apprendre, pas pour être jugé. Chaque difficulté est une occasion de progresser.</p>
+            </li>
+            <li class="value-item">
+              <h3>À votre rythme</h3>
+              <p>La formation s'adapte à votre niveau. Il n'existe pas une seule manière d'apprendre à conduire. Votre formation suit votre niveau, vos besoins et votre progression.</p>
+            </li>
+            <li class="value-item">
+              <h3>Un moniteur à votre écoute</h3>
+              <p>Une question, une inquiétude ? On en parle. Le dialogue et la confiance ont une place essentielle dans chaque leçon.</p>
+            </li>
+            <li class="value-item">
+              <h3>Au-delà de l'examen</h3>
+              <p>Devenir un conducteur autonome et sûr. Obtenir son permis est une réussite. Devenir un conducteur autonome, responsable et confiant est le véritable objectif.</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section regions" id="regions">
+        <div class="container regions-grid">
+          <div>
+            <h2>Votre auto-école, près de chez vous</h2>
+            <p>
+              Je vous accompagne entre Lausanne et Yverdon-les-Bains, en passant
+              par le Gros-de-Vaud et le Nord vaudois. Le lieu de rendez-vous est
+              défini ensemble, selon votre localisation, les disponibilités et
+              les objectifs de votre formation.
+            </p>
+            <div class="region-lists">
+              <div>
+                <h3>Lausanne et environs</h3>
+                <ul>
+                  <li>Lausanne</li>
+                  <li>Épalinges</li>
+                  <li>Renens</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Gros-de-Vaud</h3>
+                <ul>
+                  <li>Échallens</li>
+                  <li>Bercher</li>
+                  <li>Cheseaux</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Nord vaudois</h3>
+                <ul>
+                  <li>Yverdon-les-Bains</li>
+                  <li>Chavornay</li>
+                  <li>et environs</li>
+                </ul>
+              </div>
+            </div>
+            <p>
+              Les examens pratiques se préparent principalement dans les
+              régions de <strong>Cossonay</strong> et
+              d'<strong>Yverdon-les-Bains</strong>.
+            </p>
+            <p>
+              Vous habitez dans une autre commune ?
+              <a href="contact.html">Contactez-moi</a>, nous trouverons une
+              solution.
+            </p>
           </div>
-          <div class="home-review-list">
-            <blockquote class="home-review">
-              <p>
-                « Patient et à l'écoute, il fait de son mieux pour expliquer les
-                choses en fonction de l'élève qu'il a en face de lui. »
-              </p>
-              <footer>Arthur D. · Avis Google</footer>
-            </blockquote>
-            <blockquote class="home-review">
-              <p>
-                « Un moniteur à l'écoute de ses élèves et qui s'adaptera à vous !
-                Il est une personne souriante et avec qui vous pourrez conduire
-                sans stress. »
-              </p>
-              <footer>Aurianne V. · Avis Google</footer>
-            </blockquote>
-          </div>
-          <p class="section-more">
-            <a href="success.html" class="btn-outline">Réussites et avis</a>
-          </p>
+      <svg class="region-map" viewBox="0 0 440 660" role="img" aria-labelledby="carte-titre carte-desc">
+        <title id="carte-titre">Carte des régions d'activité de NP Auto-école</title>
+        <desc id="carte-desc">Zone de cours entre Lausanne, le Gros-de-Vaud, Chavornay et Yverdon-les-Bains. Examens pratiques à Cossonay et Yverdon.</desc>
+        <path class="map-lake" d="M0 640 C 90 600, 200 625, 300 610 S 420 630, 440 615 L 440 660 L 0 660 Z" />
+        <text x="300" y="648" class="map-lake-label">Lac Léman</text>
+        <path class="map-lake" d="M246 50 C 258 30, 272 10, 282 0 L 420 0 C 370 22, 310 46, 266 60 Z" />
+        <text x="340" y="22" class="map-lake-label" text-anchor="middle">Lac de Neuchâtel</text>
+        <polygon class="map-zone" points="137,177 254,27 371,211 301,571 242,632 167,593" />
+        <circle cx="242" cy="594" r="6" class="map-town" />
+        <text x="232" y="599" text-anchor="end">Lausanne</text>
+        <circle cx="291" cy="534" r="6" class="map-town" />
+        <text x="301" y="539" text-anchor="start">Épalinges</text>
+        <circle cx="179" cy="557" r="6" class="map-town" />
+        <text x="169" y="562" text-anchor="end">Renens</text>
+        <circle cx="196" cy="459" r="6" class="map-town" />
+        <text x="186" y="464" text-anchor="end">Cheseaux</text>
+        <circle cx="242" cy="343" r="6" class="map-town" />
+        <text x="252" y="348" text-anchor="start">Échallens</text>
+        <circle cx="347" cy="241" r="6" class="map-town" />
+        <text x="357" y="246" text-anchor="start">Bercher</text>
+        <circle cx="155" cy="210" r="6" class="map-town" />
+        <text x="145" y="215" text-anchor="end">Chavornay</text>
+        <circle cx="253" cy="65" r="6" class="map-town" />
+        <text x="263" y="70" text-anchor="start">Yverdon-les-Bains</text>
+        <rect x="60" y="394" width="12" height="12" class="map-exam" />
+        <text x="78" y="405" class="map-exam-label">Cossonay (examens)</text>
+        <rect x="244" y="56" width="18" height="18" class="map-exam map-exam-ring" />
+      </svg>
         </div>
       </section>
 
@@ -301,7 +469,7 @@
             Proposez un créneau, je vous confirme la leçon par WhatsApp.
           </p>
           <div class="hero-actions">
-            <a href="contact.html" class="btn">Réserver une leçon</a>
+            <a href="contact.html" class="btn">Réserver un cours</a>
             <a href="https://wa.me/41797660994" class="btn btn-secondary">WhatsApp</a>
           </div>
         </div>
@@ -324,12 +492,12 @@
           <h3>Coordonnées</h3>
 
           <a href="tel:+41797660994">
-            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone" /></svg>
             079 766 09 94
           </a>
 
           <a href="mailto:contact@np-autoecole.ch">
-            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail" /></svg>
             contact@np-autoecole.ch
           </a>
         </div>
@@ -337,22 +505,25 @@
         <div class="footer-actions">
           <h3>Contact rapide</h3>
 
-          <a href="contact.html" class="btn-outline footer-btn">Formulaire</a>
-
-          <a href="https://wa.me/41797660994" class="btn-outline footer-btn">
-            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-            WhatsApp
-          </a>
+          <div class="footer-btns">
+            <a href="contact.html" class="btn-outline footer-btn">Formulaire</a>
+            <a href="https://wa.me/41797660994" class="btn-outline footer-btn">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp" /></svg>
+              WhatsApp
+            </a>
+          </div>
         </div>
       </div>
 
       <nav class="container footer-links" aria-label="Pages du site">
-        <a href="services.html">Services et tarifs</a>
+        <a href="services.html">Formations</a>
+        <a href="pricing.html">Tarifs</a>
+        <a href="procedure.html">Obtenir son permis B</a>
+        <a href="procedure-be.html">Obtenir son permis BE</a>
+        <a href="faq.html">Questions fréquentes</a>
         <a href="about.html">À propos</a>
         <a href="success.html">Réussites</a>
-        <a href="procedure.html">Procédure du permis</a>
-        <a href="faq.html">Questions fréquentes</a>
-        <a href="contact.html">Contact</a>
+        <a href="contact.html">Réserver</a>
         <a href="privacy.html">Protection des données &amp; mentions légales</a>
       </nav>
 
@@ -373,11 +544,10 @@
       rel="noopener"
       aria-label="Contacter NP Auto-école sur WhatsApp"
     >
-      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp" /></svg>
       <span class="whatsapp-float-label">WhatsApp</span>
     </a>
 
-    <script src="assets/script/sensibilisation-dates.js?v=11"></script>
-    <script src="assets/script/script.js?v=11"></script>
+    <script src="assets/script/script.js?v=15"></script>
   </body>
 </html>

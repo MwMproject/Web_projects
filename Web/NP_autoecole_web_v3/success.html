@@ -3,9 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Les animations d'apparition ne s'appliquent que si le JS tourne.
+         Filet de sécurité : si script.js ne s'est pas lancé après 3 s, tout s'affiche. -->
+    <script>
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.npRevealReady) document.documentElement.classList.remove("js");
+      }, 3000);
+    </script>
 
     <title>Réussites et avis des élèves | NP Auto-école, Vaud</title>
-    <meta name="description" content="Les dernières réussites au permis des élèves de NP Auto-école et leurs avis Google (5/5), entre Lausanne et Yverdon." />
+    <meta name="description" content="Les réussites au permis des élèves de NP Auto-école et leurs avis Google : 5,0 sur 18 avis, entre Lausanne et Yverdon." />
     <meta name="theme-color" content="#b5741c" />
     <link rel="canonical" href="https://www.np-autoecole.ch/success.html" />
 
@@ -14,7 +22,7 @@
     <meta property="og:locale" content="fr_CH" />
     <meta property="og:site_name" content="NP Auto-école" />
     <meta property="og:title" content="Réussites et avis des élèves | NP Auto-école, Vaud" />
-    <meta property="og:description" content="Les dernières réussites au permis des élèves de NP Auto-école et leurs avis Google (5/5), entre Lausanne et Yverdon." />
+    <meta property="og:description" content="Les réussites au permis des élèves de NP Auto-école et leurs avis Google : 5,0 sur 18 avis, entre Lausanne et Yverdon." />
     <meta property="og:url" content="https://www.np-autoecole.ch/success.html" />
     <meta property="og:image" content="https://www.np-autoecole.ch/assets/img/og-image.jpg" />
     <meta property="og:image:alt" content="NP Auto-école - Moniteur de conduite dans le canton de Vaud" />
@@ -28,14 +36,22 @@
     <!-- Polices hébergées sur le site ; les deux plus utilisées sont préchargées -->
     <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/poppins-latin-700.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/style/fonts.css?v=11" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
-    <link rel="stylesheet" href="assets/style/style.css?v=11" />
+    <link rel="stylesheet" href="assets/style/fonts.css?v=15" />
+    <link rel="stylesheet" href="assets/style/style.css?v=15" />
   </head>
   <body>
+    <!-- Icônes (tracés inspirés de Lucide, licence ISC) -->
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position: absolute; width: 0; height: 0; overflow: hidden">
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" transform="translate(7.2 6.8) scale(.42)" stroke-width="3.6" /></symbol>
+      <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M8 12h.01M12 12h.01M16 12h.01" /></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></symbol>
+    </svg>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
 
     <header class="site-header">
@@ -64,12 +80,36 @@
 
         <ul class="nav-links" id="site-menu">
           <li><a href="./">Accueil</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li class="has-sub">
+            <a href="services.html">Formations</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-formations">
+              <span class="visually-hidden">Afficher le sous-menu Formations</span>
+            </button>
+            <ul class="sub-menu" id="sub-formations">
+              <li><a href="services.html#permis-b">Permis voiture B</a></li>
+              <li><a href="services.html#permis-be">Permis remorque BE</a></li>
+              <li><a href="services.html#sensibilisation">Cours de sensibilisation</a></li>
+              <li><a href="services.html#premiers-secours">Premiers secours</a></li>
+              <li><a href="services.html#aide-theorique">Aide théorique</a></li>
+              <li><a href="services.html#reprise-confiance">Reprise de confiance</a></li>
+              <li><a href="services.html#permis-etranger">Permis étranger</a></li>
+            </ul>
+          </li>
+          <li><a href="pricing.html">Tarifs</a></li>
+          <li class="has-sub">
+            <a href="procedure.html">Guide du permis</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-guide">
+              <span class="visually-hidden">Afficher le sous-menu Guide du permis</span>
+            </button>
+            <ul class="sub-menu" id="sub-guide">
+              <li><a href="procedure.html">Obtenir son permis B</a></li>
+              <li><a href="procedure-be.html">Obtenir son permis BE</a></li>
+              <li><a href="faq.html">Questions fréquentes</a></li>
+            </ul>
+          </li>
           <li><a href="about.html">À propos</a></li>
           <li><a href="success.html" aria-current="page">Réussites</a></li>
-          <li><a href="procedure.html">Procédure</a></li>
-          <li><a href="faq.html">FAQ</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="contact.html" class="nav-cta">Réserver</a></li>
         </ul>
       </nav>
     </header>
@@ -78,18 +118,18 @@
       <section class="page-hero">
         <div class="container">
           <p class="eyebrow">Réussites</p>
-          <h1>Les réussites des élèves</h1>
+          <h1>Votre réussite, ma plus belle récompense</h1>
           <p class="page-hero-intro">
-            Ils ont obtenu leur permis avec NP Auto-école. Découvrez leurs photos et ce qu'ils en disent.
+            Derrière chaque permis obtenu, il y a un parcours, des efforts, parfois des doutes, et surtout beaucoup de progrès. Félicitations à toutes celles et ceux qui m'ont fait confiance.
           </p>
         </div>
       </section>
       <section id="reussites" class="section reussites">
         <div class="container">
-          <h2>Réussites</h2>
+          <h2>Ils ont pris la route avec NP Auto-école</h2>
 
           <p class="section-intro">
-            Découvrez les dernières réussites des élèves sur Instagram.
+            Les dernières réussites, à retrouver aussi sur Instagram.
           </p>
 
           <div class="instagram-grid">
@@ -197,17 +237,17 @@
 
       <section id="avis" class="section reviews">
         <div class="container">
-          <h2>Avis élèves</h2>
+          <h2>Ils vous parlent de leur expérience</h2>
 
           <p class="section-intro">
-            Des élèves accompagnés avec patience, pédagogie et bonne humeur.
+            Les mieux placés pour parler de NP Auto-école, ce sont celles et ceux qui l'ont vécu.
           </p>
 
-          <div class="google-rating">
-            <span class="rating-stars">★★★★★</span>
-            <strong>5.0 / 5</strong>
-            <span>sur Google</span>
-          </div>
+          <a class="google-rating" href="https://www.google.com/search?q=NP+Auto-%C3%A9cole+Avis" target="_blank" rel="noopener">
+            <span class="rating-stars" aria-hidden="true">★★★★★</span>
+            <strong>5,0 / 5</strong>
+            <span>· 18 avis Google</span>
+          </a>
 
           <div class="reviews-carousel">
             <button
@@ -309,12 +349,12 @@
           </div>
 
           <a
-            href="https://www.google.com/search?newwindow=1&sca_esv=36f6c3979d03146a&sxsrf=ANbL-n5T02jExbtbHZIwSHIexCsZScDDKg:1777802536200&si=AL3DRZEsmMGCryMMFSHJ3StBhOdZ2-6yYkXd_doETEE1OR-qOQOkNft7TcZxJfxcKWVMKm1xsV7SuOqpgRolr9W8t1OrLJym2PHZpmb7t2KixiHpa6Cn5eKkFWTammDVMM748VSyVYi0&q=NP+Auto-%C3%A9cole+Avis&sa=X&ved=2ahUKEwjtqZrF7pyUAxV9_rsIHQjRJRsQ0bkNegQIIxAD&biw=1826&bih=1219&dpr=1.5"
+            href="https://www.google.com/search?q=NP+Auto-%C3%A9cole+Avis"
             target="_blank"
             rel="noopener"
             class="btn-outline google-btn"
           >
-            Voir les avis sur Google
+            Consulter les avis Google
           </a>
         </div>
       </section>
@@ -336,12 +376,12 @@
           <h3>Coordonnées</h3>
 
           <a href="tel:+41797660994">
-            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone" /></svg>
             079 766 09 94
           </a>
 
           <a href="mailto:contact@np-autoecole.ch">
-            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail" /></svg>
             contact@np-autoecole.ch
           </a>
         </div>
@@ -349,22 +389,25 @@
         <div class="footer-actions">
           <h3>Contact rapide</h3>
 
-          <a href="contact.html" class="btn-outline footer-btn">Formulaire</a>
-
-          <a href="https://wa.me/41797660994" class="btn-outline footer-btn">
-            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-            WhatsApp
-          </a>
+          <div class="footer-btns">
+            <a href="contact.html" class="btn-outline footer-btn">Formulaire</a>
+            <a href="https://wa.me/41797660994" class="btn-outline footer-btn">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp" /></svg>
+              WhatsApp
+            </a>
+          </div>
         </div>
       </div>
 
       <nav class="container footer-links" aria-label="Pages du site">
-        <a href="services.html">Services et tarifs</a>
+        <a href="services.html">Formations</a>
+        <a href="pricing.html">Tarifs</a>
+        <a href="procedure.html">Obtenir son permis B</a>
+        <a href="procedure-be.html">Obtenir son permis BE</a>
+        <a href="faq.html">Questions fréquentes</a>
         <a href="about.html">À propos</a>
         <a href="success.html">Réussites</a>
-        <a href="procedure.html">Procédure du permis</a>
-        <a href="faq.html">Questions fréquentes</a>
-        <a href="contact.html">Contact</a>
+        <a href="contact.html">Réserver</a>
         <a href="privacy.html">Protection des données &amp; mentions légales</a>
       </nav>
 
@@ -385,11 +428,10 @@
       rel="noopener"
       aria-label="Contacter NP Auto-école sur WhatsApp"
     >
-      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp" /></svg>
       <span class="whatsapp-float-label">WhatsApp</span>
     </a>
 
-    <script src="assets/script/sensibilisation-dates.js?v=11"></script>
-    <script src="assets/script/script.js?v=11"></script>
+    <script src="assets/script/script.js?v=15"></script>
   </body>
 </html>

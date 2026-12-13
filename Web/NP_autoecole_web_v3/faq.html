@@ -3,6 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Les animations d'apparition ne s'appliquent que si le JS tourne.
+         Filet de sécurité : si script.js ne s'est pas lancé après 3 s, tout s'affiche. -->
+    <script>
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.npRevealReady) document.documentElement.classList.remove("js");
+      }, 3000);
+    </script>
 
     <title>Questions fréquentes sur le permis de conduire | NP Auto-école Vaud</title>
     <meta name="description" content="Âge, étapes, nombre de leçons, voiture automatique, lieu de l&#039;examen, tarifs : les réponses aux questions fréquentes sur le permis de conduire dans le canton de Vaud." />
@@ -28,12 +36,8 @@
     <!-- Polices hébergées sur le site ; les deux plus utilisées sont préchargées -->
     <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/poppins-latin-700.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/style/fonts.css?v=11" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
-    <link rel="stylesheet" href="assets/style/style.css?v=11" />
+    <link rel="stylesheet" href="assets/style/fonts.css?v=15" />
+    <link rel="stylesheet" href="assets/style/style.css?v=15" />
 
     <script type="application/ld+json">
 {
@@ -53,7 +57,7 @@
             "name": "Quelles sont les étapes pour obtenir le permis ?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Cours de premiers secours, demande de permis d'élève (avec contrôle de la vue), examen théorique, cours de sensibilisation, leçons de conduite, examen pratique, puis cours 2 phases dans l'année qui suit. Après la période probatoire de 3 ans, vous recevez le permis définitif. Le détail est sur la page Procédure."
+                "text": "Cours de premiers secours, demande de permis d'élève (avec contrôle de la vue), examen théorique, cours de sensibilisation, leçons de conduite, examen pratique, puis cours 2 phases dans l'année qui suit. Après la période probatoire de 3 ans, vous recevez le permis définitif. Le détail est sur la page « Obtenir son permis B »."
             }
         },
         {
@@ -69,7 +73,7 @@
             "name": "Les leçons se font sur une voiture automatique : est-ce un problème ?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Non. Les leçons se déroulent avec une Seat Leon automatique. Depuis 2019, un permis de catégorie B obtenu sur une voiture automatique permet aussi de conduire une voiture à boîte manuelle en Suisse."
+                "text": "Non. Les leçons se déroulent avec une Cupra Formentor automatique. Depuis 2019, un permis de catégorie B obtenu sur une voiture automatique permet aussi de conduire une voiture à boîte manuelle en Suisse."
             }
         },
         {
@@ -85,7 +89,7 @@
             "name": "Dans quelle région se déroulent les leçons ?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Principalement entre Lausanne et Yverdon-les-Bains, en passant par le Gros-de-Vaud et Chavornay. Une salle de théorie est également disponible à Chavornay."
+                "text": "Entre Lausanne et Yverdon-les-Bains : Lausanne, Épalinges, Renens, Cheseaux, Échallens, Bercher, Chavornay, Yverdon et environs. Le lieu de rendez-vous est fixé ensemble."
             }
         },
         {
@@ -93,7 +97,7 @@
             "name": "Quand peut-on prendre des leçons ?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Du lundi au vendredi, de 7h à 10h et de 15h à 18h. Vous pouvez proposer un créneau via le formulaire de contact ; la leçon est ensuite confirmée par WhatsApp."
+                "text": "Sur rendez-vous, en général du lundi au vendredi entre 10h et 18h. Proposez un créneau via le formulaire de réservation : la leçon est ensuite confirmée par WhatsApp."
             }
         },
         {
@@ -101,7 +105,7 @@
             "name": "Combien coûte une leçon de conduite ?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Une leçon de 50 minutes coûte 98.-. Le pack de 5 leçons est à 450.- et le pack de 10 leçons à 900.-. Une assurance de 100.- est demandée aux nouveaux élèves."
+                "text": "Une leçon de 50 minutes coûte 98.-. Pour le permis B, le forfait de 5 leçons est à 450.- et celui de 10 leçons à 900.-. Des frais d'inscription et d'assurance de 100.- sont demandés une fois pour toute la formation. Tous les prix sont sur la page Tarifs."
             }
         },
         {
@@ -117,7 +121,23 @@
             "name": "Le cours de sensibilisation est-il obligatoire ?",
             "acceptedAnswer": {
                 "@type": "Answer",
-                "text": "Oui. Il dure 8 heures et doit être suivi avant de pouvoir vous inscrire à l'examen pratique. L'attestation a une validité illimitée."
+                "text": "Oui. Il dure 8 heures et doit être suivi avant de pouvoir vous inscrire à l'examen pratique. L'attestation a une validité illimitée. Les dates sont organisées selon les inscriptions : contactez-moi."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "À partir de quel âge peut-on passer le permis remorque BE ?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Dès 17 ans. Le permis d'élève conducteur de catégorie B suffit pour demander le permis d'élève BE : pas besoin d'attendre le permis définitif. L'examen pratique BE dure environ 60 minutes."
+            }
+        },
+        {
+            "@type": "Question",
+            "name": "Faut-il avoir sa propre remorque pour le permis BE ?",
+            "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Non. Vous pouvez vous former avec votre véhicule et votre remorque (170.- les 90 minutes) ou avec le véhicule et la remorque de l'auto-école (250.- les 90 minutes)."
             }
         }
     ]
@@ -125,6 +145,18 @@
     </script>
   </head>
   <body>
+    <!-- Icônes (tracés inspirés de Lucide, licence ISC) -->
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position: absolute; width: 0; height: 0; overflow: hidden">
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" transform="translate(7.2 6.8) scale(.42)" stroke-width="3.6" /></symbol>
+      <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M8 12h.01M12 12h.01M16 12h.01" /></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></symbol>
+    </svg>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
 
     <header class="site-header">
@@ -153,12 +185,36 @@
 
         <ul class="nav-links" id="site-menu">
           <li><a href="./">Accueil</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li class="has-sub">
+            <a href="services.html">Formations</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-formations">
+              <span class="visually-hidden">Afficher le sous-menu Formations</span>
+            </button>
+            <ul class="sub-menu" id="sub-formations">
+              <li><a href="services.html#permis-b">Permis voiture B</a></li>
+              <li><a href="services.html#permis-be">Permis remorque BE</a></li>
+              <li><a href="services.html#sensibilisation">Cours de sensibilisation</a></li>
+              <li><a href="services.html#premiers-secours">Premiers secours</a></li>
+              <li><a href="services.html#aide-theorique">Aide théorique</a></li>
+              <li><a href="services.html#reprise-confiance">Reprise de confiance</a></li>
+              <li><a href="services.html#permis-etranger">Permis étranger</a></li>
+            </ul>
+          </li>
+          <li><a href="pricing.html">Tarifs</a></li>
+          <li class="has-sub">
+            <a href="procedure.html" aria-current="page">Guide du permis</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-guide">
+              <span class="visually-hidden">Afficher le sous-menu Guide du permis</span>
+            </button>
+            <ul class="sub-menu" id="sub-guide">
+              <li><a href="procedure.html">Obtenir son permis B</a></li>
+              <li><a href="procedure-be.html">Obtenir son permis BE</a></li>
+              <li><a href="faq.html" aria-current="page">Questions fréquentes</a></li>
+            </ul>
+          </li>
           <li><a href="about.html">À propos</a></li>
           <li><a href="success.html">Réussites</a></li>
-          <li><a href="procedure.html">Procédure</a></li>
-          <li><a href="faq.html" aria-current="page">FAQ</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="contact.html" class="nav-cta">Réserver</a></li>
         </ul>
       </nav>
     </header>
@@ -183,7 +239,7 @@
           </details>
           <details class="faq-item">
             <summary>Quelles sont les étapes pour obtenir le permis ?</summary>
-            <p>Cours de premiers secours, demande de permis d&#039;élève (avec contrôle de la vue), examen théorique, cours de sensibilisation, leçons de conduite, examen pratique, puis cours 2 phases dans l&#039;année qui suit. Après la période probatoire de 3 ans, vous recevez le permis définitif. Le détail est sur la page Procédure.</p>
+            <p>Cours de premiers secours, demande de permis d&#039;élève (avec contrôle de la vue), examen théorique, cours de sensibilisation, leçons de conduite, examen pratique, puis cours 2 phases dans l&#039;année qui suit. Après la période probatoire de 3 ans, vous recevez le permis définitif. Le détail est sur la page « Obtenir son permis B ».</p>
           </details>
           <details class="faq-item">
             <summary>Combien de leçons faut-il en moyenne ?</summary>
@@ -191,7 +247,7 @@
           </details>
           <details class="faq-item">
             <summary>Les leçons se font sur une voiture automatique : est-ce un problème ?</summary>
-            <p>Non. Les leçons se déroulent avec une Seat Leon automatique. Depuis 2019, un permis de catégorie B obtenu sur une voiture automatique permet aussi de conduire une voiture à boîte manuelle en Suisse.</p>
+            <p>Non. Les leçons se déroulent avec une Cupra Formentor automatique. Depuis 2019, un permis de catégorie B obtenu sur une voiture automatique permet aussi de conduire une voiture à boîte manuelle en Suisse.</p>
           </details>
           <details class="faq-item">
             <summary>Où se passe l&#039;examen pratique ?</summary>
@@ -199,15 +255,15 @@
           </details>
           <details class="faq-item">
             <summary>Dans quelle région se déroulent les leçons ?</summary>
-            <p>Principalement entre Lausanne et Yverdon-les-Bains, en passant par le Gros-de-Vaud et Chavornay. Une salle de théorie est également disponible à Chavornay.</p>
+            <p>Entre Lausanne et Yverdon-les-Bains : Lausanne, Épalinges, Renens, Cheseaux, Échallens, Bercher, Chavornay, Yverdon et environs. Le lieu de rendez-vous est fixé ensemble.</p>
           </details>
           <details class="faq-item">
             <summary>Quand peut-on prendre des leçons ?</summary>
-            <p>Du lundi au vendredi, de 7h à 10h et de 15h à 18h. Vous pouvez proposer un créneau via le formulaire de contact ; la leçon est ensuite confirmée par WhatsApp.</p>
+            <p>Sur rendez-vous, en général du lundi au vendredi entre 10h et 18h. Proposez un créneau via le formulaire de réservation : la leçon est ensuite confirmée par WhatsApp.</p>
           </details>
           <details class="faq-item">
             <summary>Combien coûte une leçon de conduite ?</summary>
-            <p>Une leçon de 50 minutes coûte 98.-. Le pack de 5 leçons est à 450.- et le pack de 10 leçons à 900.-. Une assurance de 100.- est demandée aux nouveaux élèves.</p>
+            <p>Une leçon de 50 minutes coûte 98.-. Pour le permis B, le forfait de 5 leçons est à 450.- et celui de 10 leçons à 900.-. Des frais d&#039;inscription et d&#039;assurance de 100.- sont demandés une fois pour toute la formation. Tous les prix sont sur la page Tarifs.</p>
           </details>
           <details class="faq-item">
             <summary>Que se passe-t-il si je dois annuler une leçon ?</summary>
@@ -215,7 +271,15 @@
           </details>
           <details class="faq-item">
             <summary>Le cours de sensibilisation est-il obligatoire ?</summary>
-            <p>Oui. Il dure 8 heures et doit être suivi avant de pouvoir vous inscrire à l&#039;examen pratique. L&#039;attestation a une validité illimitée.</p>
+            <p>Oui. Il dure 8 heures et doit être suivi avant de pouvoir vous inscrire à l&#039;examen pratique. L&#039;attestation a une validité illimitée. Les dates sont organisées selon les inscriptions : contactez-moi.</p>
+          </details>
+          <details class="faq-item">
+            <summary>À partir de quel âge peut-on passer le permis remorque BE ?</summary>
+            <p>Dès 17 ans. Le permis d&#039;élève conducteur de catégorie B suffit pour demander le permis d&#039;élève BE : pas besoin d&#039;attendre le permis définitif. L&#039;examen pratique BE dure environ 60 minutes.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Faut-il avoir sa propre remorque pour le permis BE ?</summary>
+            <p>Non. Vous pouvez vous former avec votre véhicule et votre remorque (170.- les 90 minutes) ou avec le véhicule et la remorque de l&#039;auto-école (250.- les 90 minutes).</p>
           </details>
 
           <div class="faq-cta">
@@ -245,12 +309,12 @@
           <h3>Coordonnées</h3>
 
           <a href="tel:+41797660994">
-            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone" /></svg>
             079 766 09 94
           </a>
 
           <a href="mailto:contact@np-autoecole.ch">
-            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail" /></svg>
             contact@np-autoecole.ch
           </a>
         </div>
@@ -258,22 +322,25 @@
         <div class="footer-actions">
           <h3>Contact rapide</h3>
 
-          <a href="contact.html" class="btn-outline footer-btn">Formulaire</a>
-
-          <a href="https://wa.me/41797660994" class="btn-outline footer-btn">
-            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-            WhatsApp
-          </a>
+          <div class="footer-btns">
+            <a href="contact.html" class="btn-outline footer-btn">Formulaire</a>
+            <a href="https://wa.me/41797660994" class="btn-outline footer-btn">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp" /></svg>
+              WhatsApp
+            </a>
+          </div>
         </div>
       </div>
 
       <nav class="container footer-links" aria-label="Pages du site">
-        <a href="services.html">Services et tarifs</a>
+        <a href="services.html">Formations</a>
+        <a href="pricing.html">Tarifs</a>
+        <a href="procedure.html">Obtenir son permis B</a>
+        <a href="procedure-be.html">Obtenir son permis BE</a>
+        <a href="faq.html">Questions fréquentes</a>
         <a href="about.html">À propos</a>
         <a href="success.html">Réussites</a>
-        <a href="procedure.html">Procédure du permis</a>
-        <a href="faq.html">Questions fréquentes</a>
-        <a href="contact.html">Contact</a>
+        <a href="contact.html">Réserver</a>
         <a href="privacy.html">Protection des données &amp; mentions légales</a>
       </nav>
 
@@ -294,11 +361,10 @@
       rel="noopener"
       aria-label="Contacter NP Auto-école sur WhatsApp"
     >
-      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp" /></svg>
       <span class="whatsapp-float-label">WhatsApp</span>
     </a>
 
-    <script src="assets/script/sensibilisation-dates.js?v=11"></script>
-    <script src="assets/script/script.js?v=11"></script>
+    <script src="assets/script/script.js?v=15"></script>
   </body>
 </html>

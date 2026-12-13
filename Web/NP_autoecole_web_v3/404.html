@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Les animations d'apparition ne s'appliquent que si le JS tourne.
+         Filet de sécurité : si script.js ne s'est pas lancé après 3 s, tout s'affiche. -->
+    <script>
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.npRevealReady) document.documentElement.classList.remove("js");
+      }, 3000);
+    </script>
+
+    <base href="/" />
+    <title>Page introuvable | NP Auto-école</title>
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Cette page n&#039;existe pas ou a été déplacée." />
+    <meta name="theme-color" content="#b5741c" />
+    <link rel="canonical" href="https://www.np-autoecole.ch/404.html" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_CH" />
+    <meta property="og:site_name" content="NP Auto-école" />
+    <meta property="og:title" content="Page introuvable | NP Auto-école" />
+    <meta property="og:description" content="Cette page n&#039;existe pas ou a été déplacée." />
+    <meta property="og:url" content="https://www.np-autoecole.ch/404.html" />
+    <meta property="og:image" content="https://www.np-autoecole.ch/assets/img/og-image.jpg" />
+    <meta property="og:image:alt" content="NP Auto-école - Moniteur de conduite dans le canton de Vaud" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="800" />
+    <meta property="og:image:type" content="image/jpeg" />
+
+    <link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
+
+    <!-- Polices hébergées sur le site ; les deux plus utilisées sont préchargées -->
+    <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/poppins-latin-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/style/fonts.css?v=15" />
+    <link rel="stylesheet" href="assets/style/style.css?v=15" />
+  </head>
+  <body>
+    <!-- Icônes (tracés inspirés de Lucide, licence ISC) -->
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position: absolute; width: 0; height: 0; overflow: hidden">
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" transform="translate(7.2 6.8) scale(.42)" stroke-width="3.6" /></symbol>
+      <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M8 12h.01M12 12h.01M16 12h.01" /></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></symbol>
+    </svg>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+    <header class="site-header">
+      <nav class="navbar container" aria-label="Navigation principale">
+        <a href="./" class="logo-nav" aria-label="Retour à l'accueil NP Auto-école">
+          <img
+            src="assets/img/logo_np_autoecole_png.png"
+            alt="Logo NP Auto-école sur Vaud"
+            class="logo-img"
+            width="800"
+            height="800"
+          />
+        </a>
+
+        <button
+          class="burger"
+          type="button"
+          aria-label="Ouvrir le menu"
+          aria-expanded="false"
+          aria-controls="site-menu"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <ul class="nav-links" id="site-menu">
+          <li><a href="./">Accueil</a></li>
+          <li class="has-sub">
+            <a href="services.html">Formations</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-formations">
+              <span class="visually-hidden">Afficher le sous-menu Formations</span>
+            </button>
+            <ul class="sub-menu" id="sub-formations">
+              <li><a href="services.html#permis-b">Permis voiture B</a></li>
+              <li><a href="services.html#permis-be">Permis remorque BE</a></li>
+              <li><a href="services.html#sensibilisation">Cours de sensibilisation</a></li>
+              <li><a href="services.html#premiers-secours">Premiers secours</a></li>
+              <li><a href="services.html#aide-theorique">Aide théorique</a></li>
+              <li><a href="services.html#reprise-confiance">Reprise de confiance</a></li>
+              <li><a href="services.html#permis-etranger">Permis étranger</a></li>
+            </ul>
+          </li>
+          <li><a href="pricing.html">Tarifs</a></li>
+          <li class="has-sub">
+            <a href="procedure.html">Guide du permis</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-guide">
+              <span class="visually-hidden">Afficher le sous-menu Guide du permis</span>
+            </button>
+            <ul class="sub-menu" id="sub-guide">
+              <li><a href="procedure.html">Obtenir son permis B</a></li>
+              <li><a href="procedure-be.html">Obtenir son permis BE</a></li>
+              <li><a href="faq.html">Questions fréquentes</a></li>
+            </ul>
+          </li>
+          <li><a href="about.html">À propos</a></li>
+          <li><a href="success.html">Réussites</a></li>
+          <li><a href="contact.html" class="nav-cta">Réserver</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow">Erreur 404</p>
+          <h1>Page introuvable</h1>
+          <p class="page-hero-intro">
+            Cette page n'existe pas ou a été déplacée.
+          </p>
+        </div>
+      </section>
+
+      <section class="section cta-band">
+        <div class="container">
+          <h2>Où souhaitez-vous aller ?</h2>
+          <div class="hero-actions">
+            <a href="./" class="btn">Retour à l'accueil</a>
+            <a href="services.html" class="btn btn-secondary">Formations</a>
+            <a href="contact.html" class="btn btn-secondary">Me contacter</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <img
+            src="assets/img/logo_np_autoecole_png.png"
+            alt="Logo NP Auto-école"
+            width="800"
+            height="800"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="footer-contact">
+          <h3>Coordonnées</h3>
+
+          <a href="tel:+41797660994">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone" /></svg>
+            079 766 09 94
+          </a>
+
+          <a href="mailto:contact@np-autoecole.ch">
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail" /></svg>
+            contact@np-autoecole.ch
+          </a>
+        </div>
+
+        <div class="footer-actions">
+          <h3>Contact rapide</h3>
+
+          <div class="footer-btns">
+            <a href="contact.html" class="btn-outline footer-btn">Formulaire</a>
+            <a href="https://wa.me/41797660994" class="btn-outline footer-btn">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp" /></svg>
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <nav class="container footer-links" aria-label="Pages du site">
+        <a href="services.html">Formations</a>
+        <a href="pricing.html">Tarifs</a>
+        <a href="procedure.html">Obtenir son permis B</a>
+        <a href="procedure-be.html">Obtenir son permis BE</a>
+        <a href="faq.html">Questions fréquentes</a>
+        <a href="about.html">À propos</a>
+        <a href="success.html">Réussites</a>
+        <a href="contact.html">Réserver</a>
+        <a href="privacy.html">Protection des données &amp; mentions légales</a>
+      </nav>
+
+      <div class="footer-bottom">
+        © 2026 NP Auto-école — Nicolas Peneveyre — Tous droits réservés — Site
+        créé par
+        <a href="https://mwm-project.ch/" target="_blank" rel="noopener noreferrer"
+          >MwM Project</a
+        >
+      </div>
+    </footer>
+
+    <!-- WHATSAPP FLOTTANT -->
+    <a
+      href="https://wa.me/41797660994"
+      class="whatsapp-float"
+      target="_blank"
+      rel="noopener"
+      aria-label="Contacter NP Auto-école sur WhatsApp"
+    >
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp" /></svg>
+      <span class="whatsapp-float-label">WhatsApp</span>
+    </a>
+
+    <script src="assets/script/script.js?v=15"></script>
+  </body>
+</html>

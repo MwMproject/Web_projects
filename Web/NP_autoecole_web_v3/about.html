@@ -3,9 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Les animations d'apparition ne s'appliquent que si le JS tourne.
+         Filet de sécurité : si script.js ne s'est pas lancé après 3 s, tout s'affiche. -->
+    <script>
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.npRevealReady) document.documentElement.classList.remove("js");
+      }, 3000);
+    </script>
 
     <title>À propos de Nicolas Peneveyre, moniteur de conduite | NP Auto-école</title>
-    <meta name="description" content="Nicolas Peneveyre, moniteur de conduite avec brevet fédéral et ancien mécatronicien, fondateur de NP Auto-école. Cours entre Lausanne et Yverdon avec une Seat Leon automatique." />
+    <meta name="description" content="Nicolas Peneveyre, moniteur de conduite avec brevet fédéral, ancien mécatronicien. Son parcours, sa pédagogie et ses véhicules : Cupra Formentor automatique et ensemble remorque BE." />
     <meta name="theme-color" content="#b5741c" />
     <link rel="canonical" href="https://www.np-autoecole.ch/about.html" />
 
@@ -14,7 +22,7 @@
     <meta property="og:locale" content="fr_CH" />
     <meta property="og:site_name" content="NP Auto-école" />
     <meta property="og:title" content="À propos de Nicolas Peneveyre, moniteur de conduite | NP Auto-école" />
-    <meta property="og:description" content="Nicolas Peneveyre, moniteur de conduite avec brevet fédéral et ancien mécatronicien, fondateur de NP Auto-école. Cours entre Lausanne et Yverdon avec une Seat Leon automatique." />
+    <meta property="og:description" content="Nicolas Peneveyre, moniteur de conduite avec brevet fédéral, ancien mécatronicien. Son parcours, sa pédagogie et ses véhicules : Cupra Formentor automatique et ensemble remorque BE." />
     <meta property="og:url" content="https://www.np-autoecole.ch/about.html" />
     <meta property="og:image" content="https://www.np-autoecole.ch/assets/img/og-image.jpg" />
     <meta property="og:image:alt" content="NP Auto-école - Moniteur de conduite dans le canton de Vaud" />
@@ -28,14 +36,22 @@
     <!-- Polices hébergées sur le site ; les deux plus utilisées sont préchargées -->
     <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/poppins-latin-700.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/style/fonts.css?v=11" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
-    <link rel="stylesheet" href="assets/style/style.css?v=11" />
+    <link rel="stylesheet" href="assets/style/fonts.css?v=15" />
+    <link rel="stylesheet" href="assets/style/style.css?v=15" />
   </head>
   <body>
+    <!-- Icônes (tracés inspirés de Lucide, licence ISC) -->
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position: absolute; width: 0; height: 0; overflow: hidden">
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" transform="translate(7.2 6.8) scale(.42)" stroke-width="3.6" /></symbol>
+      <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M8 12h.01M12 12h.01M16 12h.01" /></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></symbol>
+    </svg>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
 
     <header class="site-header">
@@ -64,12 +80,36 @@
 
         <ul class="nav-links" id="site-menu">
           <li><a href="./">Accueil</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li class="has-sub">
+            <a href="services.html">Formations</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-formations">
+              <span class="visually-hidden">Afficher le sous-menu Formations</span>
+            </button>
+            <ul class="sub-menu" id="sub-formations">
+              <li><a href="services.html#permis-b">Permis voiture B</a></li>
+              <li><a href="services.html#permis-be">Permis remorque BE</a></li>
+              <li><a href="services.html#sensibilisation">Cours de sensibilisation</a></li>
+              <li><a href="services.html#premiers-secours">Premiers secours</a></li>
+              <li><a href="services.html#aide-theorique">Aide théorique</a></li>
+              <li><a href="services.html#reprise-confiance">Reprise de confiance</a></li>
+              <li><a href="services.html#permis-etranger">Permis étranger</a></li>
+            </ul>
+          </li>
+          <li><a href="pricing.html">Tarifs</a></li>
+          <li class="has-sub">
+            <a href="procedure.html">Guide du permis</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-guide">
+              <span class="visually-hidden">Afficher le sous-menu Guide du permis</span>
+            </button>
+            <ul class="sub-menu" id="sub-guide">
+              <li><a href="procedure.html">Obtenir son permis B</a></li>
+              <li><a href="procedure-be.html">Obtenir son permis BE</a></li>
+              <li><a href="faq.html">Questions fréquentes</a></li>
+            </ul>
+          </li>
           <li><a href="about.html" aria-current="page">À propos</a></li>
           <li><a href="success.html">Réussites</a></li>
-          <li><a href="procedure.html">Procédure</a></li>
-          <li><a href="faq.html">FAQ</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="contact.html" class="nav-cta">Réserver</a></li>
         </ul>
       </nav>
     </header>
@@ -105,34 +145,76 @@
               </p>
             </div>
 
-            <div class="about-text">
+            <div class="about-text about-story">
+              <h2>Mon parcours</h2>
               <p>
                 Je suis Nicolas Peneveyre, moniteur de conduite avec
-                <b>brevet fédéral et fondateur de NP auto-école.</b> <br />Avant
-                de devenir moniteur, j’ai travaillé comme mécatronicien, un
-                métier qui m’a permis d’acquérir une solide expérience technique
-                et une grande connaissance des véhicules. Passionné par la
-                conduite et la transmission de connaissances, j’ai décidé de
-                mettre cette expérience au service de la formation des futurs
-                conducteurs. <br />Avec NP auto-école, je propose une
-                <b>formation personnalisée</b> pour vous accompagner tout au
-                long de votre parcours jusqu'à
-                <b>la réussite de votre permis de conduire</b>. <br />Les cours
-                se déroulent avec une Seat Leon automatique moderne et
-                confortable, idéale pour
-                <b>apprendre dans de bonnes conditions.</b> <br />Je travaille
-                principalement dans la région entre <b>Lausanne</b> et
-                <b>Yverdon</b>, en passant par <b>le Gros-de-Vaud</b> et
-                <b>Chavornay</b>, avec préparation aux
-                <b>examens pratiques de Cossonay et Yverdon</b>. <br />Je
-                dispose également d’<b>une salle de théorie à Chavornay</b> pour
-                les cours théoriques. <br />Ma manière d’enseigner repose sur
-                des valeurs simples :
-                <b>patience, pédagogie et bonne humeur</b>. Mon objectif est de
-                vous permettre de progresser à votre rythme, dans un climat
-                détendu et motivant.
+                <strong>brevet fédéral</strong> et fondateur de NP auto-école.
+              </p>
+              <p>
+                Ancien <strong>mécatronicien</strong> et passionné par le monde
+                automobile, j'ai toujours aimé comprendre, apprendre et
+                transmettre. C'est naturellement que j'ai fait de la formation à
+                la conduite mon métier, avec une idée simple : proposer une
+                formation à mon image, professionnelle, accessible et humaine.
+              </p>
+
+              <h2>Ma pédagogie</h2>
+              <p>
+                Apprendre à conduire ne devrait pas être une source de stress.
+                Chaque élève a ses facilités, ses difficultés et ses
+                appréhensions : j'adapte donc chaque leçon à la personne, en
+                privilégiant <strong>la compréhension, la patience et le
+                dialogue</strong>.
+              </p>
+              <p>
+                Et j'accorde une vraie place à la bonne humeur : on peut
+                apprendre sérieusement sans se prendre au sérieux.
+              </p>
+
+              <h2>Mon objectif</h2>
+              <p>
+                Mon rôle ne s'arrête pas à l'examen pratique. Je veux vous
+                transmettre les connaissances et les bons réflexes pour devenir
+                un conducteur <strong>autonome, responsable et confiant</strong>.
+                Réussir son permis est une étape importante ; savoir conduire en
+                sécurité pour les années à venir l'est encore plus.
               </p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section vehicles">
+        <div class="container">
+          <h2>Des véhicules adaptés à votre apprentissage</h2>
+          <p class="section-intro">
+            Apprendre dans de bonnes conditions fait partie d'une formation de
+            qualité.
+          </p>
+          <div class="vehicle-grid">
+            <article class="vehicle-card">
+              <img src="assets/img/services_cat_B.webp" alt="" width="200" height="200" loading="lazy" />
+              <h3>Cupra Formentor automatique</h3>
+              <p class="vehicle-lead">Votre partenaire d'apprentissage.</p>
+              <p>
+                Moderne, confortable et à boîte automatique, la Cupra
+                Formentor vous laisse vous concentrer sur la route et votre
+                environnement. Équipée pour l'enseignement, elle offre un cadre
+                serein et sécurisé, du premier cours à l'examen pratique.
+              </p>
+            </article>
+            <article class="vehicle-card">
+              <img src="assets/img/services_cat_BE.webp" alt="" width="200" height="200" loading="lazy" />
+              <h3>Ensemble remorque BE</h3>
+              <p class="vehicle-lead">Un équipement dédié à votre formation.</p>
+              <p>
+                La formation remorque peut se faire avec le véhicule et la
+                remorque de l'auto-école, ou avec votre propre ensemble. Vous
+                travaillez les manœuvres, l'attelage, le dételage, le chargement
+                et la circulation, pour l'examen comme pour votre quotidien.
+              </p>
+            </article>
           </div>
         </div>
       </section>
@@ -146,7 +228,7 @@
           </p>
           <div class="hero-actions">
             <a href="contact.html" class="btn">Me contacter</a>
-            <a href="services.html" class="btn btn-secondary">Voir les services</a>
+            <a href="services.html" class="btn btn-secondary">Voir les formations</a>
           </div>
         </div>
       </section>
@@ -168,12 +250,12 @@
           <h3>Coordonnées</h3>
 
           <a href="tel:+41797660994">
-            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone" /></svg>
             079 766 09 94
           </a>
 
           <a href="mailto:contact@np-autoecole.ch">
-            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail" /></svg>
             contact@np-autoecole.ch
           </a>
         </div>
@@ -181,22 +263,25 @@
         <div class="footer-actions">
           <h3>Contact rapide</h3>
 
-          <a href="contact.html" class="btn-outline footer-btn">Formulaire</a>
-
-          <a href="https://wa.me/41797660994" class="btn-outline footer-btn">
-            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-            WhatsApp
-          </a>
+          <div class="footer-btns">
+            <a href="contact.html" class="btn-outline footer-btn">Formulaire</a>
+            <a href="https://wa.me/41797660994" class="btn-outline footer-btn">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp" /></svg>
+              WhatsApp
+            </a>
+          </div>
         </div>
       </div>
 
       <nav class="container footer-links" aria-label="Pages du site">
-        <a href="services.html">Services et tarifs</a>
+        <a href="services.html">Formations</a>
+        <a href="pricing.html">Tarifs</a>
+        <a href="procedure.html">Obtenir son permis B</a>
+        <a href="procedure-be.html">Obtenir son permis BE</a>
+        <a href="faq.html">Questions fréquentes</a>
         <a href="about.html">À propos</a>
         <a href="success.html">Réussites</a>
-        <a href="procedure.html">Procédure du permis</a>
-        <a href="faq.html">Questions fréquentes</a>
-        <a href="contact.html">Contact</a>
+        <a href="contact.html">Réserver</a>
         <a href="privacy.html">Protection des données &amp; mentions légales</a>
       </nav>
 
@@ -217,11 +302,10 @@
       rel="noopener"
       aria-label="Contacter NP Auto-école sur WhatsApp"
     >
-      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp" /></svg>
       <span class="whatsapp-float-label">WhatsApp</span>
     </a>
 
-    <script src="assets/script/sensibilisation-dates.js?v=11"></script>
-    <script src="assets/script/script.js?v=11"></script>
+    <script src="assets/script/script.js?v=15"></script>
   </body>
 </html>

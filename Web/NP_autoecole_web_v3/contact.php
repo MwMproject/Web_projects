@@ -123,6 +123,8 @@ $service    = clean(postString('service'));
 $dateCours  = clean(postString('date-cours'));
 $heureCours = clean(postString('heure-cours'));
 $message    = clean(postString('message'));
+$region     = clean(postString('region'));
+$dejaEleve  = clean(postString('deja-eleve'));
 
 // ── Validation ──
 $allowedServices = [
@@ -137,10 +139,17 @@ $allowedServices = [
     'Pack 5 cours',
     'Pack 10 cours',
 ];
-$allowedTimes = ['07:00', '08:00', '09:00', '10:00', '15:00', '16:00', '17:00', '18:00'];
+$allowedTimes = ['10:00', '11:00', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+$allowedRegions = ['', 'Lausanne', 'Épalinges', 'Renens', 'Échallens', 'Bercher', 'Cheseaux', 'Yverdon-les-Bains', 'Chavornay', 'Autre lieu'];
+$allowedEleve = ['', 'oui', 'non'];
+// Téléphone obligatoire (confirmation par WhatsApp) : au moins 9 chiffres
+$phoneDigits = preg_replace('~\D~', '', $telephone);
 
 if (
-    $nom === '' || $prenom === '' || !$email || $message === '' ||
+    $nom === '' || $prenom === '' || !$email ||
+    strlen($phoneDigits) < 9 ||
+    !in_array($region, $allowedRegions, true) ||
+    !in_array($dejaEleve, $allowedEleve, true) ||
     !in_array($service, $allowedServices, true) ||
     textLength($nom) > MAX_NAME_LENGTH ||
     textLength($prenom) > MAX_NAME_LENGTH ||
@@ -158,7 +167,7 @@ if (count($links[0]) > 3) {
 }
 
 // ── Construction du corps HTML ──
-$servicesAvecCreneau = ['Cours Cat B', 'Cours Cat BE', 'Reprise de confiance'];
+$servicesAvecCreneau = ['Cours Cat B', 'Cours Cat BE', 'Reprise de confiance', 'Permis étranger', 'Aide théorie', 'Pack 5 cours', 'Pack 10 cours'];
 $needsBooking = in_array($service, $servicesAvecCreneau, true);
 
 if ($needsBooking) {
@@ -193,7 +202,15 @@ $body = "
       </tr>
       <tr>
         <td style='padding: 10px 0; color: #6e6257; font-weight: bold;'>Téléphone</td>
-        <td style='padding: 10px 0; color: #16110c;'>" . ($telephone ?: 'Non renseigné') . "</td>
+        <td style='padding: 10px 0; color: #16110c;'>{$telephone}</td>
+      </tr>
+      <tr>
+        <td style='padding: 10px 0; color: #6e6257; font-weight: bold;'>Déjà élève</td>
+        <td style='padding: 10px 0; color: #16110c;'>" . ($dejaEleve === 'oui' ? 'Oui' : ($dejaEleve === 'non' ? 'Non, nouvel élève' : 'Non précisé')) . "</td>
+      </tr>
+      <tr>
+        <td style='padding: 10px 0; color: #6e6257; font-weight: bold;'>Région / lieu</td>
+        <td style='padding: 10px 0; color: #16110c;'>" . ($region ?: 'Non précisé') . "</td>
       </tr>
       <tr>
         <td style='padding: 10px 0; color: #6e6257; font-weight: bold;'>Service souhaité</td>
@@ -216,7 +233,7 @@ $body .= "
     </table>
     <div style='margin-top: 24px; padding: 18px; background: #fff; border-radius: 10px; border: 1px solid #e8ddd0;'>
       <p style='margin: 0 0 8px; color: #6e6257; font-weight: bold;'>Message :</p>
-      <p style='margin: 0; color: #16110c; line-height: 1.7;'>" . nl2br($message) . "</p>
+      <p style='margin: 0; color: #16110c; line-height: 1.7;'>" . ($message !== '' ? nl2br($message) : 'Pas de message.') . "</p>
     </div>
     <p style='margin-top: 24px; color: #a09487; font-size: 13px; text-align: center;'>
       Envoyé depuis le formulaire de contact — {$SITE_NAME}
@@ -242,7 +259,7 @@ try {
     $mail->isHTML(true);
     $mail->Subject = "Nouvelle demande — {$service} — {$prenom} {$nom}";
     $mail->Body    = $body;
-    $mail->AltBody = "Nouvelle demande de {$prenom} {$nom}\nService : {$service}\nEmail : {$email}\nTéléphone : " . ($telephone ?: 'Non renseigné') . "\nMessage : {$message}";
+    $mail->AltBody = "Nouvelle demande de {$prenom} {$nom}\nService : {$service}\nEmail : {$email}\nTéléphone : {$telephone}\nRégion : " . ($region ?: 'Non précisé') . "\nDéjà élève : " . ($dejaEleve ?: 'Non précisé') . "\nMessage : {$message}";
 
     $mail->send();
 

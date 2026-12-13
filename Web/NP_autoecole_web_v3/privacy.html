@@ -3,6 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Les animations d'apparition ne s'appliquent que si le JS tourne.
+         Filet de sécurité : si script.js ne s'est pas lancé après 3 s, tout s'affiche. -->
+    <script>
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.npRevealReady) document.documentElement.classList.remove("js");
+      }, 3000);
+    </script>
 
     <title>Protection des données et mentions légales | NP Auto-école</title>
     <meta name="description" content="Protection des données (nLPD) et mentions légales du site NP Auto-école : responsable, données collectées par le formulaire de contact, prestataires et droits des personnes." />
@@ -28,14 +36,22 @@
     <!-- Polices hébergées sur le site ; les deux plus utilisées sont préchargées -->
     <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/poppins-latin-700.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/style/fonts.css?v=11" />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
-    />
-    <link rel="stylesheet" href="assets/style/style.css?v=11" />
+    <link rel="stylesheet" href="assets/style/fonts.css?v=15" />
+    <link rel="stylesheet" href="assets/style/style.css?v=15" />
   </head>
   <body>
+    <!-- Icônes (tracés inspirés de Lucide, licence ISC) -->
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position: absolute; width: 0; height: 0; overflow: hidden">
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
+      <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" transform="translate(7.2 6.8) scale(.42)" stroke-width="3.6" /></symbol>
+      <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" /></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M8 12h.01M12 12h.01M16 12h.01" /></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7" /></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></symbol>
+    </svg>
     <a class="skip-link" href="#contenu">Aller au contenu</a>
 
     <header class="site-header">
@@ -64,12 +80,36 @@
 
         <ul class="nav-links" id="site-menu">
           <li><a href="./">Accueil</a></li>
-          <li><a href="services.html">Services</a></li>
+          <li class="has-sub">
+            <a href="services.html">Formations</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-formations">
+              <span class="visually-hidden">Afficher le sous-menu Formations</span>
+            </button>
+            <ul class="sub-menu" id="sub-formations">
+              <li><a href="services.html#permis-b">Permis voiture B</a></li>
+              <li><a href="services.html#permis-be">Permis remorque BE</a></li>
+              <li><a href="services.html#sensibilisation">Cours de sensibilisation</a></li>
+              <li><a href="services.html#premiers-secours">Premiers secours</a></li>
+              <li><a href="services.html#aide-theorique">Aide théorique</a></li>
+              <li><a href="services.html#reprise-confiance">Reprise de confiance</a></li>
+              <li><a href="services.html#permis-etranger">Permis étranger</a></li>
+            </ul>
+          </li>
+          <li><a href="pricing.html">Tarifs</a></li>
+          <li class="has-sub">
+            <a href="procedure.html">Guide du permis</a>
+            <button class="sub-toggle" type="button" aria-expanded="false" aria-controls="sub-guide">
+              <span class="visually-hidden">Afficher le sous-menu Guide du permis</span>
+            </button>
+            <ul class="sub-menu" id="sub-guide">
+              <li><a href="procedure.html">Obtenir son permis B</a></li>
+              <li><a href="procedure-be.html">Obtenir son permis BE</a></li>
+              <li><a href="faq.html">Questions fréquentes</a></li>
+            </ul>
+          </li>
           <li><a href="about.html">À propos</a></li>
           <li><a href="success.html">Réussites</a></li>
-          <li><a href="procedure.html">Procédure</a></li>
-          <li><a href="faq.html">FAQ</a></li>
-          <li><a href="contact.html">Contact</a></li>
+          <li><a href="contact.html" class="nav-cta">Réserver</a></li>
         </ul>
       </nav>
     </header>
@@ -88,8 +128,7 @@
           <h2>Responsable du traitement</h2>
           <p>
             NP Auto-école — Nicolas Peneveyre<br />
-            <mark class="todo">[À COMPLÉTER : rue et numéro]</mark><br />
-            <mark class="todo">[À COMPLÉTER : NPA]</mark> Chavornay, Suisse<br />
+            Bercher (VD), Suisse<br />
             E-mail : <a href="mailto:contact@np-autoecole.ch">contact@np-autoecole.ch</a><br />
             Téléphone : <a href="tel:+41797660994">079 766 09 94</a>
           </p>
@@ -102,9 +141,10 @@
           <h3>Formulaire de contact</h3>
           <p>
             Lorsque vous envoyez une demande par le formulaire, nous recevons
-            par e-mail : nom, prénom, adresse e-mail, numéro de téléphone (si
-            vous le donnez), service souhaité, date et heure proposées pour un
-            cours, et votre message.
+            par e-mail : nom, prénom, adresse e-mail, numéro de téléphone,
+            formation souhaitée, région de rendez-vous, si vous êtes déjà
+            élève, date et heure proposées pour un cours, et votre message
+            éventuel.
           </p>
           <p>
             Ces données servent uniquement à répondre à votre demande et à
@@ -115,13 +155,6 @@
             Pour limiter les abus, l'adresse IP de l'expéditeur est
             enregistrée sous forme chiffrée (empreinte non réversible) pendant
             une heure au maximum, afin de limiter le nombre d'envois.
-          </p>
-
-          <h3>Inscription au cours de sensibilisation</h3>
-          <p>
-            L'inscription au cours de sensibilisation se fait par un
-            formulaire Google Forms. Les données que vous y saisissez sont
-            traitées par Google selon sa propre politique de confidentialité.
           </p>
 
           <h3>Prise de contact par WhatsApp</h3>
@@ -152,15 +185,6 @@
               hébergement du site et envoi des e-mails.
             </li>
             <li>
-              <strong>Google</strong> : formulaire d'inscription au cours de
-              sensibilisation (Google Forms). Les polices de caractères sont
-              hébergées directement sur ce site.
-            </li>
-            <li>
-              <strong>Cloudflare (cdnjs)</strong> : chargement des icônes du
-              site, ce qui lui transmet votre adresse IP.
-            </li>
-            <li>
               <strong>Meta (WhatsApp, Instagram)</strong> : uniquement si vous
               cliquez sur un lien WhatsApp ou Instagram.
             </li>
@@ -172,11 +196,22 @@
 
           <h2>Durée de conservation</h2>
           <p>
-            Les demandes reçues par le formulaire sont conservées
-            <mark class="todo">[À COMPLÉTER : durée, par ex. le temps de la
-            formation puis 12 mois]</mark>, puis supprimées, sauf obligation
-            légale de conservation (comptabilité).
+            Les demandes reçues par le formulaire sont conservées aussi
+            longtemps que nécessaire pour y répondre et, si vous suivez une
+            formation, pendant toute sa durée. Elles sont ensuite supprimées,
+            sauf obligation légale de conservation :
           </p>
+          <ul>
+            <li>
+              <strong>cartes de formation et fiches hebdomadaires</strong> :
+              deux ans, comme l'exige l'ordonnance sur les moniteurs de
+              conduite (OMCo, art. 16) ;
+            </li>
+            <li>
+              <strong>pièces comptables</strong> (factures, paiements) : dix
+              ans, selon le Code des obligations (CO, art. 958f).
+            </li>
+          </ul>
 
           <h2>Vos droits</h2>
           <p>
@@ -190,9 +225,9 @@
           <h2>Mentions légales</h2>
           <p>
             <strong>Éditeur du site :</strong> NP Auto-école — Nicolas
-            Peneveyre, Chavornay (VD)<br />
+            Peneveyre, Bercher (VD)<br />
             <strong>Numéro IDE :</strong>
-            <mark class="todo">[À COMPLÉTER si l'entreprise est inscrite, sinon supprimer cette ligne]</mark><br />
+            CHE-219.535.209<br />
             <strong>Hébergement :</strong> Infomaniak Network SA, Genève,
             Suisse<br />
             <strong>Conception du site :</strong>
@@ -225,12 +260,12 @@
           <h3>Coordonnées</h3>
 
           <a href="tel:+41797660994">
-            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-phone" /></svg>
             079 766 09 94
           </a>
 
           <a href="mailto:contact@np-autoecole.ch">
-            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail" /></svg>
             contact@np-autoecole.ch
           </a>
         </div>
@@ -238,22 +273,25 @@
         <div class="footer-actions">
           <h3>Contact rapide</h3>
 
-          <a href="contact.html" class="btn-outline footer-btn">Formulaire</a>
-
-          <a href="https://wa.me/41797660994" class="btn-outline footer-btn">
-            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-            WhatsApp
-          </a>
+          <div class="footer-btns">
+            <a href="contact.html" class="btn-outline footer-btn">Formulaire</a>
+            <a href="https://wa.me/41797660994" class="btn-outline footer-btn">
+              <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp" /></svg>
+              WhatsApp
+            </a>
+          </div>
         </div>
       </div>
 
       <nav class="container footer-links" aria-label="Pages du site">
-        <a href="services.html">Services et tarifs</a>
+        <a href="services.html">Formations</a>
+        <a href="pricing.html">Tarifs</a>
+        <a href="procedure.html">Obtenir son permis B</a>
+        <a href="procedure-be.html">Obtenir son permis BE</a>
+        <a href="faq.html">Questions fréquentes</a>
         <a href="about.html">À propos</a>
         <a href="success.html">Réussites</a>
-        <a href="procedure.html">Procédure du permis</a>
-        <a href="faq.html">Questions fréquentes</a>
-        <a href="contact.html">Contact</a>
+        <a href="contact.html">Réserver</a>
         <a href="privacy.html">Protection des données &amp; mentions légales</a>
       </nav>
 
@@ -274,11 +312,10 @@
       rel="noopener"
       aria-label="Contacter NP Auto-école sur WhatsApp"
     >
-      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+      <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-whatsapp" /></svg>
       <span class="whatsapp-float-label">WhatsApp</span>
     </a>
 
-    <script src="assets/script/sensibilisation-dates.js?v=11"></script>
-    <script src="assets/script/script.js?v=11"></script>
+    <script src="assets/script/script.js?v=15"></script>
   </body>
 </html>

@@ -17,6 +17,44 @@ nav?.querySelectorAll("a").forEach((link) => {
   });
 });
 
+// SOUS-MENUS (Formations, Guide du permis)
+// Mobile : liste repliée sous le lien ; ordinateur : liste flottante (aussi au survol, en CSS)
+const narrowNav = window.matchMedia("(max-width: 900px)");
+
+document.querySelectorAll(".sub-toggle").forEach((toggle) => {
+  const subMenu = document.getElementById(toggle.getAttribute("aria-controls"));
+  const item = toggle.closest(".has-sub");
+  if (!subMenu || !item) return;
+
+  const setOpen = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    subMenu.hidden = narrowNav.matches && !open;
+  };
+
+  toggle.addEventListener("click", () =>
+    setOpen(toggle.getAttribute("aria-expanded") !== "true"),
+  );
+
+  // Ordinateur : se ferme quand le focus quitte la rubrique, avec Échap ou un clic ailleurs
+  item.addEventListener("focusout", (event) => {
+    if (!narrowNav.matches && event.relatedTarget && !item.contains(event.relatedTarget)) {
+      setOpen(false);
+    }
+  });
+  item.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (!narrowNav.matches && !item.contains(event.target)) setOpen(false);
+  });
+
+  narrowNav.addEventListener("change", () => setOpen(false));
+  setOpen(false);
+});
+
 // MODAL SERVICES
 // <dialog> natif : le navigateur gère le focus, Échap et le retour du focus
 const modal = document.querySelector("#service-modal");
@@ -161,6 +199,8 @@ const reviewIndicators = document.createElement("div");
 const reviewStatus = document.createElement("p");
 let reviewIndex = 0;
 let reviewAutoplay = null;
+let reviewPausedByUser = false;
+const reviewToggle = document.createElement("button");
 const reviewDelay = 6500;
 const prefersReducedMotion = window.matchMedia(
   "(prefers-reduced-motion: reduce)",
@@ -193,7 +233,13 @@ function stopReviewAutoplay() {
 
 function startReviewAutoplay() {
   stopReviewAutoplay();
-  if (prefersReducedMotion || reviewCards.length < 2 || document.hidden) return;
+  if (
+    reviewPausedByUser ||
+    prefersReducedMotion ||
+    reviewCards.length < 2 ||
+    document.hidden
+  )
+    return;
 
   reviewAutoplay = window.setInterval(() => {
     reviewIndex = (reviewIndex + 1) % reviewCards.length;
@@ -222,6 +268,28 @@ if (reviewCards.length) {
     });
     reviewIndicators.append(indicator);
   });
+
+  // Bouton pause / lecture du défilement automatique (WCAG 2.2.2)
+  if (!prefersReducedMotion && reviewCards.length > 1) {
+    reviewToggle.type = "button";
+    reviewToggle.className = "review-toggle";
+    const updateToggle = () => {
+      reviewToggle.setAttribute(
+        "aria-label",
+        reviewPausedByUser
+          ? "Reprendre le défilement des avis"
+          : "Mettre en pause le défilement des avis",
+      );
+      reviewToggle.dataset.state = reviewPausedByUser ? "paused" : "playing";
+    };
+    reviewToggle.addEventListener("click", () => {
+      reviewPausedByUser = !reviewPausedByUser;
+      updateToggle();
+      if (reviewPausedByUser) stopReviewAutoplay();
+    });
+    updateToggle();
+    reviewIndicators.prepend(reviewToggle);
+  }
 
   reviewStatus.className = "visually-hidden";
   reviewStatus.setAttribute("role", "status");
@@ -309,6 +377,8 @@ if ("IntersectionObserver" in window) {
 } else {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 }
+// Signale au <head> que les animations sont prises en charge (sinon tout reste visible)
+window.npRevealReady = true;
 
 // FORMULAIRE CONTACT + RESERVATION
 const form = document.querySelector(".contact-form");
@@ -336,6 +406,10 @@ const servicesAvecCreneau = [
   "Cours Cat B",
   "Cours Cat BE",
   "Reprise de confiance",
+  "Permis étranger",
+  "Aide théorie",
+  "Pack 5 cours",
+  "Pack 10 cours",
 ];
 
 function formatDateForInput(date) {
