@@ -87,9 +87,9 @@ img {
   scroll-margin-top: calc(var(--header-h) + 20px);
 }
 
-.section h2:where(:not(.category-title)),
+.section h2,
 .about-text h2,
-.services h2:where(:not(.category-title)),
+.services h2,
 .reussites h2,
 .reviews h2,
 .procedure h2,
@@ -99,9 +99,9 @@ img {
   line-height: 1.1;
 }
 
-.section h2:where(:not(.category-title))::after,
+.section h2::after,
 .about-text h2::after,
-.services h2:where(:not(.category-title))::after,
+.services h2::after,
 .reussites h2::after,
 .reviews h2::after,
 .procedure h2::after,
@@ -150,11 +150,6 @@ img {
 .logo-img {
   width: auto;
   filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
-}
-
-.logo {
-  font-weight: 700;
-  font-size: 20px;
 }
 
 .nav-links {
@@ -416,76 +411,6 @@ img {
   text-align: center;
 }
 
-.services-category {
-  margin: 54px auto 0;
-  text-align: left;
-}
-
-.category-title {
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
-  font-weight: 800;
-}
-
-.category-title::before {
-  content: "";
-  background: var(--brand);
-}
-
-.services-row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.service-item {
-  position: relative;
-  display: grid;
-  grid-template-columns: 92px minmax(0, 1fr) auto 22px;
-  align-items: center;
-  gap: 18px;
-  padding: 18px 20px;
-  overflow: hidden;
-  border: 1px solid var(--line);
-  cursor: pointer;
-  transition:
-    transform 0.22s ease,
-    box-shadow 0.22s ease,
-    border-color 0.22s ease,
-    background 0.22s ease;
-}
-
-.service-item::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  opacity: 0;
-  transition: opacity 0.22s ease;
-}
-
-.service-item:hover {
-  background: #fff;
-}
-
-.service-item:hover::before {
-  opacity: 1;
-}
-
-.service-icon {
-  width: 92px;
-  height: 92px;
-  object-fit: contain;
-  padding: 10px;
-  border: 1px solid rgba(181, 116, 28, 0.14);
-}
-
-.service-info {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-  min-width: 0;
-}
-
 .service-name {
   font-family: "Poppins", sans-serif;
   color: var(--text);
@@ -514,11 +439,6 @@ button.service-name:focus-visible {
   outline: none;
 }
 
-.service-item:has(.service-name:focus-visible) {
-  outline: 3px solid var(--brand);
-  outline-offset: 3px;
-}
-
 .service-desc {
   color: var(--muted);
   font-size: 14px;
@@ -530,137 +450,9 @@ button.service-name:focus-visible {
   font-weight: 850;
 }
 
-.service-arrow {
-  color: rgba(22, 17, 12, 0.34);
-  line-height: 1;
-  transition:
-    transform 0.22s ease,
-    color 0.22s ease;
-}
-
-.service-item:hover .service-arrow {
-  color: var(--brand);
-  transform: translateX(3px);
-}
-
-.card-details {
-  display: none;
-}
-
-.tarif {
-  margin: 8px 0 22px;
-  font-family: "Poppins", sans-serif;
-  font-size: clamp(28px, 4vw, 42px);
-  line-height: 1;
-  font-weight: 800;
-  color: var(--brand-dark);
-}
-
-.card-details p {
-  margin-bottom: 16px;
-  color: #4c443b;
-  line-height: 1.75;
-}
-
-.card-details ul {
-  margin: 14px 0 6px;
-  padding-left: 0;
-  list-style: none;
-  color: #352c23;
-}
-
-.card-details li {
-  margin-bottom: 8px;
-}
-
-.sensi-dates-block {
-  margin-top: 22px;
-  padding: 18px;
-  border: 1px solid rgba(181, 116, 28, 0.22);
-  background: rgba(255, 255, 255, 0.66);
-}
-
-.sensi-dates-block h4 {
-  margin: 0 0 12px;
-  color: var(--brand-dark);
-  font-family: "Poppins", sans-serif;
-  font-size: 18px;
-  line-height: 1.2;
-}
-
-.sensi-dates-empty {
-  margin: 0;
-  color: var(--muted);
-}
-
-.sensi-dates-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.sensi-dates-list li {
-  display: grid;
-  gap: 4px;
-  margin: 0;
-  padding: 12px 14px;
-  color: #352c23;
-  background: #fff;
-  border: 1px solid rgba(181, 116, 28, 0.14);
-}
-
-.sensi-dates-list strong {
-  color: var(--text);
-  font-weight: 800;
-  text-transform: capitalize;
-}
-
-.sensi-dates-list span {
-  color: var(--brand-dark);
-  font-weight: 750;
-}
-
-.sensi-dates-list small {
-  color: var(--muted);
-  font-size: 13px;
-}
-
-@media (max-width: 560px) {
-  .sensi-dates-list {
-    grid-template-columns: 1fr;
-  }
-}
-
-.service-book {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-top: 18px;
-}
-
-.services-note {
-  max-width: 900px;
-  margin: 42px auto 0;
-  padding: 16px 22px;
-  background: rgba(157, 112, 45, 0.1);
-  border: 1px solid rgba(157, 112, 45, 0.25);
-  border-left: 4px solid #9d702d;
-  color: #444;
-  font-size: 15px;
-  line-height: 1.6;
-  text-align: center;
-}
-
 /* ==========================================
    BADGE ÉCONOMIE PACK
 ========================================== */
-
-.featured-pack {
-  overflow: visible;
-}
 
 .pack-badge {
   position: absolute;
@@ -669,99 +461,6 @@ button.service-name:focus-visible {
   font-size: 13px;
   font-weight: 800;
   letter-spacing: 0.03em;
-}
-
-/* ==================================================
-   MODAL SERVICES
-================================================== */
-
-/* <dialog> natif : focus, Échap, top layer et page inerte gérés par le navigateur */
-.service-modal {
-  width: min(720px, calc(100% - 44px));
-  max-width: none;
-  max-height: 84svh;
-  margin: auto;
-  overflow-y: auto;
-  padding: clamp(28px, 5vw, 56px);
-  color: inherit;
-  background: #fffaf3;
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.38);
-}
-
-/* Empêche le défilement de la page derrière la modale */
-.service-modal:modal {
-  overscroll-behavior: contain;
-}
-
-.service-modal::backdrop {
-  background: rgba(10, 9, 7, 0.58);
-  backdrop-filter: blur(14px);
-  overflow: hidden;
-  overscroll-behavior: contain;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .service-modal[open] {
-    animation: modal-in 0.25s ease;
-  }
-
-  .service-modal[open]::backdrop {
-    animation: modal-fade 0.25s ease;
-  }
-}
-
-@keyframes modal-in {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.98);
-  }
-}
-
-@keyframes modal-fade {
-  from {
-    opacity: 0;
-  }
-}
-
-.modal-title {
-  margin: 0 48px 4px 0;
-  font-family: "Poppins", sans-serif;
-  font-size: clamp(22px, 3vw, 30px);
-  font-weight: 800;
-  line-height: 1.2;
-  color: var(--text);
-}
-
-.modal-close {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  width: 42px;
-  height: 42px;
-  border: 1px solid var(--line);
-  background: #fff;
-  color: var(--text);
-  font-size: 18px;
-  cursor: pointer;
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease;
-}
-
-.modal-close:hover {
-  transform: rotate(90deg);
-  background: var(--brand-soft);
-}
-
-.modal-body li {
-  list-style: none;
-}
-
-.modal-body .service-book {
-  display: flex;
-  width: fit-content;
-  margin: 45px auto 0;
 }
 
 /* ==================================================
@@ -1102,10 +801,12 @@ button.service-name:focus-visible {
 .contact-form textarea {
   width: 100%;
   min-height: 54px;
-  border: 1px solid rgba(32, 24, 15, 0.14);
+  /* Contour au moins 3:1 sur fond clair pour bien voir où écrire */
+  border: 1px solid rgba(32, 24, 15, 0.5);
   padding: 0 18px;
   font-family: inherit;
-  font-size: 15px;
+  /* 16px minimum : évite le zoom automatique de l'iPhone au toucher du champ */
+  font-size: 16px;
   color: #111;
   background: rgba(255, 255, 255, 0.82);
   transition:
@@ -1179,14 +880,9 @@ button.service-name:focus-visible {
   border: none;
 }
 
-.form-success,
 .form-error {
   text-align: center;
   font-weight: 800;
-}
-
-.form-success {
-  color: #237a3c;
 }
 
 .form-error {
@@ -1298,7 +994,7 @@ button.service-name:focus-visible {
 ================================================== */
 
 /* Sans JS, tout reste visible : la classe .js est posée dans le <head> */
-.js :is(.about-container, .service-item, .instagram-card, .step, .contact-info-bar, .contact-form):not(.is-visible) {
+.js :is(.about-container, .instagram-card, .step, .contact-info-bar, .contact-form):not(.is-visible) {
   opacity: 0;
   transform: translateY(18px);
 }
@@ -1314,9 +1010,6 @@ button.service-name:focus-visible {
     font-size: 13px;
   }
 
-  .services-row {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 900px) {
@@ -1427,17 +1120,6 @@ button.service-name:focus-visible {
     width: 100%;
   }
 
-  .service-item {
-    grid-template-columns: 78px 1fr 20px;
-    gap: 14px;
-    padding: 16px;
-  }
-
-  .service-icon {
-    width: 78px;
-    height: 78px;
-  }
-
   .service-price {
     grid-column: 2 / 4;
     width: fit-content;
@@ -1445,10 +1127,6 @@ button.service-name:focus-visible {
 
   .pack-badge {
     font-size: 11px;
-  }
-
-  .featured-pack .service-info {
-    padding-top: 34px;
   }
 
   .instagram-grid {
@@ -1492,26 +1170,12 @@ button.service-name:focus-visible {
     font-size: 11px;
   }
 
-  .service-item {
-    grid-template-columns: 66px 1fr 18px;
-  }
-
-  .service-icon {
-    width: 66px;
-    height: 66px;
-    padding: 7px;
-  }
-
   .service-price {
     grid-column: 1 / 4;
   }
 
   .pack-badge {
     font-size: 10px;
-  }
-
-  .featured-pack .service-info {
-    padding-top: 38px;
   }
 
   .instagram-grid {
@@ -1823,9 +1487,9 @@ body::before {
   padding: clamp(82px, 8vw, 118px) 0;
 }
 
-.section h2:where(:not(.category-title)),
+.section h2,
 .about-text h2,
-.services h2:where(:not(.category-title)),
+.services h2,
 .reussites h2,
 .reviews h2,
 .procedure h2,
@@ -1834,9 +1498,9 @@ body::before {
   letter-spacing: -0.055em;
 }
 
-.section h2:where(:not(.category-title))::after,
+.section h2::after,
 .about-text h2::after,
-.services h2:where(:not(.category-title))::after,
+.services h2::after,
 .reussites h2::after,
 .reviews h2::after,
 .procedure h2::after,
@@ -1879,63 +1543,12 @@ body::before {
   box-shadow: none;
 }
 
-.category-title {
-  display: flex;
-  width: 100%;
-  padding: 0 0 14px;
-  border: 0;
-  border-bottom: 1px solid rgba(22, 17, 12, 0.18);
-  border-radius: 0;
-  color: var(--text);
-  font-size: 20px;
-  letter-spacing: -0.025em;
-}
-
-.category-title::before {
-  width: 30px;
-  height: 3px;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.services-row {
-  gap: 14px;
-}
-
-.service-item {
-  min-height: 130px;
-  border-color: rgba(22, 17, 12, 0.14);
-  border-radius: var(--v3-radius-md);
-  background: #faf9f7;
-  box-shadow: none;
-}
-
-.service-item::before {
-  width: 4px;
-  background: var(--brand);
-}
-
-.service-item:hover {
-  transform: translateY(-2px);
-  border-color: rgba(181, 116, 28, 0.58);
-  box-shadow: 0 14px 32px rgba(39, 27, 12, 0.09);
-}
-
-.service-icon {
-  border-radius: var(--v3-radius-sm);
-  background: #f0e9df;
-}
-
 .service-price {
   padding: 0;
   border-radius: 0;
   background: transparent;
   color: var(--brand-dark);
   font-size: 15px;
-}
-
-.service-arrow {
-  font-size: 27px;
 }
 
 .pack-badge {
@@ -1946,20 +1559,6 @@ body::before {
   background: #277d30;
   box-shadow: none;
   transform: none;
-}
-
-.services-note,
-.sensi-dates-block,
-.sensi-dates-list li {
-  border-radius: var(--v3-radius-sm);
-}
-
-.service-modal {
-  border-radius: var(--v3-radius-lg);
-}
-
-.modal-close {
-  border-radius: var(--v3-radius-sm);
 }
 
 .reussites {
@@ -2061,13 +1660,6 @@ body::before {
 }
 
 @media (max-width: 700px) {
-  .service-item {
-    border-radius: var(--v3-radius-md);
-  }
-
-  .service-icon {
-    border-radius: var(--v3-radius-sm);
-  }
 
   .contact-info-text,
   .contact-info-links,
@@ -2288,11 +1880,6 @@ body::before {
   padding-bottom: var(--v3-section-space);
 }
 
-.services-category {
-  margin-top: clamp(44px, 5vw, 62px);
-}
-
-.services-note,
 .instagram-grid,
 .google-rating,
 .reviews-carousel,
@@ -2739,12 +2326,6 @@ body::before {
   color: var(--brand-dark);
 }
 
-.prose mark.todo {
-  padding: 0 4px;
-  background: #ffe08a;
-  color: #3a2a00;
-}
-
 /* FAQ : <details> natif, ouvrable au clavier sans JS */
 .faq-list {
   max-width: 820px;
@@ -2865,11 +2446,6 @@ body::before {
   outline-offset: 3px;
 }
 
-.link-card .service-icon {
-  width: 72px;
-  height: 72px;
-}
-
 .link-card-body {
   display: flex;
   flex-direction: column;
@@ -2929,38 +2505,6 @@ body::before {
   font-weight: 600;
 }
 
-.home-reviews {
-  text-align: center;
-  background: var(--bg-soft);
-}
-
-.home-review-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-  gap: 18px;
-  margin-top: 34px;
-  text-align: start;
-}
-
-.home-review {
-  padding: 26px;
-  border: 1px solid var(--line);
-  border-radius: var(--v3-radius-lg);
-  background: #fff;
-}
-
-.home-review p {
-  margin-bottom: 14px;
-  color: #352c23;
-  line-height: 1.75;
-}
-
-.home-review footer {
-  color: var(--muted);
-  font-size: 14px;
-  font-weight: 600;
-}
-
 .cta-band {
   text-align: center;
   color: #fff;
@@ -2986,11 +2530,6 @@ body::before {
 
   .link-card {
     grid-template-columns: 60px minmax(0, 1fr);
-  }
-
-  .link-card .service-icon {
-    width: 60px;
-    height: 60px;
   }
 
   .link-card .service-price {
@@ -3073,10 +2612,22 @@ body::before {
   }
 }
 
-/* Ordinateur : pas de flèche, la liste s'ouvre au survol (ou au clavier) avec un léger fondu */
+/* Ordinateur : pas de flèche visible, la liste s'ouvre au survol avec un léger fondu.
+   Au clavier, la flèche n'apparaît que lorsqu'elle a le focus (Tab) et s'ouvre avec Entrée */
 @media (min-width: 901px) {
   .sub-toggle {
-    display: none;
+    position: absolute;
+    top: 50%;
+    right: -8px;
+    width: 20px;
+    height: 30px;
+    margin: 0;
+    translate: 0 -50%;
+    opacity: 0;
+  }
+
+  .sub-toggle:focus-visible {
+    opacity: 1;
   }
 
   .sub-menu {
@@ -3111,8 +2662,8 @@ body::before {
     height: 10px;
   }
 
-  /* Clavier : le sous-menu s'ouvre quand le focus arrive sur la rubrique */
-  .has-sub:focus-within > .sub-menu {
+  /* Clavier : le sous-menu s'ouvre seulement avec le bouton (Entrée ou Espace) */
+  .sub-toggle[aria-expanded="true"] + .sub-menu {
     opacity: 1;
     visibility: visible;
     translate: 0 0;
@@ -3120,7 +2671,7 @@ body::before {
   }
 
   /* Le lien parent garde son soulignement bronze tant que la liste est ouverte */
-  .has-sub:focus-within > a::after {
+  .has-sub:has(> .sub-toggle[aria-expanded="true"]) > a::after {
     transform: scaleX(1);
   }
 
@@ -3245,12 +2796,27 @@ a.google-rating {
 .link-cards-3 .link-card {
   grid-template-columns: 1fr;
   align-content: start;
+  justify-items: center;
   gap: 12px;
-  padding: 24px;
+  padding: 28px 24px;
+  text-align: center;
 }
 
 .link-cards-3 .link-card .service-price {
   grid-column: auto;
+}
+
+/* Contenu centré : tuile un peu plus grande, comme sur la page Formations */
+.link-cards-3 .link-card .icon-tile {
+  width: 84px;
+  height: 84px;
+  margin-bottom: 4px;
+  border-radius: 21px;
+}
+
+.link-cards-3 .link-card .icon-tile svg {
+  width: 54px;
+  height: 54px;
 }
 
 .section-more {
@@ -3400,48 +2966,147 @@ a.google-rating {
   transform: translateY(2px);
 }
 
-/* Encadré fixe sur toute la hauteur : infos en haut, bouton en bas */
+/* Encadré fixe sur toute la hauteur : icône et prix centrés, bouton en bas */
 .formation-aside {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  align-items: flex-start;
-  padding: 26px;
+  gap: 16px;
+  align-items: center;
+  padding: 34px 28px 28px;
   border: 1px solid rgba(22, 17, 12, 0.12);
   border-top: 3px solid var(--brand);
   border-radius: var(--v3-radius-md);
   background: #fff;
+  text-align: center;
 }
 
-.formation-aside img {
+/* Tuile sombre (rappel du menu noir et or), pictogramme en trait or.
+   Utilisée sur Formations, l'accueil et À propos */
+.icon-tile {
+  display: grid;
+  place-items: center;
+  width: 104px;
+  height: 104px;
+  margin-bottom: 6px;
+  border-radius: 26px;
+  background: linear-gradient(160deg, #221d16 0%, #0e0d0b 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(226, 177, 95, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 14px 26px -14px rgba(14, 13, 11, 0.7);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.icon-tile svg {
+  width: 64px;
+  height: 64px;
+  fill: none;
+  stroke: url(#f-gold);
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+
+@media (hover: hover) {
+  .formation-aside:hover .icon-tile,
+  .link-card:hover .icon-tile,
+  .vehicle-card:hover .icon-tile {
+    transform: translateY(-3px);
+    box-shadow:
+      inset 0 0 0 1px rgba(226, 177, 95, 0.75),
+      inset 0 1px 0 rgba(255, 255, 255, 0.06),
+      0 18px 30px -14px rgba(181, 116, 28, 0.55);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .icon-tile {
+    transition: none;
+  }
+}
+
+/* Tuiles plus petites : cartes de l'accueil et véhicules (À propos) */
+.link-card .icon-tile {
   width: 72px;
   height: 72px;
+  margin: 0;
+  border-radius: 18px;
+}
+
+.link-card .icon-tile svg {
+  width: 46px;
+  height: 46px;
+}
+
+.vehicle-card .icon-tile {
+  width: 84px;
+  height: 84px;
+  margin: 0;
+  border-radius: 21px;
+}
+
+.vehicle-card .icon-tile svg {
+  width: 54px;
+  height: 54px;
+}
+
+@media (max-width: 760px) {
+  .link-card .icon-tile {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+  }
+
+  .link-card .icon-tile svg {
+    width: 38px;
+    height: 38px;
+  }
 }
 
 .formation-price {
   font-family: "Poppins", sans-serif;
-  font-size: 32px;
+  font-size: 40px;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.05;
 }
 
 .formation-price span {
   display: block;
-  margin-top: 4px;
+  margin-top: 6px;
   color: rgba(32, 24, 15, 0.7);
   font-family: "Inter", sans-serif;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 500;
+}
+
+/* Petit trait bronze entre le prix et le texte */
+.formation-price::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 2px;
+  margin: 18px auto 0;
+  background: var(--brand);
+  opacity: 0.5;
 }
 
 .formation-note {
   color: rgba(32, 24, 15, 0.75);
-  font-size: 14px;
+  font-size: 15.5px;
   line-height: 1.6;
 }
 
 .formation-note a {
   color: var(--brand-dark);
+}
+
+.formation-aside .btn {
+  align-self: stretch;
+  justify-content: center;
+  text-align: center;
 }
 
 @media (max-width: 860px) {
@@ -3454,7 +3119,12 @@ a.google-rating {
   }
 }
 
+/* Ordinateur : le contenu se centre dans la hauteur, le bouton reste en bas */
 @media (min-width: 861px) {
+  .formation-aside .icon-tile {
+    margin-top: auto;
+  }
+
   .formation-aside .btn {
     margin-top: auto;
   }
@@ -3634,11 +3304,6 @@ a.google-rating {
   border-top: 3px solid var(--brand);
   border-radius: var(--v3-radius-md);
   background: #fff;
-}
-
-.vehicle-card img {
-  width: 64px;
-  height: 64px;
 }
 
 .vehicle-card h3 {

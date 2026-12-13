@@ -36,8 +36,8 @@
     <!-- Polices hébergées sur le site ; les deux plus utilisées sont préchargées -->
     <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/poppins-latin-700.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/style/fonts.css?v=15" />
-    <link rel="stylesheet" href="assets/style/style.css?v=15" />
+    <link rel="stylesheet" href="assets/style/fonts.css?v=19" />
+    <link rel="stylesheet" href="assets/style/style.css?v=19" />
   </head>
   <body>
     <!-- Icônes (tracés inspirés de Lucide, licence ISC) -->
@@ -45,10 +45,6 @@
       <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" /></symbol>
       <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2" /><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" /></symbol>
       <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" transform="translate(7.2 6.8) scale(.42)" stroke-width="3.6" /></symbol>
-      <symbol id="i-smile" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" /></symbol>
-      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" /></symbol>
-      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z" /><path d="M8 12h.01M12 12h.01M16 12h.01" /></symbol>
-      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7" /></symbol>
       <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5" /></symbol>
       <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></symbol>
     </svg>
@@ -113,6 +109,27 @@
         </ul>
       </nav>
     </header>
+    <!-- Icônes des formations (trait or sur tuile sombre) -->
+    <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position: absolute; width: 0; height: 0; overflow: hidden">
+      <defs>
+        <linearGradient id="f-gold" gradientUnits="userSpaceOnUse" x1="8" y1="8" x2="56" y2="56"><stop offset="0" stop-color="#f6d28b" /><stop offset=".55" stop-color="#d9a04a" /><stop offset="1" stop-color="#b5741c" /></linearGradient>
+        <g id="f-car-shape">
+          <path vector-effect="non-scaling-stroke" d="M14 43h-4a2 2 0 0 1-2-2v-6a4 4 0 0 1 3-3.9l7-1.7 6.7-7.2A6 6 0 0 1 29.1 20h11.3a6 6 0 0 1 4.6 2.2l5.6 7 4.4 1.1a4 4 0 0 1 3 3.9V41a2 2 0 0 1-2 2h-4" />
+          <path vector-effect="non-scaling-stroke" d="M24 43h18" />
+          <circle vector-effect="non-scaling-stroke" cx="19" cy="43" r="5" />
+          <circle vector-effect="non-scaling-stroke" cx="47" cy="43" r="5" />
+          <path vector-effect="non-scaling-stroke" d="M18.5 29.5h32" />
+        </g>
+      </defs>
+      <symbol id="f-car" viewBox="0 0 64 64"><use href="#f-car-shape" /><path d="M35 21v8.5" /></symbol>
+      <symbol id="f-trailer" viewBox="0 0 64 64"><use href="#f-car-shape" transform="translate(-5 8) scale(.66)" /><path d="M33.5 33.5h5.5" /><rect x="39" y="19" width="22" height="16" rx="2.5" /><circle cx="50" cy="37" r="3.3" /></symbol>
+      <symbol id="f-eye" viewBox="0 0 64 64"><path d="M6 32s9.5-15 26-15 26 15 26 15-9.5 15-26 15S6 32 6 32Z" /><circle cx="32" cy="32" r="7" /><path d="M32 9v4M17 12.5l2.2 3.4M47 12.5l-2.2 3.4" /></symbol>
+      <symbol id="f-checklist" viewBox="0 0 64 64"><rect x="14" y="12" width="36" height="44" rx="4" /><rect x="24" y="8" width="16" height="8" rx="2" /><path d="M21 28l3 3 5-6M34 29h10M21 41l3 3 5-6M34 42h10" /></symbol>
+      <symbol id="f-aid" viewBox="0 0 64 64"><path d="M26 12h12v14h14v12H38v14H26V38H12V26h14Z" /></symbol>
+      <symbol id="f-book" viewBox="0 0 64 64"><path d="M32 19c-5-3.8-12-5-22-4v31c10-1 17 .2 22 4 5-3.8 12-5 22-4V15c-10-1-17 .2-22 4Z" /><path d="M32 19v31" /><path d="M16 24c4 0 7.5.6 10 1.6M16 31c4 0 7.5.6 10 1.6M48 24c-4 0-7.5.6-10 1.6M48 31c-4 0-7.5.6-10 1.6" /></symbol>
+      <symbol id="f-return" viewBox="0 0 64 64"><path d="M50 22a21 21 0 1 0 3 14" /><path d="M52 11v11H41" /><use href="#f-car-shape" transform="translate(15.5 15) scale(.5)" /></symbol>
+      <symbol id="f-globe" viewBox="0 0 64 64"><circle cx="32" cy="32" r="21" /><ellipse cx="32" cy="32" rx="9" ry="21" /><path d="M11 32h42M14 21.5h36M14 42.5h36" /></symbol>
+    </svg>
 
     <main id="contenu">
       <section class="page-hero">
@@ -164,7 +181,7 @@
               </ul>
           </div>
           <aside class="formation-aside">
-            <img src="assets/img/services_cat_B.webp" alt="" width="200" height="200" loading="lazy" />
+            <span class="icon-tile"><svg aria-hidden="true" focusable="false"><use href="#f-car" /></svg></span>
             <p class="formation-price">98.- <span>la leçon de 50 min</span></p>
               <p class="formation-note">Packs de 5 ou 10 leçons : <a href="pricing.html">jusqu'à 80.- d'économie</a>.</p>
             <a href="contact.html?service=Cours+Cat+B#contact" class="btn">Réserver une leçon</a>
@@ -193,7 +210,7 @@
               </ul>
           </div>
           <aside class="formation-aside">
-            <img src="assets/img/services_cat_BE.webp" alt="" width="200" height="200" loading="lazy" />
+            <span class="icon-tile"><svg aria-hidden="true" focusable="false"><use href="#f-trailer" /></svg></span>
             <p class="formation-price">170.- <span>90 min avec votre véhicule et votre remorque</span></p>
               <p class="formation-note">250.- / 90 min avec le véhicule et la remorque de l'auto-école. <a href="procedure-be.html">Les étapes du permis BE</a></p>
             <a href="contact.html?service=Cours+Cat+BE#contact" class="btn">Réserver un cours remorque</a>
@@ -219,7 +236,7 @@
               </ul>
           </div>
           <aside class="formation-aside">
-            <img src="assets/img/services_sensi.webp" alt="" width="200" height="200" loading="lazy" />
+            <span class="icon-tile"><svg aria-hidden="true" focusable="false"><use href="#f-eye" /></svg></span>
             <p class="formation-price">200.- <span>le cours de 8 heures</span></p>
               <p class="formation-note">Les dates sont organisées selon les inscriptions : contactez-moi pour la prochaine session.</p>
             <a href="contact.html?service=Sensibilisation#contact" class="btn">Demander une date</a>
@@ -244,7 +261,7 @@
               </ul>
           </div>
           <aside class="formation-aside">
-            <img src="assets/img/services_premiers_secours.webp" alt="" width="200" height="200" loading="lazy" />
+            <span class="icon-tile"><svg aria-hidden="true" focusable="false"><use href="#f-aid" /></svg></span>
             <p class="formation-price">120.- <span>le cours</span></p>
             <a href="contact.html?service=Premiers+secours#contact" class="btn">S'inscrire à un cours</a>
           </aside>
@@ -261,7 +278,7 @@
               <p>L'objectif n'est pas seulement de connaître les bonnes réponses, mais d'en comprendre la logique pour pouvoir l'appliquer sur la route.</p>
           </div>
           <aside class="formation-aside">
-            <img src="assets/img/services_aide_theorie.webp" alt="" width="200" height="200" loading="lazy" />
+            <span class="icon-tile"><svg aria-hidden="true" focusable="false"><use href="#f-book" /></svg></span>
             <p class="formation-price">60.- <span>la séance de 60 min</span></p>
             <a href="contact.html?service=Aide+th%C3%A9orie#contact" class="btn">Réserver un cours de théorie</a>
           </aside>
@@ -278,7 +295,7 @@
               <p>Que vous ayez votre permis depuis quelques mois ou plusieurs années, je vous accompagne dans un cadre bienveillant et sans jugement. Nous travaillons ensemble sur les situations qui vous posent difficulté, pour retrouver confiance, autonomie et sérénité au volant.</p>
           </div>
           <aside class="formation-aside">
-            <img src="assets/img/services_reprise_confiance.webp" alt="" width="200" height="200" loading="lazy" />
+            <span class="icon-tile"><svg aria-hidden="true" focusable="false"><use href="#f-return" /></svg></span>
             <p class="formation-price">98.- <span>la leçon de 50 min</span></p>
             <a href="contact.html?service=Reprise+de+confiance#contact" class="btn">Retrouver confiance au volant</a>
           </aside>
@@ -301,7 +318,7 @@
               </ul>
           </div>
           <aside class="formation-aside">
-            <img src="assets/img/services_permis_etranger.webp" alt="" width="200" height="200" loading="lazy" />
+            <span class="icon-tile"><svg aria-hidden="true" focusable="false"><use href="#f-globe" /></svg></span>
             <p class="formation-price">98.- <span>la leçon de 50 min</span></p>
             <a href="contact.html?service=Permis+%C3%A9tranger#contact" class="btn">Préparer ma course de contrôle</a>
           </aside>
@@ -395,6 +412,6 @@
       <span class="whatsapp-float-label">WhatsApp</span>
     </a>
 
-    <script src="assets/script/script.js?v=15"></script>
+    <script src="assets/script/script.js?v=19"></script>
   </body>
 </html>
