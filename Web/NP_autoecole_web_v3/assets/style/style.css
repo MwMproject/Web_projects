@@ -16,6 +16,8 @@
 
   --brand: #b5741c;
   --brand-dark: #7c4708;
+  /* Or un peu plus foncé pour le texte blanc (contraste 5:1, minimum 4,5:1) */
+  --brand-strong: #9c6114;
   --brand-soft: rgba(181, 116, 28, 0.14);
 
   --line: rgba(32, 24, 15, 0.11);
@@ -314,7 +316,7 @@ img {
 .btn {
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.18);
-  background: linear-gradient(135deg, var(--brand), var(--brand-dark));
+  background: linear-gradient(135deg, var(--brand-strong), var(--brand-dark));
 }
 
 .btn:hover,
@@ -340,8 +342,8 @@ img {
 
 .btn-outline:hover {
   color: #fff;
-  background: var(--brand);
-  border-color: var(--brand);
+  background: var(--brand-strong);
+  border-color: var(--brand-strong);
   transform: translateY(-2px);
 }
 
@@ -2591,7 +2593,7 @@ body::before {
 
 .nav-links a.nav-cta {
   margin-left: 10px;
-  background: var(--brand);
+  background: var(--brand-strong);
   color: #fff;
 }
 
@@ -3165,7 +3167,7 @@ a.google-rating {
   right: 20px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: var(--brand);
+  background: var(--brand-strong);
   color: #fff;
   font-size: 12px;
   font-weight: 700;
