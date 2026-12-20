@@ -19,7 +19,12 @@
   position: absolute;
   z-index: -2;
   inset: -16px;
-  background: url("../img/bureau_3.webp") center 46% / cover no-repeat;
+  background: url("../img/bureau_3-1280.webp") center 46% / cover no-repeat;
+  /* Image floutée : 1280 px suffisent en 1x, 2400 px pour les écrans haute densité */
+  background-image: image-set(
+    url("../img/bureau_3-1280.webp") 1x,
+    url("../img/bureau_3-2400.webp") 2x
+  );
   filter: blur(5px) brightness(0.52) saturate(0.88);
   transform: scale(1.025);
 }
@@ -220,7 +225,7 @@
   justify-content: center;
   padding: 24px;
 }
-.dir-modal-overlay.open {
+.dir-modal-overlay[open] {
   display: flex;
 }
 .dir-modal-box {
@@ -375,7 +380,24 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
+  /* vrai <button> : zone cliquable un peu plus grande que le point */
+  width: 20px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
   cursor: pointer;
+}
+.tl-dot:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+/* Année au focus clavier aussi, pas seulement sur l'étape active */
+.tl-dot:focus-visible .tl-dot-label {
+  opacity: 1;
 }
 .tl-dot-circle {
   width: 10px;
@@ -415,6 +437,12 @@
 .tl-cards-track {
   display: flex;
   transition: transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tl-cards-track,
+  .tl-fill {
+    transition: none;
+  }
 }
 .tl-card {
   min-width: 100%;
@@ -462,6 +490,33 @@
 .tl-btn:hover {
   background: var(--primary);
   color: #fff;
+}
+.tl-btn:focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+.tl-btn > span {
+  display: inline-block;
+}
+
+/* Bouton pause : deux barres ; triangle « lecture » quand la pause est active */
+.tl-pause {
+  display: inline-grid;
+  place-items: center;
+  margin-left: 8px;
+}
+.tl-pause-icon {
+  width: 10px;
+  height: 12px;
+  border-inline: 3px solid currentColor;
+}
+.tl-pause[aria-pressed="true"] .tl-pause-icon {
+  width: 0;
+  height: 0;
+  border-block: 6px solid transparent;
+  border-inline: 10px solid currentColor;
+  border-inline-end: 0;
+  margin-left: 3px;
 }
 .tl-counter {
   font-size: 0.85rem;

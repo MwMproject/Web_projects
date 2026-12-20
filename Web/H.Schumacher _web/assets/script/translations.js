@@ -569,6 +569,11 @@
       "Michael Weiss rejoint la direction":
         "Michael Weiss tritt der Geschäftsleitung bei",
       Fermer: "Schliessen",
+      "Choisir une année": "Jahr auswählen",
+      "Étape précédente": "Vorheriger Schritt",
+      "Étape suivante": "Nächster Schritt",
+      "Mettre en pause le défilement automatique":
+        "Automatischen Wechsel anhalten",
       Actualités: "Aktuelles",
       "Suivez les dernières nouvelles et chantiers du bureau.":
         "Verfolgen Sie die neuesten Nachrichten und Projekte unseres Büros.",
@@ -1053,6 +1058,10 @@
       "Michael Weiss rejoint la direction":
         "Michael Weiss joins the management team",
       Fermer: "Close",
+      "Choisir une année": "Choose a year",
+      "Étape précédente": "Previous step",
+      "Étape suivante": "Next step",
+      "Mettre en pause le défilement automatique": "Pause automatic rotation",
       Actualités: "News",
       "Suivez les dernières nouvelles et chantiers du bureau.":
         "Follow the latest news and projects from our firm.",

@@ -435,9 +435,7 @@ if (modal && gallery && mainImage) {
     if (e.target === modal) closeModal();
   });
 
-  // Échap / geste « retour » sont gérés nativement par <dialog> ;
-  // on retire simplement la classe d'affichage à la fermeture.
-  modal.addEventListener("close", () => modal.classList.remove("open"));
+  // Échap / geste « retour » sont gérés nativement par <dialog>.
 }
 
 function setMetaValue(id, element, value) {
@@ -493,16 +491,13 @@ function openReference(project) {
     });
     gallery.appendChild(thumb);
   });
-  modal.classList.add("open");
   // Modale native : focus déplacé dans la fenêtre, reste de la page inactif,
   // focus rendu à la carte à la fermeture.
-  if (typeof modal.showModal === "function" && !modal.open) modal.showModal();
+  if (!modal.open) modal.showModal();
 }
 
 function closeModal() {
-  if (!modal) return;
-  modal.classList.remove("open");
-  if (typeof modal.close === "function" && modal.open) modal.close();
+  if (modal?.open) modal.close();
 }
 
 const requestedProjectId = new URLSearchParams(window.location.search).get(

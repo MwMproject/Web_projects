@@ -1065,7 +1065,7 @@ a {
   z-index: 9999;
 }
 
-.ref-modal.open {
+.ref-modal[open] {
   display: flex;
 }
 
@@ -1088,7 +1088,11 @@ dialog.ref-modal {
   padding: 0;
 }
 
-dialog.ref-modal::backdrop {
+/* Le fond assombri/flouté est dessiné par le <dialog> plein écran lui-même ;
+   le ::backdrop natif reste transparent mais bloque le défilement de la page. */
+dialog.ref-modal::backdrop,
+dialog.modal-overlay::backdrop,
+dialog.dir-modal-overlay::backdrop {
   background: transparent;
   overflow: hidden;
   overscroll-behavior: contain;
