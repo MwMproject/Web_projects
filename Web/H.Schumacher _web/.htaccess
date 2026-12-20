@@ -8,14 +8,14 @@ ErrorDocument 404 /404.html
 
 # --- Adresse unique : HTTPS + www ------------------------------------------
 # Google doit voir une seule version du site (https://www.hschumacher.ch).
-# À activer une fois le certificat HTTPS en place, si l'hébergeur ne fait pas
-# déjà cette redirection dans son panneau. Tester ensuite http:// et sans www.
-# <IfModule mod_rewrite.c>
-#   RewriteEngine On
-#   RewriteCond %{HTTPS} off [OR]
-#   RewriteCond %{HTTP_HOST} !^www\. [NC]
-#   RewriteRule ^ https://www.hschumacher.ch%{REQUEST_URI} [R=301,L]
-# </IfModule>
+# Activé le 20.12.2026 (certificat valide sur www et sans www).
+# En cas de boucle de redirection, recommenter ce bloc.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} off [OR]
+  RewriteCond %{HTTP_HOST} !^www\. [NC]
+  RewriteRule ^ https://www.hschumacher.ch%{REQUEST_URI} [R=301,L]
+</IfModule>
 
 # --- En-têtes de sécurité ---------------------------------------------------
 <IfModule mod_headers.c>
