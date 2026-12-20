@@ -57,7 +57,7 @@
       href="assets/fonts/roboto-slab-latin.woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="assets/style.css?v=20261211perf" />
+    <link rel="stylesheet" href="assets/style.css?v=20261211a11y" />
     <link rel="icon" href="favicon.ico" sizes="any" />
     <link
       rel="icon"
@@ -107,7 +107,8 @@
         class="compact-brand"
         href="index.html"
         aria-label="L'Hibou Étoilé — accueil"
-        ><img src="assets/img/logo.png" alt="" /><span>L'Hibou Étoilé</span></a
+        data-i18n-aria-label="a11y.home"
+        ><img src="assets/img/logo-220.webp" alt="" width="110" height="110" /><span>L'Hibou Étoilé</span></a
       >
       <nav aria-label="Navigation secondaire">
         <a href="index.html" data-i18n="nav.home">HOME</a
@@ -117,17 +118,16 @@
         <button
           class="language-select"
           type="button"
-          aria-haspopup="true"
           aria-expanded="false"
         >
           <img class="language-flag" src="assets/img/flag-ch.svg" alt="" /><b
             >FR</b
           ><i>⌄</i>
         </button>
-        <div class="language-menu" role="menu">
-          <button type="button" role="menuitem" data-language="fr">
+        <div class="language-menu">
+          <button type="button" data-language="fr">
             <img src="assets/img/flag-ch.svg" alt="" /> Français</button
-          ><button type="button" role="menuitem" data-language="en">
+          ><button type="button" data-language="en">
             <img src="assets/img/flag-gb.svg" alt="" /> English
           </button>
         </div>
@@ -137,7 +137,7 @@
       <div class="hero-tint"></div>
       <div class="hero-shell">
         <a class="logo-card" href="index.html"
-          ><img src="assets/img/logo.png" alt="" /><span class="brand-title"
+          ><img src="assets/img/logo-220.webp" alt="" width="110" height="110" /><span class="brand-title"
             >L'HIBOU ÉTOILÉ</span
           ></a
         >
@@ -157,17 +157,16 @@
           <button
             class="language-select"
             type="button"
-            aria-haspopup="true"
             aria-expanded="false"
           >
             <img class="language-flag" src="assets/img/flag-ch.svg" alt="" /><b
               >FR</b
             ><i>⌄</i>
           </button>
-          <div class="language-menu" role="menu">
-            <button type="button" role="menuitem" data-language="fr">
+          <div class="language-menu">
+            <button type="button" data-language="fr">
               <img src="assets/img/flag-ch.svg" alt="" /> Français</button
-            ><button type="button" role="menuitem" data-language="en">
+            ><button type="button" data-language="en">
               <img src="assets/img/flag-gb.svg" alt="" /> English
             </button>
           </div>
@@ -212,21 +211,26 @@
                 <img
                   src="assets/img/chalet_grand_luxe1.webp"
                   alt="Chalet Grand Luxe"
+                  data-i18n-alt="gallery.grandAlt"
+                  width="1536"
+                  height="1024"
                   data-gallery-image
                 />
                 <button
                   class="gallery-arrow gallery-prev"
                   type="button"
                   aria-label="Photo précédente"
+                  data-i18n-aria-label="gallery.prev"
                 >
-                  ‹
+                  <span aria-hidden="true">‹</span>
                 </button>
                 <button
                   class="gallery-arrow gallery-next"
                   type="button"
                   aria-label="Photo suivante"
+                  data-i18n-aria-label="gallery.next"
                 >
-                  ›
+                  <span aria-hidden="true">›</span>
                 </button>
                 <span class="gallery-count" aria-live="polite">1 / 10</span>
               </div>
@@ -234,10 +238,13 @@
                 class="gallery-thumbs"
                 data-gallery-thumbs
                 aria-label="Miniatures du Chalet Grand Luxe"
+                data-i18n-aria-label="gallery.grandThumbs"
               ></div>
             </div>
             <div class="stay-content">
-              <p class="stay-place">TROISTORRENTS · JUSQU’À 10 PERSONNES</p>
+              <p class="stay-place" data-i18n="stays.grandPlace">
+                TROISTORRENTS · JUSQU’À 10 PERSONNES
+              </p>
               <h3 data-i18n="chalet.grand">CHALET GRAND LUXE</h3>
               <p data-i18n="stays.grandText">
                 Construit au 19ème siècle et entièrement rénové, ce grand chalet
@@ -276,21 +283,26 @@
                 <img
                   src="assets/img/petit_chalet_familial1.webp"
                   alt="Petit Chalet Familial"
+                  data-i18n-alt="gallery.smallAlt"
+                  width="1448"
+                  height="1086"
                   data-gallery-image
                 />
                 <button
                   class="gallery-arrow gallery-prev"
                   type="button"
                   aria-label="Photo précédente"
+                  data-i18n-aria-label="gallery.prev"
                 >
-                  ‹
+                  <span aria-hidden="true">‹</span>
                 </button>
                 <button
                   class="gallery-arrow gallery-next"
                   type="button"
                   aria-label="Photo suivante"
+                  data-i18n-aria-label="gallery.next"
                 >
-                  ›
+                  <span aria-hidden="true">›</span>
                 </button>
                 <span class="gallery-count" aria-live="polite">1 / 10</span>
               </div>
@@ -298,10 +310,13 @@
                 class="gallery-thumbs"
                 data-gallery-thumbs
                 aria-label="Miniatures du Petit Chalet Familial"
+                data-i18n-aria-label="gallery.smallThumbs"
               ></div>
             </div>
             <div class="stay-content">
-              <p class="stay-place">MORGINS · JUSQU’À 6 PERSONNES</p>
+              <p class="stay-place" data-i18n="stays.smallPlace">
+                MORGINS · JUSQU’À 6 PERSONNES
+              </p>
               <h3 data-i18n="chalet.small">PETIT CHALET FAMILIAL</h3>
               <p data-i18n="stays.smallText">
                 Situé à Morgins, ce chalet chaleureux est idéal pour accueillir
@@ -342,6 +357,10 @@
           class="region-photo"
           src="assets/img/region.webp"
           alt="Vue des Alpes depuis une fenêtre du chalet"
+          data-i18n-alt="region.photoAlt"
+          width="2200"
+          height="1467"
+          loading="lazy"
         />
         <div class="ochre title-cell">
           <h2 data-i18n="region.title">Notre région</h2>
@@ -377,6 +396,7 @@
           height="1280"
           loading="lazy"
           alt="Chalet enneigé à Troistorrents"
+          data-i18n-alt="about.photoAlt"
         />
         <div class="ochre about-copy">
           <h2 data-i18n="about.title">A propos</h2>
@@ -406,6 +426,7 @@
             <div
               class="review-rating"
               aria-label="Note Booking : 9,9 sur 10, 141 avis"
+              data-i18n-aria-label="reviews.bookingAria"
             >
               <strong>9,9 <small>/ 10</small></strong>
               <span data-i18n="reviews.bookingRating">141 avis</span>
@@ -435,6 +456,7 @@
             <div
               class="review-rating"
               aria-label="Note Google : 4,9 sur 5, 8 avis"
+              data-i18n-aria-label="reviews.googleAria"
             >
               <strong>4,9 <small>/ 5</small></strong>
               <span data-i18n="reviews.googleRating">8 avis</span>
@@ -458,6 +480,7 @@
             <div
               class="review-rating"
               aria-label="Note Abritel : 10 sur 10, 2 avis"
+              data-i18n-aria-label="reviews.abritelAria"
             >
               <strong>10 <small>/ 10</small></strong>
               <span data-i18n="reviews.abritelRating">2 avis</span>
@@ -520,7 +543,7 @@
       data-i18n="booking.mobile"
       >RÉSERVER</a
     >
-    <script src="assets/i18n.js?v=20261007deploy" defer></script>
-    <script src="assets/main.js?v=20261211perf" defer></script>
+    <script src="assets/i18n.js?v=20261211a11y" defer></script>
+    <script src="assets/main.js?v=20261211a11y" defer></script>
   </body>
 </html>

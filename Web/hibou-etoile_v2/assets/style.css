@@ -449,6 +449,7 @@ textarea:focus-visible {
 .gallery-main {
   position: relative;
   aspect-ratio: 16/10;
+  touch-action: pan-y;
   overflow: hidden;
 }
 .gallery-main::after {
@@ -579,6 +580,8 @@ textarea:focus-visible {
   margin-top: 14px;
 }
 .external-book {
+  display: inline-block;
+  padding: 6px 4px;
   color: var(--clay-dark);
   font: 600 12px var(--sans);
   text-decoration: underline;
@@ -803,6 +806,16 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 12px;
+}
+.contact-panel .form-label {
+  margin: 6px 0 -6px;
+  color: var(--pine);
+  font: 700 12px/1.3 var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.contact-panel .form-label:first-of-type {
+  margin-top: 0;
 }
 .contact-honeypot {
   position: absolute !important;

@@ -46,7 +46,7 @@
       href="assets/fonts/roboto-slab-latin.woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="assets/style.css?v=20261211perf" />
+    <link rel="stylesheet" href="assets/style.css?v=20261211a11y" />
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
@@ -87,7 +87,8 @@
         class="compact-brand"
         href="index.html"
         aria-label="L'Hibou Étoilé — accueil"
-        ><img src="assets/img/logo.png" alt="" /><span>L'Hibou Étoilé</span></a
+        data-i18n-aria-label="a11y.home"
+        ><img src="assets/img/logo-220.webp" alt="" width="110" height="110" /><span>L'Hibou Étoilé</span></a
       >
       <nav aria-label="Navigation secondaire">
         <a href="index.html" data-i18n="nav.home">HOME</a
@@ -97,17 +98,16 @@
         <button
           class="language-select"
           type="button"
-          aria-haspopup="true"
           aria-expanded="false"
         >
           <img class="language-flag" src="assets/img/flag-ch.svg" alt="" /><b
             >FR</b
           ><i>⌄</i>
         </button>
-        <div class="language-menu" role="menu">
-          <button type="button" role="menuitem" data-language="fr">
+        <div class="language-menu">
+          <button type="button" data-language="fr">
             <img src="assets/img/flag-ch.svg" alt="" /> Français</button
-          ><button type="button" role="menuitem" data-language="en">
+          ><button type="button" data-language="en">
             <img src="assets/img/flag-gb.svg" alt="" /> English
           </button>
         </div>
@@ -117,7 +117,7 @@
       <div class="hero-tint"></div>
       <div class="hero-shell">
         <a class="logo-card" href="index.html"
-          ><img src="assets/img/logo.png" alt="" /><span class="brand-title"
+          ><img src="assets/img/logo-220.webp" alt="" width="110" height="110" /><span class="brand-title"
             >L'HIBOU ÉTOILÉ</span
           ></a
         ><button
@@ -136,17 +136,16 @@
           <button
             class="language-select"
             type="button"
-            aria-haspopup="true"
             aria-expanded="false"
           >
             <img class="language-flag" src="assets/img/flag-ch.svg" alt="" /><b
               >FR</b
             ><i>⌄</i>
           </button>
-          <div class="language-menu" role="menu">
-            <button type="button" role="menuitem" data-language="fr">
+          <div class="language-menu">
+            <button type="button" data-language="fr">
               <img src="assets/img/flag-ch.svg" alt="" /> Français</button
-            ><button type="button" role="menuitem" data-language="en">
+            ><button type="button" data-language="en">
               <img src="assets/img/flag-gb.svg" alt="" /> English
             </button>
           </div>
@@ -175,7 +174,7 @@
           </div>
           <input type="hidden" id="form-started" name="form_started" value="" />
           <input type="hidden" id="form-language" name="language" value="fr" />
-          <label class="sr-only" for="contact-name" data-i18n="form.name"
+          <label class="form-label" for="contact-name" data-i18n="form.name"
             >Nom</label
           >
           <input
@@ -185,9 +184,7 @@
             autocomplete="name"
             required
             maxlength="100"
-            placeholder="Name"
-            data-i18n-placeholder="form.name"
-          /><label class="sr-only" for="contact-email" data-i18n="form.email"
+          /><label class="form-label" for="contact-email" data-i18n="form.email"
             >E-mail</label
           ><input
             id="contact-email"
@@ -196,10 +193,8 @@
             autocomplete="email"
             required
             maxlength="190"
-            placeholder="Email"
-            data-i18n-placeholder="form.email"
           /><label
-            class="sr-only"
+            class="form-label"
             for="chalet-select"
             data-i18n="form.chaletLabel"
             >Hébergement souhaité</label
@@ -207,7 +202,6 @@
             name="chalet"
             id="chalet-select"
             required
-            aria-label="Hébergement souhaité"
           >
             <option
               value=""
@@ -224,7 +218,7 @@
               Petit Chalet Familial
             </option></select
           ><label
-            class="sr-only"
+            class="form-label"
             for="contact-message"
             data-i18n="form.messageLabel"
             >Votre message</label
@@ -248,7 +242,9 @@
           <h2 data-i18n="contact.us">Nous contacter</h2>
           <span class="line"></span>
           <p>
-            L'hibou étoilé<br />Danielle Andrey<br />+41 (0)79 156 11 69<br /><a
+            L'hibou étoilé<br />Danielle Andrey<br /><a href="tel:+41791561169"
+              >+41 (0)79 156 11 69</a
+            ><br /><a
               href="mailto:info@hibou-etoile.com"
               >info@hibou-etoile.com</a
             >
@@ -259,6 +255,7 @@
         class="maps-grid"
         id="maps"
         aria-label="Localisation des chalets"
+        data-i18n-aria-label="maps.sectionLabel"
       >
         <article class="map-card">
           <div class="map-card-heading">
@@ -280,6 +277,7 @@
           <iframe
             class="map"
             title="Vue satellite du Chalet Grand Luxe, Route de Chenarlier 11 à Troistorrents"
+            data-i18n-title="maps.grandTitle"
             loading="lazy"
             src="https://maps.google.com/maps?q=Route%20de%20Chenarlier%2011%2C%20Troistorrents%2C%20Switzerland&amp;t=k&amp;z=18&amp;output=embed"
           ></iframe>
@@ -304,6 +302,7 @@
           <iframe
             class="map"
             title="Vue satellite du Petit Chalet Familial, Route Forestière 69 à Troistorrents"
+            data-i18n-title="maps.familyTitle"
             loading="lazy"
             src="https://maps.google.com/maps?q=Route%20Foresti%C3%A8re%2069%2C%20Troistorrents%2C%20Switzerland&amp;t=k&amp;z=18&amp;output=embed"
           ></iframe>
@@ -350,7 +349,7 @@
         >
         <span class="booking-copy"
           ><span data-booking-label>Exceptionnel</span
-          ><small data-booking-reviews>140 avis</small></span
+          ><small data-i18n="reviews.bookingRating">141 avis</small></span
         >
         <strong class="booking-score">9.9</strong>
       </button>
@@ -375,7 +374,7 @@
     <a class="mobile-book" href="#contact-form" data-i18n="booking.mobile"
       >RÉSERVER</a
     >
-    <script src="assets/i18n.js?v=20261007deploy" defer></script>
-    <script src="assets/main.js?v=20261211perf" defer></script>
+    <script src="assets/i18n.js?v=20261211a11y" defer></script>
+    <script src="assets/main.js?v=20261211a11y" defer></script>
   </body>
 </html>

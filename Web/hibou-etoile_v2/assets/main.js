@@ -35,7 +35,7 @@ function applyLanguage(next) {
       ? "Contact & booking | L'Hibou Étoilé"
       : "Contact & réservation | L'Hibou Étoilé"
     : next === "en"
-      ? "HOME | Hibou Etoile"
+      ? "L'Hibou Étoilé | Chalet rentals in Valais"
       : "L'Hibou Étoilé | Location de chalets en Valais";
   const canonical = document.querySelector('link[rel="canonical"]');
   canonical.href = `https://www.hibou-etoile.com${next === "en" ? `/en${isContactPage ? "/contact" : ""}` : isContactPage ? "/contact" : "/"}`;
@@ -73,6 +73,23 @@ function applyLanguage(next) {
     const value = valueAt(window.translations[next], element.dataset.i18n);
     if (value) element.innerHTML = value;
   });
+  [
+    ["i18nAriaLabel", "aria-label"],
+    ["i18nAlt", "alt"],
+    ["i18nTitle", "title"],
+  ].forEach(([key, attribute]) => {
+    const selector = `[data-${key.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)}]`;
+    document.querySelectorAll(selector).forEach((element) => {
+      const value = valueAt(window.translations[next], element.dataset[key]);
+      if (value) element.setAttribute(attribute, value);
+    });
+  });
+  const thumbLabel = valueAt(window.translations[next], "gallery.thumb");
+  document.querySelectorAll(".gallery-thumbs").forEach((thumbs) => {
+    thumbs.querySelectorAll(".gallery-thumb").forEach((thumb, index) => {
+      thumb.setAttribute("aria-label", thumbLabel.replace("{n}", index + 1));
+    });
+  });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
     const value = valueAt(
       window.translations[next],
@@ -96,8 +113,6 @@ function applyLanguage(next) {
   const bookingLabel = document.querySelector("[data-booking-label]");
   if (bookingLabel) {
     bookingLabel.textContent = next === "fr" ? "Exceptionnel" : "Exceptional";
-    document.querySelector("[data-booking-reviews]").textContent =
-      next === "fr" ? "140 avis" : "140 reviews";
     document.querySelector("[data-booking-title]").textContent =
       next === "fr" ? "Voir sur Booking.com" : "View on Booking.com";
     document.querySelector("[data-booking-grand]").textContent =
@@ -130,6 +145,9 @@ function applyLanguage(next) {
 function closeLanguageMenus(exception) {
   languageSwitchers.forEach((switcher) => {
     if (switcher === exception) return;
+    const trigger = switcher.querySelector(".language-select");
+    if (switcher.querySelector(".language-menu").contains(document.activeElement))
+      trigger.focus();
     switcher.classList.remove("open");
     switcher
       .querySelector(".language-select")
@@ -222,7 +240,6 @@ document.querySelectorAll("[data-gallery]").forEach((card) => {
     const thumb = document.createElement("button");
     thumb.className = `gallery-thumb${index === 0 ? " active" : ""}`;
     thumb.type = "button";
-    thumb.setAttribute("aria-label", `Afficher la photo ${index + 1}`);
     const thumbSource = source.replace("assets/img/", "assets/img/thumbs/");
     thumb.innerHTML = `<img src="${thumbSource}" alt="" loading="lazy" decoding="async" width="104" height="68">`;
     thumb.addEventListener("click", () => show(index));
@@ -234,6 +251,24 @@ document.querySelectorAll("[data-gallery]").forEach((card) => {
   } else {
     previous.addEventListener("click", () => show(current - 1));
     next.addEventListener("click", () => show(current + 1));
+    // Swipe on touch screens: a mostly horizontal drag of 40px or more.
+    const main = card.querySelector(".gallery-main");
+    let startX = null;
+    let startY = 0;
+    main.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "mouse") return;
+      startX = event.clientX;
+      startY = event.clientY;
+    });
+    main.addEventListener("pointerup", (event) => {
+      if (startX === null) return;
+      const dx = event.clientX - startX;
+      const dy = event.clientY - startY;
+      startX = null;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+      show(current + (dx < 0 ? 1 : -1));
+    });
+    main.addEventListener("pointercancel", () => (startX = null));
   }
 });
 burger.addEventListener("click", () => {

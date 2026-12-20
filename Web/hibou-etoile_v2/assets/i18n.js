@@ -20,6 +20,8 @@ window.translations = {
       directCta: "RÉSERVER LE LOGEMENT",
       bookingCta: "Booking",
       abritelCta: "Abritel",
+      grandPlace: "TROISTORRENTS · JUSQU’À 10 PERSONNES",
+      smallPlace: "MORGINS · JUSQU’À 6 PERSONNES",
     },
     links: { booking: "VIA BOOKING.COM", abritel: "VIA ABRITEL.FR" },
     direct: {
@@ -35,15 +37,20 @@ window.translations = {
       title: "Notre région",
       text: "Morgins et Troistorrents, entre Montreux et Martigny, sont deux communes Valaisannes, situées dans le district de Monthey, dans le domaine des Portes du Soleil, au cœur des Alpes suisses! Dans un environnement calme et apaisant, nos logements se situent également proche du centre ville de Monthey, où vous trouverez les commodités nécessaires: médecin, restauration, magasins.<br><br>La région vous propose des activités diverses telles que: ski, randonnée, vélo, bains thermaux et bien plus encore.",
       map: "Voir les cartes",
+      photoAlt: "Vue des Alpes depuis une fenêtre du chalet",
     },
     about: {
       title: "A propos",
       text: "L'hibou étoilé est une agence de location située en Valais. Notre but est de vous offrir des services de location de vacances hors du commun à des prix raisonnables afin que vous puissiez profiter de tout ce que notre magnifique région a à vous offrir.",
+      photoAlt: "Chalet enneigé à Troistorrents",
     },
     reviews: {
       eyebrow: "AVIS & EXPÉRIENCES",
       title: "Ils ont séjourné chez nous",
       bookingRating: "141 avis",
+      bookingAria: "Note Booking : 9,9 sur 10, 141 avis",
+      googleAria: "Note Google : 4,9 sur 5, 8 avis",
+      abritelAria: "Note Abritel : 10 sur 10, 2 avis",
       googleRating: "8 avis",
       abritelRating: "2 avis",
       bookingText:
@@ -63,6 +70,9 @@ window.translations = {
       grandLabel: "CHALET GRAND LUXE",
       familyLabel: "PETIT CHALET FAMILIAL",
       open: "Ouvrir la carte",
+      sectionLabel: "Localisation des chalets",
+      grandTitle: "Vue satellite du Chalet Grand Luxe, Route de Chenarlier 11 à Troistorrents",
+      familyTitle: "Vue satellite du Petit Chalet Familial, Route Forestière 69 à Troistorrents",
     },
     form: {
       name: "Nom",
@@ -85,6 +95,16 @@ window.translations = {
         "L’envoi n’a pas abouti. Vous pouvez aussi nous écrire à info@hibou-etoile.com.",
     },
     footer: { privacy: "Protection des données" },
+    a11y: { home: "L'Hibou Étoilé — accueil" },
+    gallery: {
+      prev: "Photo précédente",
+      next: "Photo suivante",
+      thumb: "Afficher la photo {n}",
+      grandAlt: "Chalet Grand Luxe",
+      smallAlt: "Petit Chalet Familial",
+      grandThumbs: "Miniatures du Chalet Grand Luxe",
+      smallThumbs: "Miniatures du Petit Chalet Familial",
+    },
   },
   en: {
     nav: { home: "HOME", contact: "CONTACT" },
@@ -107,6 +127,8 @@ window.translations = {
       directCta: "BOOK THIS PROPERTY",
       bookingCta: "Booking",
       abritelCta: "Abritel",
+      grandPlace: "TROISTORRENTS · UP TO 10 GUESTS",
+      smallPlace: "MORGINS · UP TO 6 GUESTS",
     },
     links: { booking: "VIA BOOKING.COM", abritel: "VIA ABRITEL.FR" },
     direct: {
@@ -122,15 +144,20 @@ window.translations = {
       title: "Our region",
       text: "Morgins and Troistorrents, between Montreux and Martigny, are located in the Portes du Soleil area, at the heart of the Swiss Alps. Our accommodations are also close to Monthey and its amenities.<br><br>The region offers skiing, hiking, biking, thermal baths and much more.",
       map: "See the maps",
+      photoAlt: "View of the Alps from a chalet window",
     },
     about: {
       title: "About us",
       text: "L'Hibou étoilé is a rental agency located in Valais, Switzerland. Our goal is to offer exceptional vacation rental services at reasonable prices so that you can enjoy everything our beautiful region has to offer.",
+      photoAlt: "Snow-covered chalet in Troistorrents",
     },
     reviews: {
       eyebrow: "REVIEWS & EXPERIENCES",
       title: "Our guests share their experience",
       bookingRating: "141 reviews",
+      bookingAria: "Booking rating: 9.9 out of 10, 141 reviews",
+      googleAria: "Google rating: 4.9 out of 5, 8 reviews",
+      abritelAria: "Abritel rating: 10 out of 10, 2 reviews",
       googleRating: "8 reviews",
       abritelRating: "2 reviews",
       bookingText:
@@ -150,6 +177,9 @@ window.translations = {
       grandLabel: "LUXURY CHALET",
       familyLabel: "SMALL FAMILY CHALET",
       open: "Open map",
+      sectionLabel: "Chalet locations",
+      grandTitle: "Satellite view of the Luxury Chalet, Route de Chenarlier 11 in Troistorrents",
+      familyTitle: "Satellite view of the Small Family Chalet, Route Forestière 69 in Troistorrents",
     },
     form: {
       name: "Name",
@@ -169,5 +199,15 @@ window.translations = {
         "Your message could not be sent. You can also email info@hibou-etoile.com.",
     },
     footer: { privacy: "Privacy policy" },
+    a11y: { home: "L'Hibou Étoilé — home" },
+    gallery: {
+      prev: "Previous photo",
+      next: "Next photo",
+      thumb: "Show photo {n}",
+      grandAlt: "Luxury Chalet",
+      smallAlt: "Small Family Chalet",
+      grandThumbs: "Luxury Chalet thumbnails",
+      smallThumbs: "Small Family Chalet thumbnails",
+    },
   },
 };
