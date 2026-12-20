@@ -1,0 +1,65 @@
+# Configuration Apache pour hschumacher.ch
+# Chaque bloc est ignoré si le module correspondant n'est pas disponible.
+# Après mise en ligne : vérifier que le site s'affiche (une erreur 500
+# signifie que l'hébergeur interdit une directive : supprimer le bloc fautif).
+
+# --- Page d'erreur 404 -------------------------------------------------------
+ErrorDocument 404 /404.html
+
+# --- Adresse unique : HTTPS + www ------------------------------------------
+# Google doit voir une seule version du site (https://www.hschumacher.ch).
+# À activer une fois le certificat HTTPS en place, si l'hébergeur ne fait pas
+# déjà cette redirection dans son panneau. Tester ensuite http:// et sans www.
+# <IfModule mod_rewrite.c>
+#   RewriteEngine On
+#   RewriteCond %{HTTPS} off [OR]
+#   RewriteCond %{HTTP_HOST} !^www\. [NC]
+#   RewriteRule ^ https://www.hschumacher.ch%{REQUEST_URI} [R=301,L]
+# </IfModule>
+
+# --- En-têtes de sécurité ---------------------------------------------------
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+
+  # HTTPS obligatoire pendant 1 an. À activer seulement quand le site est
+  # servi exclusivement en HTTPS (certificat valide sur www et sans www).
+  # Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
+
+  # Les pages HTML sont toujours revalidées : une mise à jour est visible tout de suite.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+
+# --- Cache navigateur des fichiers statiques --------------------------------
+# CSS et JS portent un ?v=… dans les pages : changer ce numéro à chaque
+# modification pour forcer le rechargement.
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresByType image/avif "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/x-icon "access plus 30 days"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType text/javascript "access plus 30 days"
+</IfModule>
+
+# --- Compression des fichiers texte -----------------------------------------
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/javascript text/javascript application/json image/svg+xml
+</IfModule>
+
+# --- Fichiers à ne jamais servir --------------------------------------------
+<IfModule mod_alias.c>
+  # Outils de développement et bibliothèque PHP (utilisée seulement par contact.php)
+  RedirectMatch 404 ^/(tools|PHPMailer)(/|$)
+  # Dossiers et fichiers cachés (.git, .claude…), sauf .well-known (certificats)
+  RedirectMatch 404 /\.(?!well-known/)
+</IfModule>

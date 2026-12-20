@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="assets/img/Logo_HS.png" type="image/png" />
+    <link rel="icon" href="assets/img/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+    <meta name="theme-color" content="#080f1e" />
     <title>Bureau — H. Schumacher ingénieurs conseils SA</title>
     <meta
       name="description"
@@ -27,8 +29,10 @@
     <meta property="og:url" content="https://www.hschumacher.ch/bureau.html" />
     <meta
       property="og:image"
-      content="https://www.hschumacher.ch/assets/img/bureau/Michael_Weiss.webp"
+      content="https://www.hschumacher.ch/assets/img/og-bureau.jpg"
     />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
@@ -40,18 +44,33 @@
     />
     <meta
       name="twitter:image"
-      content="https://www.hschumacher.ch/assets/img/bureau/Michael_Weiss.webp"
+      content="https://www.hschumacher.ch/assets/img/og-bureau.jpg"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="assets/style/style.css?v=25" />
-    <link rel="stylesheet" href="assets/style/bureau.css?v=17" />
+    <link rel="stylesheet" href="assets/style/style.css?v=20261220b" />
+    <link rel="stylesheet" href="assets/style/bureau.css?v=20261220b" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "https://www.hschumacher.ch/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Bureau",
+            "item": "https://www.hschumacher.ch/bureau.html"
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="page-bureau">
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
     <div class="site-wrapper">
       <!-- HEADER -->
       <header class="header" id="header">
@@ -60,10 +79,10 @@
             <img
               src="assets/img/Logo_HS_white.png"
               alt="Logo H. Schumacher"
-              class="brand-logo"
+              class="brand-logo" width="2277" height="423"
             />
           </a>
-          <nav class="nav" id="nav">
+          <nav class="nav" id="nav" aria-label="Navigation principale">
             <ul class="nav-list">
               <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
               <li>
@@ -77,7 +96,7 @@
                 >
               </li>
               <li>
-                <a href="bureau.html" class="active" data-i18n="nav.bureau"
+                <a href="bureau.html" class="active" aria-current="page" data-i18n="nav.bureau"
                   >Bureau</a
                 >
               </li>
@@ -96,14 +115,15 @@
               </li>
             </ul>
             <div class="lang-switch">
-              <button data-lang="fr" onclick="setLang('fr')">FR</button>
-              <button data-lang="de" onclick="setLang('de')">DE</button>
-              <button data-lang="en" onclick="setLang('en')">EN</button>
+              <button type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
+              <button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button>
+              <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
             </div>
           </nav>
           <button
             class="burger"
             id="burger"
+            aria-controls="nav"
             aria-label="Ouvrir le menu"
             aria-expanded="false"
           >
@@ -112,7 +132,7 @@
         </div>
       </header>
 
-      <main>
+      <main id="contenu">
         <div class="bureau-intro">
           <!-- PRÉSENTATION -->
           <section class="bureau-hero">
@@ -133,7 +153,7 @@
           <!-- VALEURS -->
           <section class="bureau-valeurs">
             <div class="container">
-              <div class="section-heading reveal">
+              <div class="section-heading">
                 <p class="section-kicker">ADN du bureau</p>
                 <h2>Nos valeurs</h2>
                 <p>
@@ -142,21 +162,21 @@
                 </p>
               </div>
               <div class="valeurs-grid">
-                <div class="valeur-card reveal">
+                <div class="valeur-card">
                   <h3>Savoir-faire</h3>
                   <p>
                     Un savoir-faire de plus de 55 ans dans l’étude et la
                     conception d’installations techniques.
                   </p>
                 </div>
-                <div class="valeur-card reveal">
+                <div class="valeur-card">
                   <h3>Rigueur</h3>
                   <p>
                     Nous mettons notre savoir-faire à votre disposition pour
                     vous accompagner dans vos projets.
                   </p>
                 </div>
-                <div class="valeur-card reveal">
+                <div class="valeur-card">
                   <h3>Accompagnements</h3>
                   <p>
                     C’est grâce aux compétences humaines de nos collaborateurs
@@ -164,7 +184,7 @@
                     projets.
                   </p>
                 </div>
-                <div class="valeur-card reveal">
+                <div class="valeur-card">
                   <h3>Garantie</h3>
                   <p>
                     En travaillant avec nous, vous avez la garantie que les
@@ -172,7 +192,7 @@
                     romande.
                   </p>
                 </div>
-                <div class="valeur-card reveal">
+                <div class="valeur-card">
                   <h3>Indépendance</h3>
                   <p>
                     Au regard de la conjoncture actuelle, notre bureau sera
@@ -180,7 +200,7 @@
                     externe.
                   </p>
                 </div>
-                <div class="valeur-card reveal">
+                <div class="valeur-card">
                   <h3>Intégrité</h3>
                   <p>
                     En tant que bureau indépendant, notre objectif principal est
@@ -197,7 +217,7 @@
         <!-- TIMELINE -->
         <section class="bureau-timeline">
           <div class="container">
-            <div class="section-heading reveal">
+            <div class="section-heading">
               <p class="section-kicker">Notre histoire</p>
               <h2>55 ans d'expertise</h2>
             </div>
@@ -361,27 +381,27 @@
         <!-- DIRECTION -->
         <section class="bureau-direction">
           <div class="container">
-            <div class="section-heading reveal">
+            <div class="section-heading">
               <p class="section-kicker direction-team-kicker">Notre équipe</p>
               <h2>La direction</h2>
             </div>
             <div class="direction-grid direction-grid--compact">
-              <button class="director-card reveal" type="button" onclick="dirOpenModal('dir-1')" aria-label="Voir la fiche de Rémy Schumacher">
-                <img src="assets/img/bureau/Rémy_Schumacher.webp" alt="Rémy Schumacher" loading="lazy" />
+              <button class="director-card" type="button" onclick="dirOpenModal('dir-1')" aria-label="Voir la fiche de Rémy Schumacher">
+                <img src="assets/img/bureau/Rémy_Schumacher.webp" alt="Rémy Schumacher" loading="lazy" srcset="assets/img/bureau/Rémy_Schumacher-800.webp 800w, assets/img/bureau/Rémy_Schumacher.webp 1602w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 400px" width="1602" height="2400" />
                 <span class="director-overlay">
                   <span class="director-name">Rémy Schumacher</span>
                   <span class="director-role">Administrateur</span>
                 </span>
               </button>
-              <button class="director-card reveal" type="button" onclick="dirOpenModal('dir-2')" aria-label="Voir la fiche d'Alexandre Maleszewski">
-                <img src="assets/img/bureau/Alexandre_Maleszewski.webp" alt="Alexandre Maleszewski" loading="lazy" />
+              <button class="director-card" type="button" onclick="dirOpenModal('dir-2')" aria-label="Voir la fiche d’Alexandre Maleszewski">
+                <img src="assets/img/bureau/Alexandre_Maleszewski.webp" alt="Alexandre Maleszewski" loading="lazy" srcset="assets/img/bureau/Alexandre_Maleszewski-800.webp 800w, assets/img/bureau/Alexandre_Maleszewski.webp 1602w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 400px" width="1602" height="2400" />
                 <span class="director-overlay">
                   <span class="director-name">Alexandre Maleszewski</span>
                   <span class="director-role">Administrateur</span>
                 </span>
               </button>
-              <button class="director-card reveal" type="button" onclick="dirOpenModal('dir-3')" aria-label="Voir la fiche de Michael Weiss">
-                <img src="assets/img/bureau/Michael_Weiss.webp" alt="Michael Weiss" loading="lazy" />
+              <button class="director-card" type="button" onclick="dirOpenModal('dir-3')" aria-label="Voir la fiche de Michael Weiss">
+                <img src="assets/img/bureau/Michael_Weiss.webp" alt="Michael Weiss" loading="lazy" srcset="assets/img/bureau/Michael_Weiss-800.webp 800w, assets/img/bureau/Michael_Weiss.webp 1602w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 400px" width="1602" height="2400" />
                 <span class="director-overlay">
                   <span class="director-name">Michael Weiss</span>
                   <span class="director-role">Administrateur</span>
@@ -389,25 +409,25 @@
               </button>
             </div>
             <div class="team-members-block">
-              <div class="section-heading reveal">
+              <div class="section-heading">
                 <h2>Nos collaborateurs et partenaires</h2>
                 <p>Les personnes qui font vivre le bureau au quotidien.</p>
               </div>
               <div class="direction-grid direction-grid--compact">
-                <button class="director-card reveal" type="button" onclick="dirOpenModal('dir-7')" aria-label="Voir la fiche de Bruno Pacheco">
-                  <img src="assets/img/bureau/Bruno_Pacheco.webp" alt="Bruno Pacheco" loading="lazy" />
+                <button class="director-card" type="button" onclick="dirOpenModal('dir-7')" aria-label="Voir la fiche de Bruno Pacheco">
+                  <img src="assets/img/bureau/Bruno_Pacheco.webp" alt="Bruno Pacheco" loading="lazy" srcset="assets/img/bureau/Bruno_Pacheco-800.webp 800w, assets/img/bureau/Bruno_Pacheco.webp 1602w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 400px" width="1602" height="2400" />
                   <span class="director-overlay"><span class="director-name">Bruno Pacheco</span><span class="director-role">Collaborateur</span></span>
                 </button>
-                <button class="director-card reveal" type="button" onclick="dirOpenModal('dir-5')" aria-label="Voir la fiche de Jean-François Zapata">
-                  <img src="assets/img/bureau/Jean-Francois_Zapata.webp" alt="Jean-François Zapata" loading="lazy" />
+                <button class="director-card" type="button" onclick="dirOpenModal('dir-5')" aria-label="Voir la fiche de Jean-François Zapata">
+                  <img src="assets/img/bureau/Jean-Francois_Zapata.webp" alt="Jean-François Zapata" loading="lazy" srcset="assets/img/bureau/Jean-Francois_Zapata-800.webp 800w, assets/img/bureau/Jean-Francois_Zapata.webp 1682w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 400px" width="1682" height="2400" />
                   <span class="director-overlay"><span class="director-name">Jean-François Zapata</span><span class="director-role">Partenaire</span></span>
                 </button>
-                <button class="director-card reveal" type="button" onclick="dirOpenModal('dir-8')" aria-label="Voir la fiche de Jonathan Uwimana">
-                  <img src="assets/img/bureau/Jonathan_Uwimana.webp" alt="Jonathan Uwimana" loading="lazy" />
+                <button class="director-card" type="button" onclick="dirOpenModal('dir-8')" aria-label="Voir la fiche de Jonathan Uwimana">
+                  <img src="assets/img/bureau/Jonathan_Uwimana.webp" alt="Jonathan Uwimana" loading="lazy" srcset="assets/img/bureau/Jonathan_Uwimana-800.webp 800w, assets/img/bureau/Jonathan_Uwimana.webp 1602w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 400px" width="1602" height="2400" />
                   <span class="director-overlay"><span class="director-name">Jonathan Uwimana</span><span class="director-role">Collaborateur</span></span>
                 </button>
-                <button class="director-card reveal" type="button" onclick="dirOpenModal('dir-6')" aria-label="Voir la fiche de Patrick Schwab">
-                  <img src="assets/img/bureau/Patrick_Schwab.webp" alt="Patrick Schwab" loading="lazy" />
+                <button class="director-card" type="button" onclick="dirOpenModal('dir-6')" aria-label="Voir la fiche de Patrick Schwab">
+                  <img src="assets/img/bureau/Patrick_Schwab.webp" alt="Patrick Schwab" loading="lazy" srcset="assets/img/bureau/Patrick_Schwab-800.webp 800w, assets/img/bureau/Patrick_Schwab.webp 1602w" sizes="(max-width: 600px) 100vw, (max-width: 1100px) 50vw, 400px" width="1602" height="2400" />
                   <span class="director-overlay"><span class="director-name">Patrick Schwab</span><span class="director-role">Collaborateur</span></span>
                 </button>
               </div>
@@ -417,7 +437,7 @@
       </main>
 
       <!-- MODALS DIRECTION -->
-      <div class="dir-modal-overlay" id="dir-1">
+      <dialog class="dir-modal-overlay" id="dir-1" aria-labelledby="dir-1-title">
         <div class="dir-modal-box">
           <div class="dir-modal-avatar">
             <svg
@@ -435,7 +455,7 @@
             </svg>
           </div>
           <div class="dir-modal-body">
-            <h2>Rémy Schumacher</h2>
+            <h2 id="dir-1-title">Rémy Schumacher</h2>
             <span class="dir-modal-role"
               >Administrateur — 33 ans d'expérience</span
             >
@@ -474,14 +494,14 @@
                 rs@hschumacher.ch
               </a>
             </div>
-            <button class="dir-modal-close" onclick="dirCloseModal('dir-1')">
+            <button class="dir-modal-close" type="button" onclick="dirCloseModal('dir-1')">
               Fermer
             </button>
           </div>
         </div>
-      </div>
+      </dialog>
 
-      <div class="dir-modal-overlay" id="dir-2">
+      <dialog class="dir-modal-overlay" id="dir-2" aria-labelledby="dir-2-title">
         <div class="dir-modal-box">
           <div class="dir-modal-avatar">
             <svg
@@ -499,7 +519,7 @@
             </svg>
           </div>
           <div class="dir-modal-body">
-            <h2>Alexandre Maleszewski</h2>
+            <h2 id="dir-2-title">Alexandre Maleszewski</h2>
             <span class="dir-modal-role"
               >Administrateur — 35 ans d'expérience</span
             >
@@ -538,14 +558,14 @@
                 alex@hschumacher.ch
               </a>
             </div>
-            <button class="dir-modal-close" onclick="dirCloseModal('dir-2')">
+            <button class="dir-modal-close" type="button" onclick="dirCloseModal('dir-2')">
               Fermer
             </button>
           </div>
         </div>
-      </div>
+      </dialog>
 
-      <div class="dir-modal-overlay" id="dir-3">
+      <dialog class="dir-modal-overlay" id="dir-3" aria-labelledby="dir-3-title">
         <div class="dir-modal-box">
           <div class="dir-modal-avatar">
             <svg
@@ -563,7 +583,7 @@
             </svg>
           </div>
           <div class="dir-modal-body">
-            <h2>Michael Weiss</h2>
+            <h2 id="dir-3-title">Michael Weiss</h2>
             <span class="dir-modal-role">Administrateur — 30 ans d'avenir</span>
             <div class="dir-modal-info">
               <a href="tel:+41793975252">
@@ -600,14 +620,14 @@
                 michael@hschumacher.ch
               </a>
             </div>
-            <button class="dir-modal-close" onclick="dirCloseModal('dir-3')">
+            <button class="dir-modal-close" type="button" onclick="dirCloseModal('dir-3')">
               Fermer
             </button>
           </div>
         </div>
-      </div>
+      </dialog>
 
-      <div class="dir-modal-overlay" id="dir-5">
+      <dialog class="dir-modal-overlay" id="dir-5" aria-labelledby="dir-5-title">
         <div class="dir-modal-box">
           <div class="dir-modal-avatar">
             <svg
@@ -625,7 +645,7 @@
             </svg>
           </div>
           <div class="dir-modal-body">
-            <h2>Jean-François Zapata</h2>
+            <h2 id="dir-5-title">Jean-François Zapata</h2>
             <span class="dir-modal-role">Partenaire</span>
             <div class="dir-modal-info">
               <a href="tel:+41216443777">
@@ -662,14 +682,14 @@
                 h2o@hschumacher.ch
               </a>
             </div>
-            <button class="dir-modal-close" onclick="dirCloseModal('dir-5')">
+            <button class="dir-modal-close" type="button" onclick="dirCloseModal('dir-5')">
               Fermer
             </button>
           </div>
         </div>
-      </div>
+      </dialog>
 
-      <div class="dir-modal-overlay" id="dir-6">
+      <dialog class="dir-modal-overlay" id="dir-6" aria-labelledby="dir-6-title">
         <div class="dir-modal-box">
           <div class="dir-modal-avatar">
             <svg
@@ -687,7 +707,7 @@
             </svg>
           </div>
           <div class="dir-modal-body">
-            <h2>Patrick Schwab</h2>
+            <h2 id="dir-6-title">Patrick Schwab</h2>
             <span class="dir-modal-role">Collaborateur</span>
             <div class="dir-modal-info">
               <a href="tel:+41793972727">
@@ -724,14 +744,14 @@
                 patrick@hschumacher.ch
               </a>
             </div>
-            <button class="dir-modal-close" onclick="dirCloseModal('dir-6')">
+            <button class="dir-modal-close" type="button" onclick="dirCloseModal('dir-6')">
               Fermer
             </button>
           </div>
         </div>
-      </div>
+      </dialog>
 
-      <div class="dir-modal-overlay" id="dir-7">
+      <dialog class="dir-modal-overlay" id="dir-7" aria-labelledby="dir-7-title">
         <div class="dir-modal-box">
           <div class="dir-modal-avatar">
             <svg
@@ -749,7 +769,7 @@
             </svg>
           </div>
           <div class="dir-modal-body">
-            <h2>Bruno Pacheco</h2>
+            <h2 id="dir-7-title">Bruno Pacheco</h2>
             <span class="dir-modal-role">Collaborateur</span>
             <div class="dir-modal-info">
               <a href="tel:+41793971818">
@@ -786,14 +806,14 @@
                 bruno@hschumacher.ch
               </a>
             </div>
-            <button class="dir-modal-close" onclick="dirCloseModal('dir-7')">
+            <button class="dir-modal-close" type="button" onclick="dirCloseModal('dir-7')">
               Fermer
             </button>
           </div>
         </div>
-      </div>
+      </dialog>
 
-      <div class="dir-modal-overlay" id="dir-8">
+      <dialog class="dir-modal-overlay" id="dir-8" aria-labelledby="dir-8-title">
         <div class="dir-modal-box">
           <div class="dir-modal-avatar">
             <svg
@@ -811,7 +831,7 @@
             </svg>
           </div>
           <div class="dir-modal-body">
-            <h2>Jonathan Uwimana</h2>
+            <h2 id="dir-8-title">Jonathan Uwimana</h2>
             <span class="dir-modal-role">Collaborateur</span>
             <div class="dir-modal-info">
               <a href="tel:+41216443777">
@@ -848,12 +868,12 @@
                 h2o@hschumacher.ch
               </a>
             </div>
-            <button class="dir-modal-close" onclick="dirCloseModal('dir-8')">
+            <button class="dir-modal-close" type="button" onclick="dirCloseModal('dir-8')">
               Fermer
             </button>
           </div>
         </div>
-      </div>
+      </dialog>
 
       <!-- FOOTER -->
       <footer class="footer">
@@ -921,6 +941,7 @@
             src="assets/img/swiss-made-icon.svg"
             alt=""
             aria-hidden="true"
+            loading="lazy" width="32" height="32"
           />
           <span>Swiss made</span>
         </div>
@@ -937,11 +958,11 @@
         </div>
       </footer>
 
-      <button id="toTop" class="to-top" aria-label="Remonter en haut">↑</button>
+      <button id="toTop" type="button" class="to-top" aria-label="Remonter en haut">↑</button>
     </div>
 
-    <script src="assets/script/translations.js?v=7"></script>
-    <script src="assets/script/script.js"></script>
+    <script defer src="assets/script/translations.js?v=20261220b"></script>
+    <script defer src="assets/script/script.js?v=20261220b"></script>
     <script>
       (function () {
         // ── TIMELINE STEP CAROUSEL ──
@@ -999,18 +1020,25 @@
         resetTimer();
 
         // ── MODALS DIRECTION ──
+        // Fiches en <dialog> non modal (show) : le focus entre dans la fiche et
+        // revient sur la carte à la fermeture, sans changer l'affichage (le
+        // header reste au-dessus, comme avant).
         window.dirOpenModal = function (id) {
-          document.getElementById(id).classList.add("open");
+          var dialog = document.getElementById(id);
+          dialog.classList.add("open");
+          if (typeof dialog.show === "function" && !dialog.open) dialog.show();
         };
         window.dirCloseModal = function (id) {
-          document.getElementById(id).classList.remove("open");
+          var dialog = document.getElementById(id);
+          dialog.classList.remove("open");
+          if (typeof dialog.close === "function" && dialog.open) dialog.close();
         };
 
         document
           .querySelectorAll(".dir-modal-overlay")
           .forEach(function (overlay) {
             overlay.addEventListener("click", function (e) {
-              if (e.target === overlay) overlay.classList.remove("open");
+              if (e.target === overlay) dirCloseModal(overlay.id);
             });
           });
 
@@ -1019,7 +1047,7 @@
             document
               .querySelectorAll(".dir-modal-overlay.open")
               .forEach(function (m) {
-                m.classList.remove("open");
+                dirCloseModal(m.id);
               });
           }
         });

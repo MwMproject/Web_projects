@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="assets/img/Logo_HS.png" type="image/png" />
+    <link rel="icon" href="assets/img/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+    <meta name="theme-color" content="#080f1e" />
     <title>Compétences — H. Schumacher ingénieurs conseils SA</title>
     <meta
       name="description"
@@ -30,8 +32,10 @@
     />
     <meta
       property="og:image"
-      content="https://www.hschumacher.ch/assets/img/AQUATIS.webp"
+      content="https://www.hschumacher.ch/assets/img/og-image.jpg"
     />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
@@ -43,18 +47,33 @@
     />
     <meta
       name="twitter:image"
-      content="https://www.hschumacher.ch/assets/img/AQUATIS.webp"
+      content="https://www.hschumacher.ch/assets/img/og-image.jpg"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="assets/style/style.css?v=25" />
-    <link rel="stylesheet" href="assets/style/competences.css?v=6" />
+    <link rel="stylesheet" href="assets/style/style.css?v=20261220b" />
+    <link rel="stylesheet" href="assets/style/competences.css?v=20261220b" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "https://www.hschumacher.ch/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Compétences",
+            "item": "https://www.hschumacher.ch/competences.html"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
     <div class="site-wrapper">
       <!-- HEADER -->
       <header class="header" id="header">
@@ -63,16 +82,17 @@
             <img
               src="assets/img/Logo_HS_white.png"
               alt="Logo H. Schumacher"
-              class="brand-logo"
+              class="brand-logo" width="2277" height="423"
             />
           </a>
-          <nav class="nav" id="nav">
+          <nav class="nav" id="nav" aria-label="Navigation principale">
             <ul class="nav-list">
               <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
               <li>
                 <a
                   href="competences.html"
                   class="active"
+                  aria-current="page"
                   data-i18n="nav.prestation"
                   >Compétences</a
                 >
@@ -98,14 +118,15 @@
               </li>
             </ul>
             <div class="lang-switch">
-              <button data-lang="fr" onclick="setLang('fr')">FR</button>
-              <button data-lang="de" onclick="setLang('de')">DE</button>
-              <button data-lang="en" onclick="setLang('en')">EN</button>
+              <button type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
+              <button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button>
+              <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
             </div>
           </nav>
           <button
             class="burger"
             id="burger"
+            aria-controls="nav"
             aria-label="Ouvrir le menu"
             aria-expanded="false"
           >
@@ -114,13 +135,13 @@
         </div>
       </header>
 
-      <main>
+      <main id="contenu">
         <!-- HERO -->
         <section class="prestation-hero">
           <div class="container">
-            <p class="section-kicker reveal">Expertises techniques</p>
-            <h1 class="reveal">Nos compétences</h1>
-            <p class="prestation-hero-intro reveal">
+            <p class="section-kicker">Expertises techniques</p>
+            <h1>Nos compétences</h1>
+            <p class="prestation-hero-intro">
               De la conception à la réalisation, nous planifions des
               installations techniques exigeantes et adaptées à chaque ouvrage.
             </p>
@@ -131,10 +152,14 @@
         <section class="prestation-section">
           <div class="container">
             <div class="competence-list">
-              <article class="competence-detail reveal" id="sanitaire">
+              <article class="competence-detail" id="sanitaire">
                 <div class="competence-detail-index">
                   <img
-                    src="assets/img/references/02-Photos/Ilot sud – Morges/ILOT SUD 1.jpg"
+                    src="assets/img/references/02-Photos/Ilot sud – Morges/ILOT SUD 1.webp"
+                    srcset="assets/img/references/02-Photos/Ilot%20sud%20–%20Morges/ILOT%20SUD%201-800.webp 800w, assets/img/references/02-Photos/Ilot%20sud%20–%20Morges/ILOT%20SUD%201.webp 2000w"
+                    sizes="(max-width: 800px) 100vw, 50vw"
+                    width="2000"
+                    height="1124"
                     alt="Installations sanitaires"
                     loading="lazy"
                   />
@@ -236,14 +261,14 @@
               </article>
 
               <article
-                class="competence-detail competence-detail--reverse reveal"
+                class="competence-detail competence-detail--reverse"
                 id="piscine-aquarium"
               >
                 <div class="competence-detail-index">
                   <img
                     src="assets/img/competences/competence-piscine-aquarium.webp"
                     alt="Piscine et installations aquatiques"
-                    loading="lazy"
+                    loading="lazy" width="794" height="595"
                   />
                 </div>
                 <div class="competence-detail-content">
@@ -282,12 +307,12 @@
                 </div>
               </article>
 
-              <article class="competence-detail reveal" id="medical">
+              <article class="competence-detail" id="medical">
                 <div class="competence-detail-index">
                   <img
                     src="assets/img/competences/competence-medical.webp"
                     alt="Installations techniques médicales"
-                    loading="lazy"
+                    loading="lazy" width="1200" height="802"
                   />
                 </div>
                 <div class="competence-detail-content">
@@ -323,14 +348,14 @@
               </article>
 
               <article
-                class="competence-detail competence-detail--reverse reveal"
+                class="competence-detail competence-detail--reverse"
                 id="industriel"
               >
                 <div class="competence-detail-index">
                   <img
                     src="assets/img/competences/competence-industriel.webp"
                     alt="Installations techniques industrielles"
-                    loading="lazy"
+                    loading="lazy" width="850" height="532"
                   />
                 </div>
                 <div class="competence-detail-content">
@@ -364,12 +389,12 @@
                 </div>
               </article>
 
-              <article class="competence-detail reveal" id="expertise">
+              <article class="competence-detail" id="expertise">
                 <div class="competence-detail-index">
                   <img
                     src="assets/img/competences/competence-expertise.webp"
                     alt="Expertise technique"
-                    loading="lazy"
+                    loading="lazy" width="845" height="563"
                   />
                 </div>
                 <div class="competence-detail-content">
@@ -409,7 +434,7 @@
         <!-- CTA -->
         <section class="prestation-cta">
           <div class="container">
-            <div class="callout-box reveal">
+            <div class="callout-box">
               <div>
                 <h2>Discutons de votre projet</h2>
                 <p>Notre équipe vous accompagne à chaque étape.</p>
@@ -486,6 +511,7 @@
             src="assets/img/swiss-made-icon.svg"
             alt=""
             aria-hidden="true"
+            loading="lazy" width="32" height="32"
           />
           <span>Swiss made</span>
         </div>
@@ -502,10 +528,10 @@
         </div>
       </footer>
 
-      <button id="toTop" class="to-top" aria-label="Remonter en haut">↑</button>
+      <button id="toTop" type="button" class="to-top" aria-label="Remonter en haut">↑</button>
     </div>
 
-    <script src="assets/script/translations.js?v=9"></script>
-    <script src="assets/script/script.js?v=5"></script>
+    <script defer src="assets/script/translations.js?v=20261220b"></script>
+    <script defer src="assets/script/script.js?v=20261220b"></script>
   </body>
 </html>

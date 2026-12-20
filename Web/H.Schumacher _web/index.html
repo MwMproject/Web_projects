@@ -3,11 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="assets/img/Logo_HS.png" type="image/png" />
-    <title>
-      H. Schumacher ingénieurs conseils SA — Technique sanitaire, piscines & gaz
-      médicaux
-    </title>
+    <link rel="icon" href="assets/img/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+    <meta name="theme-color" content="#080f1e" />
+    <title>Ingénierie sanitaire, piscines &amp; gaz médicaux | H. Schumacher</title>
     <meta
       name="description"
       content="Bureau d’ingénierie spécialisé en technique sanitaire, gaz médicaux, planification d’ouvrages spécifiques et piscines publiques."
@@ -30,8 +29,10 @@
     <meta property="og:url" content="https://www.hschumacher.ch/" />
     <meta
       property="og:image"
-      content="https://www.hschumacher.ch/assets/img/AQUATIS.webp"
+      content="https://www.hschumacher.ch/assets/img/og-image.jpg"
     />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="H. Schumacher ingénieurs conseils SA" />
     <meta
@@ -40,15 +41,9 @@
     />
     <meta
       name="twitter:image"
-      content="https://www.hschumacher.ch/assets/img/AQUATIS.webp"
+      content="https://www.hschumacher.ch/assets/img/og-image.jpg"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="assets/style/style.css?v=25" />
+    <link rel="stylesheet" href="assets/style/style.css?v=20261220b" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -109,6 +104,7 @@
     </script>
   </head>
   <body class="page-home">
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
     <canvas id="bubbleCanvas" aria-hidden="true"></canvas>
     <div class="site-wrapper">
       <!-- HEADER -->
@@ -118,14 +114,14 @@
             <img
               src="assets/img/Logo_HS_white.png"
               alt="Logo H. Schumacher"
-              class="brand-logo"
+              class="brand-logo" width="2277" height="423"
             />
           </a>
 
-          <nav class="nav" id="nav">
+          <nav class="nav" id="nav" aria-label="Navigation principale">
             <ul class="nav-list">
               <li>
-                <a href="index.html" class="active" data-i18n="nav.accueil"
+                <a href="index.html" class="active" aria-current="page" data-i18n="nav.accueil"
                   >Accueil</a
                 >
               </li>
@@ -155,15 +151,16 @@
               </li>
             </ul>
             <div class="lang-switch">
-              <button data-lang="fr" onclick="setLang('fr')">FR</button>
-              <button data-lang="de" onclick="setLang('de')">DE</button>
-              <button data-lang="en" onclick="setLang('en')">EN</button>
+              <button type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
+              <button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button>
+              <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
             </div>
           </nav>
 
           <button
             class="burger"
             id="burger"
+            aria-controls="nav"
             aria-label="Ouvrir le menu"
             aria-expanded="false"
           >
@@ -174,17 +171,17 @@
         </div>
       </header>
 
-      <main>
+      <main id="contenu">
         <!-- HERO -->
         <section class="hero">
           <div class="hero-overlay"></div>
           <div class="container hero-content">
-            <div class="hero-logos reveal">
+            <div class="hero-logos">
               <a href="bureau.html">
                 <img
                   src="assets/img/Logo_HS_white.png"
                   alt="Logo H. Schumacher"
-                  class="hero-logo main-logo"
+                  class="hero-logo main-logo" width="2277" height="423"
                 />
               </a>
               <a
@@ -195,13 +192,17 @@
                 <img
                   src="assets/img/logo-kannewischer.png"
                   alt="Logo Kannewischer Group"
-                  class="hero-logo secondary-logo"
+                  class="hero-logo secondary-logo" width="582" height="90"
                 />
               </a>
             </div>
-            <h1 id="heroAnimatedTitle" class="reveal" data-i18n="hero.title">
+            <h1 id="heroAnimatedTitle" data-i18n="hero.title">
               Pour une qualité d’eau maîtrisée
             </h1>
+            <p class="hero-subtitle">
+              Bureau d’ingénieurs conseils en technique sanitaire, piscines,
+              aquariums et gaz médicaux — Vaud, Genève, Fribourg.
+            </p>
           </div>
           <div class="hero-bottom-action">
             <a
@@ -216,7 +217,7 @@
         <!-- COMPÉTENCES -->
         <section class="home-prestations section">
           <div class="container">
-            <div class="section-heading competence-columns-heading reveal">
+            <div class="section-heading competence-columns-heading">
               <p class="section-kicker" data-i18n="home.competences.kicker">
                 De l’étude à la mise en service
               </p>
@@ -227,7 +228,7 @@
                 complémentaires.
               </p>
             </div>
-            <div class="competence-showcase competence-columns reveal">
+            <div class="competence-showcase competence-columns">
               <a class="competence-column" href="competences.html#sanitaire">
                 <div class="competence-column-copy">
                   <h2>Sanitaire</h2>
@@ -330,7 +331,7 @@
                 </div>
               </a>
             </div>
-            <div class="competence-cta reveal">
+            <div class="competence-cta">
               <p data-i18n="home.competences.cta">
                 Un projet, une question technique ?
               </p>
@@ -415,6 +416,7 @@
             src="assets/img/swiss-made-icon.svg"
             alt=""
             aria-hidden="true"
+            loading="lazy" width="32" height="32"
           />
           <span>Swiss made</span>
         </div>
@@ -431,11 +433,11 @@
         </div>
       </footer>
 
-      <button id="toTop" class="to-top" aria-label="Remonter en haut">↑</button>
+      <button id="toTop" type="button" class="to-top" aria-label="Remonter en haut">↑</button>
     </div>
 
-    <script src="assets/script/translations.js?v=7"></script>
-    <script src="assets/script/script.js?v=9"></script>
-    <script src="assets/script/bubbles.js?v=2"></script>
+    <script defer src="assets/script/translations.js?v=20261220b"></script>
+    <script defer src="assets/script/script.js?v=20261220b"></script>
+    <script defer src="assets/script/bubbles.js?v=20261220b"></script>
   </body>
 </html>

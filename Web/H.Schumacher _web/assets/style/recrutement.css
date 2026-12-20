@@ -3,16 +3,16 @@
    ══════════════════════════════════════ */
 
 body.page-recrutement {
-  overflow: hidden;
-  height: 100vh;
+  min-height: 100vh;
   background: linear-gradient(160deg, #061228 0%, #0a1a38 55%, #0d2050 100%);
 }
 
+/* Au moins un écran de haut (contenu centré), mais la page peut grandir et
+   défiler quand l'écran est trop bas : le titre ne passe plus sous le header. */
 body.page-recrutement .site-wrapper {
-  height: 100vh;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   background: linear-gradient(160deg, #061228 0%, #0a1a38 55%, #0d2050 100%);
 }
 
@@ -21,6 +21,7 @@ body.page-recrutement main {
   display: flex;
   align-items: center;
   justify-content: center;
+  padding: calc(var(--header-height) + 40px) 20px 60px;
 }
 
 .recrutement-content {

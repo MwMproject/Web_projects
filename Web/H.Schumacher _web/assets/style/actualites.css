@@ -172,59 +172,6 @@
   object-fit: cover;
   border-radius: 8px;
 }
-.old-actu-info .tag {
-  display: inline-block;
-  background: #e8f0fd;
-  color: var(--primary);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 3px 10px;
-  border-radius: 20px;
-  margin-bottom: 6px;
-}
-.old-actu-info h3 {
-  font-size: 1rem;
-  margin: 0 0 6px;
-  color: var(--dark);
-}
-.old-actu-info p {
-  font-size: 0.875rem;
-  color: var(--muted);
-  margin: 0;
-  line-height: 1.6;
-}
-.old-actu-date {
-  font-size: 0.8rem;
-  color: #9aa4b2;
-  white-space: nowrap;
-}
-.old-actu-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-}
-.btn-lire-plus {
-  padding: 8px 18px;
-  background: var(--primary);
-  border: none;
-  border-radius: 10px;
-  color: #fff;
-  font-size: 0.875rem;
-  font-weight: 700;
-  font-family: inherit;
-  cursor: pointer;
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
-  white-space: nowrap;
-}
-.btn-lire-plus:hover {
-  background: var(--primary-hover);
-  transform: translateY(-2px);
-}
 
 @media (max-width: 700px) {
   .old-actu-card {
@@ -234,9 +181,7 @@
     width: 100%;
     height: 160px;
   }
-  .old-actu-actions {
-    align-items: flex-start;
-  }
+
   .actu-page-header h1 {
     font-size: 2rem;
   }

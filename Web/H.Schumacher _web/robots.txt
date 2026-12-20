@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /thanks.html
 Disallow: /error.html
+Disallow: /404.html
 
 Sitemap: https://www.hschumacher.ch/sitemap.xml

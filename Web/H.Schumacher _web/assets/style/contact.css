@@ -110,6 +110,11 @@
   line-height: 1.5;
 }
 .form-checkbox {
+  /* fieldset : on retire le cadre par défaut du navigateur */
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -122,6 +127,35 @@
 .form-checkbox label {
   font-weight: 600;
   color: var(--muted);
+}
+
+/* Focus clavier bien visible sur le fond sombre */
+.contact-form :is(input, textarea):focus-visible {
+  outline: 2px solid var(--secondary);
+  outline-offset: 2px;
+}
+
+/* Quand le navigateur amène le focus sur un champ (par ex. après un envoi refusé),
+   garder le champ et son intitulé sous l'en-tête fixe */
+.contact-form :is(input, textarea) {
+  scroll-margin-top: calc(var(--header-height) + 48px);
+}
+
+/* Erreurs : affichées seulement après que la personne a quitté le champ
+   ou tenté d'envoyer le formulaire (:user-invalid) */
+.form-error {
+  display: none;
+  color: #ff8a80;
+  font-size: 0.82rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.contact-form :is(input, textarea):user-invalid {
+  border-color: #ff6b5f;
+  background: rgba(255, 107, 95, 0.08);
+}
+.contact-form :is(input, textarea):user-invalid + .form-error {
+  display: block;
 }
 
 /* ── BUREAUX ── */

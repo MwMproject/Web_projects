@@ -651,6 +651,23 @@
       "Nos bureaux": "Unsere Büros",
       "Ouvrir le menu": "Menü öffnen",
       "Remonter en haut": "Nach oben",
+      "Aller au contenu": "Zum Inhalt springen",
+      "Domaines concernés":
+        "Betroffene Bereiche",
+      "Erreur : indiquez votre nom.":
+        "Fehler: Bitte geben Sie Ihren Namen an.",
+      "Erreur : saisissez une adresse e-mail au format nom@exemple.ch.":
+        "Fehler: Bitte geben Sie eine E-Mail-Adresse im Format name@beispiel.ch ein.",
+      "Erreur : écrivez un message d’au moins 10 caractères.":
+        "Fehler: Bitte schreiben Sie eine Nachricht mit mindestens 10 Zeichen.",
+      "Bureau d’ingénieurs conseils en technique sanitaire, piscines, aquariums et gaz médicaux — Vaud, Genève, Fribourg.":
+        "Ingenieurbüro für Sanitärtechnik, Schwimmbäder, Aquarien und medizinische Gase — Waadt, Genf, Freiburg.",
+      "Navigation principale": "Hauptnavigation",
+      "Carte du bureau de Savigny": "Karte des Büros in Savigny",
+      "Carte du bureau de Vernier": "Karte des Büros in Vernier",
+      "Carte du bureau de St-Martin FR": "Karte des Büros in St-Martin FR",
+      "Carte du bureau Kannewischer Group à Cham":
+        "Karte des Büros der Kannewischer Group in Cham",
       "Installations sanitaires": "Sanitäranlagen",
       "Piscine et installations aquatiques": "Schwimmbad und Wasseranlagen",
       "Installations techniques médicales": "Medizintechnische Anlagen",
@@ -663,6 +680,8 @@
         "Wir werden Ihnen so schnell wie möglich antworten.",
       "Retour à l'accueil": "Zurück zur Startseite",
       "Une erreur est survenue": "Ein Fehler ist aufgetreten",
+      "Page introuvable": "Seite nicht gefunden",
+      "La page demandée n’existe pas ou a été déplacée.": "Die angeforderte Seite existiert nicht oder wurde verschoben.",
       "Nous n'avons pas pu envoyer votre message.":
         "Ihre Nachricht konnte nicht gesendet werden.",
       "Merci de nous contacter directement à":
@@ -1117,6 +1136,23 @@
       "Nos bureaux": "Our offices",
       "Ouvrir le menu": "Open menu",
       "Remonter en haut": "Back to top",
+      "Aller au contenu": "Skip to content",
+      "Domaines concernés":
+        "Areas concerned",
+      "Erreur : indiquez votre nom.":
+        "Error: please enter your name.",
+      "Erreur : saisissez une adresse e-mail au format nom@exemple.ch.":
+        "Error: enter an email address in the format name@example.ch.",
+      "Erreur : écrivez un message d’au moins 10 caractères.":
+        "Error: write a message of at least 10 characters.",
+      "Bureau d’ingénieurs conseils en technique sanitaire, piscines, aquariums et gaz médicaux — Vaud, Genève, Fribourg.":
+        "Consulting engineers in plumbing, swimming pools, aquariums and medical gases — Vaud, Geneva, Fribourg.",
+      "Navigation principale": "Main navigation",
+      "Carte du bureau de Savigny": "Map of the Savigny office",
+      "Carte du bureau de Vernier": "Map of the Vernier office",
+      "Carte du bureau de St-Martin FR": "Map of the St-Martin FR office",
+      "Carte du bureau Kannewischer Group à Cham":
+        "Map of the Kannewischer Group office in Cham",
       "Installations sanitaires": "Sanitary installations",
       "Piscine et installations aquatiques":
         "Swimming pools and aquatic facilities",
@@ -1130,6 +1166,8 @@
         "We will get back to you as soon as possible.",
       "Retour à l'accueil": "Back to home",
       "Une erreur est survenue": "An error occurred",
+      "Page introuvable": "Page not found",
+      "La page demandée n’existe pas ou a été déplacée.": "The page you requested does not exist or has been moved.",
       "Nous n'avons pas pu envoyer votre message.":
         "We were unable to send your message.",
       "Merci de nous contacter directement à": "Please contact us directly at",
@@ -1262,7 +1300,9 @@
     });
 
     document.querySelectorAll(".lang-switch button").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.lang === lang);
+      const active = btn.dataset.lang === lang;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-pressed", String(active));
     });
 
     window.dispatchEvent(
@@ -1276,6 +1316,11 @@
   };
 
   document.addEventListener("DOMContentLoaded", () => {
+    // Boutons FR / DE / EN (remplace les anciens onclick en ligne)
+    document.querySelectorAll(".lang-switch button[data-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => window.setLang(btn.dataset.lang));
+    });
+
     applyTranslations(getLang());
 
     const observer = new MutationObserver((mutations) => {

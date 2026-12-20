@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="assets/img/Logo_HS.png" type="image/png" />
+    <link rel="icon" href="assets/img/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+    <meta name="theme-color" content="#080f1e" />
     <title>Références — H. Schumacher ingénieurs conseils SA</title>
     <meta
       name="description"
@@ -30,8 +32,10 @@
     />
     <meta
       property="og:image"
-      content="https://www.hschumacher.ch/assets/img/AQUATIS.webp"
+      content="https://www.hschumacher.ch/assets/img/og-image.jpg"
     />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
@@ -43,17 +47,32 @@
     />
     <meta
       name="twitter:image"
-      content="https://www.hschumacher.ch/assets/img/AQUATIS.webp"
+      content="https://www.hschumacher.ch/assets/img/og-image.jpg"
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="assets/style/style.css?v=25" />
+    <link rel="stylesheet" href="assets/style/style.css?v=20261220b" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "https://www.hschumacher.ch/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Références",
+            "item": "https://www.hschumacher.ch/references.html"
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
     <div class="site-wrapper">
       <!-- HEADER -->
       <header class="header" id="header">
@@ -62,11 +81,11 @@
             <img
               src="assets/img/Logo_HS_white.png"
               alt="Logo H. Schumacher"
-              class="brand-logo"
+              class="brand-logo" width="2277" height="423"
             />
           </a>
 
-          <nav class="nav" id="nav">
+          <nav class="nav" id="nav" aria-label="Navigation principale">
             <ul class="nav-list">
               <li><a href="index.html" data-i18n="nav.accueil">Accueil</a></li>
               <li>
@@ -78,6 +97,7 @@
                 <a
                   href="references.html"
                   class="active"
+                  aria-current="page"
                   data-i18n="nav.references"
                   >Références</a
                 >
@@ -98,15 +118,16 @@
               </li>
             </ul>
             <div class="lang-switch">
-              <button data-lang="fr" onclick="setLang('fr')">FR</button>
-              <button data-lang="de" onclick="setLang('de')">DE</button>
-              <button data-lang="en" onclick="setLang('en')">EN</button>
+              <button type="button" data-lang="fr" lang="fr" aria-pressed="false">FR</button>
+              <button type="button" data-lang="de" lang="de" aria-pressed="false">DE</button>
+              <button type="button" data-lang="en" lang="en" aria-pressed="false">EN</button>
             </div>
           </nav>
 
           <button
             class="burger"
             id="burger"
+            aria-controls="nav"
             aria-label="Ouvrir le menu"
             aria-expanded="false"
           >
@@ -117,7 +138,7 @@
         </div>
       </header>
 
-      <main class="references-page">
+      <main id="contenu" class="references-page">
         <section class="page-hero">
           <div class="container">
             <h1>Références</h1>
@@ -159,15 +180,15 @@
       </main>
 
       <!-- Les données détaillées sont conservées pour une publication ultérieure. -->
-      <div class="ref-modal" id="refModal">
+      <dialog class="ref-modal" id="refModal" aria-labelledby="modalTitle">
         <div class="ref-modal-content">
-          <button class="ref-close" id="refClose">
+          <button class="ref-close" id="refClose" type="button" aria-label="Fermer">
             <span></span>
             <span></span>
           </button>
 
           <div class="modal-main-img">
-            <img id="modalMainImage" />
+            <img id="modalMainImage" alt="" />
           </div>
 
           <div class="modal-info">
@@ -193,18 +214,18 @@
             </div>
 
             <div class="project-description">
-              <h4>Présentation du projet</h4>
+              <h3>Présentation du projet</h3>
               <p id="modalDescription"></p>
             </div>
             <div class="project-services" id="modalServicesSection" hidden>
-              <h4>Prestations réalisées</h4>
+              <h3>Prestations réalisées</h3>
               <p id="modalServices"></p>
             </div>
           </div>
 
           <div class="modal-thumbs" id="modalGallery"></div>
         </div>
-      </div>
+      </dialog>
 
       <!-- FOOTER -->
       <footer class="footer">
@@ -276,6 +297,7 @@
             src="assets/img/swiss-made-icon.svg"
             alt=""
             aria-hidden="true"
+            loading="lazy" width="32" height="32"
           />
           <span>Swiss made</span>
         </div>
@@ -292,14 +314,14 @@
         </div>
       </footer>
 
-      <button id="toTop" class="to-top" aria-label="Remonter en haut">↑</button>
+      <button id="toTop" type="button" class="to-top" aria-label="Remonter en haut">↑</button>
     </div>
 
-    <script src="assets/script/reference-translations.js?v=1"></script>
-    <script src="assets/script/translations.js?v=7"></script>
-    <script src="assets/script/reference-catalog.js?v=2"></script>
-    <script src="assets/script/reference-details.js?v=2"></script>
-    <script src="assets/script/reference-images.js?v=1"></script>
-    <script src="assets/script/script.js?v=14"></script>
+    <script defer src="assets/script/reference-translations.js?v=20261220b"></script>
+    <script defer src="assets/script/translations.js?v=20261220b"></script>
+    <script defer src="assets/script/reference-catalog.js?v=20261220b"></script>
+    <script defer src="assets/script/reference-details.js?v=20261220b"></script>
+    <script defer src="assets/script/reference-images.js?v=20261220b"></script>
+    <script defer src="assets/script/script.js?v=20261220b"></script>
   </body>
 </html>

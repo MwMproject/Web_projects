@@ -6,7 +6,6 @@ const header = document.getElementById("header");
 const burger = document.getElementById("burger");
 const nav = document.getElementById("nav");
 const toTopBtn = document.getElementById("toTop");
-const revealElements = document.querySelectorAll(".reveal");
 const navLinks = document.querySelectorAll(".nav a");
 
 /* =========================================================
@@ -166,6 +165,14 @@ if (burger && nav) {
       burger.setAttribute("aria-expanded", "false");
     }
   });
+
+  // Échap referme le menu mobile et rend le focus au bouton burger.
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !nav.classList.contains("open")) return;
+    nav.classList.remove("open");
+    burger.setAttribute("aria-expanded", "false");
+    burger.focus();
+  });
 }
 
 /* =========================================================
@@ -174,146 +181,11 @@ if (burger && nav) {
 
 if (toTopBtn) {
   toTopBtn.addEventListener("click", () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  });
-}
-
-/* =========================================================
-   SCROLL REVEAL
-========================================================= */
-
-if (revealElements.length) {
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.15 },
-  );
-
-  revealElements.forEach((el) => observer.observe(el));
-}
-
-/* =========================================================
-   COMPÉTENCES — ACCUEIL
-========================================================= */
-
-const competenceContent = {
-  sanitaire: {
-    title: "Sanitaire",
-    description:
-      "Conception et réalisation d’installations sanitaires performantes, de la distribution à la gestion durable de l’eau.",
-    items: [
-      "Distribution et évacuation",
-      "Gestion et revalorisation des eaux météorologiques",
-      "STEP",
-      "Pisciculture",
-    ],
-    image: "assets/img/competences/competence-sanitaire.webp",
-    anchor: "sanitaire",
-  },
-  piscineAquarium: {
-    title: "Piscine – Aquarium",
-    description:
-      "Planification générale des installations aquatiques, du traitement d’eau aux équipements de loisirs et de sécurité.",
-    items: [
-      "Traitement d’eau",
-      "Bassins et fonds mobiles",
-      "Attractions, pataugeoires et spray-parks",
-      "Plongeoirs",
-      "Mise aux normes",
-      "Installations de ventilation",
-    ],
-    image: "assets/img/competences/competence-piscine-aquarium.webp",
-    anchor: "piscine-aquarium",
-  },
-  medical: {
-    title: "Médical",
-    description:
-      "Conception et réalisation de réseaux médicaux fiables, avec une attention particulière portée à la sécurité et à la continuité de service.",
-    items: [
-      "Gaz médicaux",
-      "Analyse de risques",
-      "Production et distribution",
-      "Eau ultrapure",
-      "Planification générale",
-      "Stérilisation centrale",
-    ],
-    image: "assets/img/competences/competence-medical.webp",
-    anchor: "medical",
-  },
-  industriel: {
-    title: "Industriel",
-    description:
-      "Planification de systèmes de production et de distribution adaptés aux contraintes des environnements industriels.",
-    items: [
-      "Gaz et air comprimé",
-      "Fluides et produits chimiques, zones EX",
-      "Encres d’imprimerie",
-      "Processus de production industrielle",
-    ],
-    image: "assets/img/competences/competence-industriel.webp",
-    anchor: "industriel",
-  },
-  expertise: {
-    title: "Expertise",
-    description:
-      "Un accompagnement indépendant pour analyser, sécuriser et évaluer les installations techniques complexes.",
-    items: [
-      "Expertises devant les tribunaux",
-      "Installations sanitaires",
-      "Conception de piscines",
-      "Traitement d’eau de piscine",
-      "Fluides et gaz",
-    ],
-    image: "assets/img/competences/competence-expertise.webp",
-    anchor: "expertise",
-  },
-};
-
-const competenceButtons = document.querySelectorAll(".competence-thumb");
-const competenceTitle = document.getElementById("competenceTitle");
-const competenceDescription = document.getElementById("competenceDescription");
-const competenceList = document.getElementById("competenceList");
-const competenceFeature = document.getElementById("competenceFeature");
-const competenceLink = document.getElementById("competenceLink");
-if (
-  competenceButtons.length &&
-  competenceTitle &&
-  competenceDescription &&
-  competenceList
-) {
-  competenceButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const content = competenceContent[button.dataset.competence];
-      if (!content || button.classList.contains("active")) return;
-
-      competenceButtons.forEach((item) => {
-        const active = item === button;
-        item.classList.toggle("active", active);
-        item.setAttribute("aria-selected", String(active));
-      });
-
-      competenceTitle.textContent = content.title;
-      competenceDescription.textContent = content.description;
-      competenceList.innerHTML = content.items
-        .map((item) => `<li>${item}</li>`)
-        .join("");
-      if (competenceLink) {
-        competenceLink.href = `competences.html#${content.anchor}`;
-      }
-      if (competenceFeature) {
-        const backgroundImage = content.image.replace("assets/", "../");
-        competenceFeature.style.setProperty(
-          "--competence-background",
-          `url("${backgroundImage}")`,
-        );
-      }
-    });
+    // Défilement animé, sauf si la personne a demandé moins d'animations
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   });
 }
 
@@ -375,6 +247,28 @@ const referenceTagLabels = {
 };
 
 const getReferenceTagLabel = (tag) => referenceTagLabels[tag] || tag;
+
+// Dimensions connues des images (voir reference-images.js) : elles réservent la
+// place de l'image avant son chargement et permettent de servir une version
+// 800 px aux vignettes au lieu de l'original.
+const referenceImageSizes = window.REFERENCE_IMAGE_SIZES || {};
+
+function getSmallImage(src) {
+  const size = referenceImageSizes[src];
+  return size && size[2] ? src.replace(/\.webp$/, "-800.webp") : src;
+}
+
+function referenceImageAttributes(src, sizes) {
+  const size = referenceImageSizes[src];
+  let attributes = `src="${escapeHtml(src)}"`;
+  if (!size) return attributes;
+  attributes += ` width="${size[0]}" height="${size[1]}"`;
+  if (size[2]) {
+    const srcset = `${encodeURI(getSmallImage(src))} 800w, ${encodeURI(src)} ${size[0]}w`;
+    attributes += ` srcset="${escapeHtml(srcset)}" sizes="${sizes}"`;
+  }
+  return attributes;
+}
 
 /* =========================================================
    FILTERS
@@ -463,8 +357,8 @@ if (filters.length && referenceProjects.length) {
 }
 
 function renderReferences(projects) {
-  referencesGrid.innerHTML = "";
-  const sortedProjects = [...projects].sort((projectA, projectB) => {
+  referencesGrid.replaceChildren();
+  const sortedProjects = projects.toSorted((projectA, projectB) => {
     if (Number.isInteger(projectA.order) && Number.isInteger(projectB.order)) {
       return projectA.order - projectB.order;
     }
@@ -476,10 +370,12 @@ function renderReferences(projects) {
     card.className = "ref-card";
     card.tabIndex = 0;
     card.setAttribute("role", "button");
-    card.setAttribute("aria-label", "Voir les détails de la référence");
+    // Le nom annoncé de la carte est son titre (traduit), et non un libellé
+    // générique identique pour toutes les cartes.
+    card.setAttribute("aria-labelledby", `${project.id}-title`);
     const image = project.images[0] || "";
     const imageMarkup = image
-      ? `<img src="${image}" alt="${escapeHtml(project.title)}" loading="lazy" />`
+      ? `<img ${referenceImageAttributes(image, "(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px")} alt="${escapeHtml(project.title)}" loading="lazy" />`
       : `<div class="ref-image-placeholder" aria-label="Images à venir"><span>Images à venir</span></div>`;
     const tagMarkup = getProjectTags(project)
       .map(
@@ -493,7 +389,7 @@ function renderReferences(projects) {
         <span class="ref-tags">${tagMarkup}</span>
       </div>
       <div class="ref-info">
-        <h3>${escapeHtml(project.title)}</h3>
+        <h3 id="${project.id}-title">${escapeHtml(project.title)}</h3>
       </div>`;
     card.addEventListener("click", () => openReference(project));
     card.addEventListener("keydown", (event) => {
@@ -534,13 +430,14 @@ if (modal && gallery && mainImage) {
     closeBtn.addEventListener("click", closeModal);
   }
 
+  // Clic sur le fond flouté (hors du contenu) : on ferme.
   modal.addEventListener("click", (e) => {
     if (e.target === modal) closeModal();
   });
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeModal();
-  });
+  // Échap / geste « retour » sont gérés nativement par <dialog> ;
+  // on retire simplement la classe d'affichage à la fermeture.
+  modal.addEventListener("close", () => modal.classList.remove("open"));
 }
 
 function setMetaValue(id, element, value) {
@@ -566,7 +463,7 @@ function openReference(project) {
     modalServicesSection.hidden = !servicesText;
     modalServices.textContent = servicesText;
   }
-  gallery.innerHTML = "";
+  gallery.replaceChildren();
   const images = Array.isArray(project.images) ? project.images : [];
   const mainImageWrap = mainImage.parentElement;
   const hasImages = images.length > 0;
@@ -583,7 +480,9 @@ function openReference(project) {
 
   images.slice(1).forEach((image, index) => {
     const thumb = document.createElement("img");
-    thumb.src = image;
+    thumb.src = getSmallImage(image);
+    thumb.width = 120;
+    thumb.height = 80;
     thumb.alt = `${project.title || "Référence"} — image ${index + 2}`;
     thumb.loading = "lazy";
     thumb.addEventListener("click", () => {
@@ -595,13 +494,15 @@ function openReference(project) {
     gallery.appendChild(thumb);
   });
   modal.classList.add("open");
-  document.body.style.overflow = "hidden";
+  // Modale native : focus déplacé dans la fenêtre, reste de la page inactif,
+  // focus rendu à la carte à la fermeture.
+  if (typeof modal.showModal === "function" && !modal.open) modal.showModal();
 }
 
 function closeModal() {
   if (!modal) return;
   modal.classList.remove("open");
-  document.body.style.overflow = "auto";
+  if (typeof modal.close === "function" && modal.open) modal.close();
 }
 
 const requestedProjectId = new URLSearchParams(window.location.search).get(
