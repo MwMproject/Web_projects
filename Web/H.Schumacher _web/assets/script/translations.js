@@ -687,6 +687,26 @@
       "Une erreur est survenue": "Ein Fehler ist aufgetreten",
       "Page introuvable": "Seite nicht gefunden",
       "La page demandée n’existe pas ou a été déplacée.": "Die angeforderte Seite existiert nicht oder wurde verschoben.",
+      STEP: "ARA",
+      // Actualités : texte des fenêtres de détail (injecté par actualites.html)
+      "Dans le cadre de la modernisation du Bloc Opératoire Polyvalent Centralisé (BOPC) du CHUV, H. Schumacher ingénieurs conseils SA a été mandaté pour les études d'exécution complètes des installations sanitaires et de gaz médicaux.":
+        "Im Rahmen der Modernisierung des zentralen Mehrzweck-Operationstrakts (BOPC) des CHUV wurde H. Schumacher ingénieurs conseils SA mit der vollständigen Ausführungsplanung der Sanitär- und Medizinalgasanlagen beauftragt.",
+      "Le projet porte sur la rénovation de 18 salles chirurgicales réparties sur 4 000 m², avec la mise aux normes des réseaux d'oxygène, d'air médical, de protoxyde d'azote et d'évacuation des gaz.":
+        "Das Projekt umfasst die Sanierung von 18 Operationssälen auf 4 000 m² sowie die normgerechte Erneuerung der Netze für Sauerstoff, medizinische Druckluft, Lachgas und Narkosegasabsaugung.",
+      "La livraison est prévue par phases, sans interruption de l'activité chirurgicale, d'ici fin 2027.":
+        "Die Übergabe erfolgt etappenweise bis Ende 2027, ohne Unterbrechung des Operationsbetriebs.",
+      "Aquatis, le plus grand aquarium d'eau douce d'Europe, a confié à H. Schumacher la conception d'un nouveau système de filtration biologique pour ses bassins tropicaux principaux.":
+        "Aquatis, das grösste Süsswasseraquarium Europas, hat H. Schumacher mit der Planung einer neuen biologischen Filteranlage für seine wichtigsten Tropenbecken beauftragt.",
+      "Le nouveau système utilise une technologie membranaire couplée à un traitement UV, permettant d'atteindre des niveaux de qualité d'eau inédits.":
+        "Das neue System kombiniert Membrantechnologie mit UV-Behandlung und erreicht so eine bisher unerreichte Wasserqualität.",
+      "La mise en service s'est déroulée en décembre 2025, avec une phase de rodage de 6 semaines supervisée par nos équipes.":
+        "Die Inbetriebnahme erfolgte im Dezember 2025, gefolgt von einer sechswöchigen Einlaufphase unter der Aufsicht unserer Teams.",
+      "La deuxième phase de la rénovation de la piscine des Mélèzes a été réceptionnée en novembre 2025. Cette phase portait sur l'assainissement du bassin olympique et de la fosse plongeoir, avec cuvelage inox et rénovation du local technique.":
+        "Die zweite Etappe der Sanierung des Schwimmbads Mélèzes wurde im November 2025 abgenommen. Sie umfasste die Sanierung des olympischen Beckens und der Sprunggrube mit Edelstahlauskleidung sowie die Erneuerung des Technikraums.",
+      "Une attention particulière a été portée à la réduction des produits chimiques grâce à un traitement par électrolyse au sel.":
+        "Besonderes Augenmerk galt der Reduktion von Chemikalien dank einer Wasseraufbereitung mittels Salzelektrolyse.",
+      "La phase 3 portant sur la pataugeoire débutera au printemps 2026.":
+        "Die dritte Etappe, die das Planschbecken betrifft, beginnt im Frühjahr 2026.",
       "Nous n'avons pas pu envoyer votre message.":
         "Ihre Nachricht konnte nicht gesendet werden.",
       "Merci de nous contacter directement à":
@@ -1177,6 +1197,26 @@
       "Une erreur est survenue": "An error occurred",
       "Page introuvable": "Page not found",
       "La page demandée n’existe pas ou a été déplacée.": "The page you requested does not exist or has been moved.",
+      STEP: "WWTP",
+      // Actualités : texte des fenêtres de détail (injecté par actualites.html)
+      "Dans le cadre de la modernisation du Bloc Opératoire Polyvalent Centralisé (BOPC) du CHUV, H. Schumacher ingénieurs conseils SA a été mandaté pour les études d'exécution complètes des installations sanitaires et de gaz médicaux.":
+        "As part of the modernisation of the CHUV’s Centralised Multipurpose Operating Block (BOPC), H. Schumacher ingénieurs conseils SA was commissioned for the complete detailed design of the sanitary and medical gas installations.",
+      "Le projet porte sur la rénovation de 18 salles chirurgicales réparties sur 4 000 m², avec la mise aux normes des réseaux d'oxygène, d'air médical, de protoxyde d'azote et d'évacuation des gaz.":
+        "The project covers the renovation of 18 operating theatres across 4,000 m², bringing the oxygen, medical air, nitrous oxide and anaesthetic gas scavenging networks up to current standards.",
+      "La livraison est prévue par phases, sans interruption de l'activité chirurgicale, d'ici fin 2027.":
+        "Handover is planned in phases by the end of 2027, without interrupting surgical activity.",
+      "Aquatis, le plus grand aquarium d'eau douce d'Europe, a confié à H. Schumacher la conception d'un nouveau système de filtration biologique pour ses bassins tropicaux principaux.":
+        "Aquatis, Europe’s largest freshwater aquarium, commissioned H. Schumacher to design a new biological filtration system for its main tropical tanks.",
+      "Le nouveau système utilise une technologie membranaire couplée à un traitement UV, permettant d'atteindre des niveaux de qualité d'eau inédits.":
+        "The new system combines membrane technology with UV treatment, achieving unprecedented levels of water quality.",
+      "La mise en service s'est déroulée en décembre 2025, avec une phase de rodage de 6 semaines supervisée par nos équipes.":
+        "Commissioning took place in December 2025, followed by a six-week running-in period supervised by our teams.",
+      "La deuxième phase de la rénovation de la piscine des Mélèzes a été réceptionnée en novembre 2025. Cette phase portait sur l'assainissement du bassin olympique et de la fosse plongeoir, avec cuvelage inox et rénovation du local technique.":
+        "The second phase of the Mélèzes swimming pool renovation was handed over in November 2025. It covered the refurbishment of the Olympic pool and the diving pit, with a stainless steel lining and a renovated plant room.",
+      "Une attention particulière a été portée à la réduction des produits chimiques grâce à un traitement par électrolyse au sel.":
+        "Particular attention was paid to reducing chemical use through salt electrolysis treatment.",
+      "La phase 3 portant sur la pataugeoire débutera au printemps 2026.":
+        "Phase 3, covering the paddling pool, will begin in spring 2026.",
       "Nous n'avons pas pu envoyer votre message.":
         "We were unable to send your message.",
       "Merci de nous contacter directement à": "Please contact us directly at",
@@ -1216,6 +1256,7 @@
       "contact.html": "Kontakt — H. Schumacher Ingenieurberatung",
       "thanks.html": "Nachricht gesendet — H. Schumacher",
       "error.html": "Fehler — H. Schumacher",
+      "404.html": "Seite nicht gefunden — H. Schumacher",
     },
     en: {
       "index.html":
@@ -1228,6 +1269,7 @@
       "contact.html": "Contact — H. Schumacher Consulting Engineers",
       "thanks.html": "Message sent — H. Schumacher",
       "error.html": "Error — H. Schumacher",
+      "404.html": "Page not found — H. Schumacher",
     },
   };
   const defaultTitle = document.title;

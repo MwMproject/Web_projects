@@ -291,7 +291,7 @@
     <!-- Modal carousel -->
     <dialog class="modal-overlay" id="modal-carousel" aria-labelledby="modal-carousel-title">
       <div class="modal-box">
-        <img class="modal-img" id="modal-carousel-img" src="" alt="" />
+        <img class="modal-img" id="modal-carousel-img" alt="" />
         <div class="modal-body">
           <span class="tag" id="modal-carousel-tag"></span>
           <h2 id="modal-carousel-title"></h2>
@@ -307,7 +307,7 @@
       </div>
     </dialog>
 
-    <script defer src="assets/script/translations.js?v=20261220c"></script>
+    <script defer src="assets/script/translations.js?v=20261220d"></script>
     <script defer src="assets/script/script.js?v=20261220c"></script>
     <script>
       (function () {
@@ -336,10 +336,11 @@
           var c = actuData[index];
           document.getElementById("modal-carousel-tag").textContent = c.tag;
           document.getElementById("modal-carousel-title").textContent = c.title;
-          // L'image de l'actualité n'était jamais renseignée (img src="" vide)
+          // Image illustrative : le titre juste en dessous la décrit déjà,
+          // d'où un alt vide (évite une lecture en double, et un alt en
+          // français quand la page est en allemand ou en anglais).
           var img = document.getElementById("modal-carousel-img");
           img.src = c.img;
-          img.alt = c.title;
           document.getElementById("modal-carousel-text").innerHTML = c.text;
           actuOpenModal("modal-carousel");
         };
