@@ -28,43 +28,325 @@
      Préchargement des deux polices visibles dès l'arrivée sur la page. -->
 <link rel="preload" href="assets/fonts/bebas-neue-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/barlow-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=20261211l">
+<link rel="stylesheet" href="css/style.css?v=20261223c">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SportsActivityLocation",
-  "name": "Prana Gym Yverdon",
-  "url": "https://pranagym.ch/",
-  "image": "https://pranagym.ch/assets/img/photos/DSC_0216.jpg",
-  "telephone": "+41774415676",
-  "priceRange": "CHF 75–1500",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Rue des Champs Lovats 15",
-    "postalCode": "1400",
-    "addressLocality": "Yverdon-les-Bains",
-    "addressCountry": "CH"
-  },
-  "sameAs": [
-    "https://www.instagram.com/prana_gym_yverdon/"
-  ],
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5",
-    "reviewCount": "80"
-  },
-  "openingHoursSpecification": [
+  "@graph": [
     {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday", "Friday", "Saturday", "Sunday"],
-      "opens": "07:00",
-      "closes": "20:00"
+      "@type": "SportsActivityLocation",
+      "@id": "https://pranagym.ch/#club",
+      "name": "Prana Gym Yverdon",
+      "url": "https://pranagym.ch/",
+      "image": "https://pranagym.ch/assets/img/photos/DSC_0216.jpg",
+      "telephone": "+41774415676",
+      "priceRange": "CHF 75–1500",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rue des Champs Lovats 15",
+        "postalCode": "1400",
+        "addressLocality": "Yverdon-les-Bains",
+        "addressCountry": "CH"
+      },
+      "sameAs": [
+        "https://www.instagram.com/prana_gym_yverdon/"
+      ],
+      "email": "info@pranagym.ch",
+      "description": "Club de Muay Thaï et de boxe à Yverdon-les-Bains : Muay Thaï adultes et enfants, boxe anglaise, cardio boxing, self-défense pour femmes, TRX, running, renforcement et cours privés. Cours d'essai gratuit.",
+      "logo": "https://pranagym.ch/assets/img/logo/prana-gym-logo-720.webp",
+      "amenityFeature": [
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Ring de 5 × 5 m",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Vestiaires hommes et femmes",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Douche",
+          "value": true
+        },
+        {
+          "@type": "LocationFeatureSpecification",
+          "name": "Places de parc devant la salle",
+          "value": true
+        }
+      ],
+      "employee": [
+        {
+          "@type": "Person",
+          "name": "Fabrice Lesquereux",
+          "jobTitle": "Coach de Muay thaï"
+        },
+        {
+          "@type": "Person",
+          "name": "Leonardo Diamantini",
+          "jobTitle": "Coach fitness et Muay thaï"
+        },
+        {
+          "@type": "Person",
+          "name": "Rosine Zosso",
+          "jobTitle": "Coach TRX"
+        },
+        {
+          "@type": "Person",
+          "name": "André Nicod",
+          "jobTitle": "Coach Running"
+        },
+        {
+          "@type": "Person",
+          "name": "Mélanie Jacquerez",
+          "jobTitle": "Coach de self-défense et coach certifiée DEKA Spartan"
+        }
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Tarifs",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "Pack 2 séances",
+            "description": "2 entraînements par semaine, cours au choix",
+            "price": "79",
+            "priceCurrency": "CHF",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "79",
+              "priceCurrency": "CHF",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Illimité (mensuel)",
+            "description": "Accès à tous les cours",
+            "price": "99",
+            "priceCurrency": "CHF",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "99",
+              "priceCurrency": "CHF",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Illimité (annuel)",
+            "description": "Accès à tous les cours",
+            "price": "1100",
+            "priceCurrency": "CHF",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "1100",
+              "priceCurrency": "CHF",
+              "unitCode": "ANN"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Full access (mensuel)",
+            "description": "Accès à tous les cours, et accès libre à la salle en dehors des créneaux de cours",
+            "price": "140",
+            "priceCurrency": "CHF",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "140",
+              "priceCurrency": "CHF",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Full access (annuel)",
+            "description": "Accès à tous les cours, et accès libre à la salle en dehors des créneaux de cours",
+            "price": "1500",
+            "priceCurrency": "CHF",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "1500",
+              "priceCurrency": "CHF",
+              "unitCode": "ANN"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Running",
+            "description": "Accès uniquement aux cours et sorties running",
+            "price": "79",
+            "priceCurrency": "CHF",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "79",
+              "priceCurrency": "CHF",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Kids 1x par semaine",
+            "description": "Dès 6 ans. Accès aux cours publics",
+            "price": "75",
+            "priceCurrency": "CHF",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "75",
+              "priceCurrency": "CHF",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Kids 2x par semaine",
+            "description": "Dès 6 ans. Accès aux cours publics",
+            "price": "90",
+            "priceCurrency": "CHF",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "90",
+              "priceCurrency": "CHF",
+              "unitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Kids forfait 10 cours",
+            "description": "Dès 6 ans. Carte valable 6 mois",
+            "price": "200",
+            "priceCurrency": "CHF"
+          },
+          {
+            "@type": "Offer",
+            "name": "Cours privé",
+            "description": "60 minutes",
+            "price": "80",
+            "priceCurrency": "CHF",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": "80",
+              "priceCurrency": "CHF",
+              "unitCode": "HUR"
+            }
+          }
+        ]
+      }
     },
     {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Tuesday", "Wednesday", "Thursday"],
-      "opens": "07:00",
-      "closes": "21:00"
+      "@type": "FAQPage",
+      "@id": "https://pranagym.ch/#faq",
+      "inLanguage": "fr-CH",
+      "about": {
+        "@id": "https://pranagym.ch/#club"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Je débute, est-ce que je peux venir ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, bien sûr. Tous nos cours sont ouverts à tous les niveaux, débutants compris. Pas besoin d'avoir déjà pratiqué un sport de combat : vous progressez à votre rythme, encadré par nos coachs."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Comment réserver mon cours d'essai ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Le cours d'essai est entièrement gratuit. Il suffit de prendre rendez-vous par WhatsApp. Une seule chose : merci d'être présent au rendez-vous, car nos coachs prennent du temps pour vous accueillir."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Que dois-je apporter pour le cours d'essai ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Une simple tenue de sport suffit. Nous vous prêtons les gants, les bandes et le reste du matériel."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quel équipement faut-il après l'inscription ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Vous avez 3 mois après votre inscription pour vous équiper : un short de Muay Thaï, des bandes, des gants, des protège-tibias, un protège-dents"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quels jours ont lieu les cours de Muay Thaï ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les cours adultes ont lieu le lundi, le mercredi et le jeudi de 18h30 à 20h, le mardi de 20h à 21h et le vendredi de 18h à 19h30 (Muay Thaï et sparring). Les cours Kids ont lieu le mercredi de 13h30 à 14h30 et le vendredi de 17h à 18h."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Dès quel âge les enfants peuvent-ils commencer le Muay Thaï ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Les cours de Muay Thaï Kids sont ouverts aux enfants dès 6 ans. Ils ont lieu le mercredi de 13h30 à 14h30 et le vendredi de 17h à 18h."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le cours de self-défense est-il réservé aux femmes ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, ce cours est 100 % femmes. Il a lieu le mercredi de 20h à 21h, avec Mélanie Jacquerez, instructrice de self-défense."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Le sparring et la compétition sont-ils obligatoires ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non, ni l'un ni l'autre. Vous choisissez votre façon de pratiquer. Ceux qui le souhaitent peuvent se préparer à la compétition avec un encadrement dédié."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien coûte un abonnement au Prana Gym ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pour les adultes, le Pack 2 séances par semaine coûte CHF 79 par mois, l'Illimité CHF 99 par mois et le Full access CHF 140 par mois. Pour les enfants, comptez CHF 75 par mois pour un cours par semaine et CHF 90 pour deux. Des frais d'inscription uniques de CHF 100.- s'ajoutent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Y a-t-il un engagement ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "L'abonnement se résilie avec un préavis de 3 mois. Une pause est possible selon votre situation : parlez-en simplement avec votre coach. Des frais d'inscription uniques de CHF 100.- s'ajoutent au premier abonnement."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Quels sont les horaires d'ouverture de la salle ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La salle est ouverte pendant les cours, selon le planning. Avec l'abonnement Full access, vous y accédez librement tous les jours de 7h à 22h, en dehors des créneaux de cours publics."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Où se trouve la salle et peut-on s'y garer ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prana Gym se trouve à la Rue des Champs Lovats 15, 1400 Yverdon-les-Bains. Des places de parc sont disponibles devant la salle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Y a-t-il des vestiaires et une douche ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui, la salle dispose de vestiaires séparés pour les hommes et pour les femmes, ainsi que d'une douche commune."
+          }
+        }
+      ]
     }
   ]
 }
@@ -120,8 +402,7 @@
     </div>
     <div class="hero-overlay"></div>
     <div class="container hero-content">
-      <p class="eyebrow">Yverdon-les-Bains</p>
-      <h1>PRANA GYM</h1>
+      <h1>PRANA GYM <span class="hero-subtitle">Muay Thaï et boxe à Yverdon-les-Bains</span></h1>
       <p class="hero-tagline">Technique, cardio, confiance : venez vous dépasser dans une salle où l'exigence reste toujours conviviale.</p>
       <ul class="hero-proof" aria-label="Les points forts du club">
         <li>Tous niveaux</li>
@@ -175,7 +456,7 @@
         </article>
         <article class="card">
           <img src="assets/img/icons/kids.webp" alt="" class="card-icon" width="240" height="240" loading="lazy" decoding="async">
-          <h3>Muay thaï Kids</h3>
+          <h3>Muay thaï Kids<small class="card-level">Dès 6 ans</small></h3>
           <p>Un cadre sûr et ludique pour se dépenser, apprendre le respect et développer confiance et maîtrise de soi.</p>
         </article>
         <article class="card">
@@ -198,6 +479,24 @@
           <h3>Une question ?</h3>
           <p>Pas sûr du cours qui vous correspond ? Retrouvez les réponses aux questions les plus fréquentes.</p>
           <a href="#faq" class="btn btn-accent">Voir la FAQ</a>
+        </article>
+      </div>
+
+      <div class="card-grid card-grid-extra">
+        <article class="card">
+          <h3>Boxe anglaise</h3>
+          <p>Travaillez la boxe avec les poings : frappes, déplacements et esquives.</p>
+          <p class="card-time">Mardi, 18h – 19h</p>
+        </article>
+        <article class="card">
+          <h3>Cardio boxing</h3>
+          <p>Travaillez votre cardio avec des exercices de boxe.</p>
+          <p class="card-time">Mardi, 19h – 20h</p>
+        </article>
+        <article class="card">
+          <h3>Self-défense<small class="card-level">100&nbsp;% femmes</small></h3>
+          <p>Un cours réservé aux femmes, dynamique et accessible, axé sur la confiance en soi, avec Mélanie Jacquerez.</p>
+          <p class="card-time">Mercredi, 20h – 21h</p>
         </article>
       </div>
     </div>
@@ -228,10 +527,20 @@
             <button type="button" class="toggle-btn" aria-pressed="false" data-period="annee">Annuel</button>
           </div>
         </div>
-        <div class="price-grid">
+        <div class="price-grid price-grid-adulte">
+          <div class="price-card" data-monthly-only>
+            <h4>Pack 2 séances</h4>
+            <span class="price-badge">Meilleure offre</span>
+            <p>2 entraînements par semaine, cours au choix.</p>
+            <p class="price">
+              <span class="amount">CHF 79</span>
+              <span class="unit">par mois</span>
+            </p>
+          </div>
           <div class="price-card">
             <h4>Illimité</h4>
-            <p>Tarif unique adulte. Accès à tous les cours sauf cours spéciaux.</p>
+            <span class="price-badge">Meilleure vente</span>
+            <p>Tarif unique adulte. Accès à tous les cours.</p>
             <p class="price">
               <span class="amount" data-mois="CHF 99" data-annee="CHF 1100">CHF 99</span>
               <span class="unit" data-mois="par mois" data-annee="par année">par mois</span>
@@ -239,7 +548,11 @@
           </div>
           <div class="price-card is-highlight">
             <h4>Full access</h4>
-            <p>Accès à tous les cours sauf cours spéciaux, et accès libre à la salle en dehors des créneaux de cours.</p>
+            <span class="price-badge price-badge-vip">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M2 6l5.5 4.5L12 3l4.5 7.5L22 6l-2 11H4L2 6zm2 13h16v2H4v-2z"/></svg>
+              VIP
+            </span>
+            <p>Accès à tous les cours, et accès libre à la salle en dehors des créneaux de cours.</p>
             <p class="price">
               <span class="amount" data-mois="CHF 140" data-annee="CHF 1500">CHF 140</span>
               <span class="unit" data-mois="par mois" data-annee="par année">par mois</span>
@@ -257,7 +570,7 @@
       </div>
 
       <div class="tarif-block">
-        <h3 class="tarif-block-title">Kids</h3>
+        <h3 class="tarif-block-title">Kids — dès 6 ans</h3>
         <div class="price-grid">
           <div class="price-card">
             <h4>1x par semaine</h4>
@@ -383,7 +696,7 @@
         </div>
         <div class="schedule-extra">
           <h3>Full access</h3>
-          <p><strong>Du lundi au dimanche</strong><span>07h – 20h</span></p>
+          <p><strong>Du lundi au dimanche</strong><span>07h – 22h</span></p>
           <p class="schedule-note">(en dehors des créneaux de cours)</p>
         </div>
       </div>
@@ -522,59 +835,109 @@
       </div>
 
       <div class="faq-list">
-        <details class="faq-item">
-          <summary>Je débute, est-ce que je peux venir&nbsp;?</summary>
-          <div class="faq-answer">
-            <p>Oui, bien sûr. Tous nos cours sont ouverts à tous les niveaux, débutants compris. Pas besoin d'avoir déjà pratiqué un sport de combat&nbsp;: vous progressez à votre rythme, encadré par nos coachs.</p>
+        <details class="faq-item faq-category">
+          <summary><h3>Débuter au club</h3></summary>
+          <div class="faq-questions">
+            <details class="faq-item">
+              <summary>Je débute, est-ce que je peux venir&nbsp;?</summary>
+              <div class="faq-answer">
+                <p>Oui, bien sûr. Tous nos cours sont ouverts à tous les niveaux, débutants compris. Pas besoin d'avoir déjà pratiqué un sport de combat&nbsp;: vous progressez à votre rythme, encadré par nos coachs.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Comment réserver mon cours d'essai&nbsp;?</summary>
+              <div class="faq-answer">
+                <p>Le cours d'essai est entièrement gratuit. Il suffit de prendre rendez-vous par <a href="https://wa.me/41774415676?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20un%20cours%20d%27essai%20gratuit." target="_blank" rel="noopener">WhatsApp</a>. Une seule chose&nbsp;: merci d'être présent au rendez-vous, car nos coachs prennent du temps pour vous accueillir.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Que dois-je apporter pour le cours d'essai&nbsp;?</summary>
+              <div class="faq-answer">
+                <p>Une simple tenue de sport suffit. Nous vous prêtons les gants, les bandes et le reste du matériel.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Quel équipement faut-il après l'inscription&nbsp;?</summary>
+              <div class="faq-answer">
+                <p>Vous avez 3 mois après votre inscription pour vous équiper&nbsp;:</p>
+                <ul class="faq-checklist">
+                  <li>un short de Muay Thaï</li>
+                  <li>des bandes</li>
+                  <li>des gants</li>
+                  <li>des protège-tibias</li>
+                  <li>un protège-dents</li>
+                </ul>
+              </div>
+            </details>
           </div>
         </details>
-        <details class="faq-item">
-          <summary>Comment réserver mon cours d'essai&nbsp;?</summary>
-          <div class="faq-answer">
-            <p>Le cours d'essai est entièrement gratuit. Il suffit de prendre rendez-vous par <a href="https://wa.me/41774415676?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20un%20cours%20d%27essai%20gratuit." target="_blank" rel="noopener">WhatsApp</a>. Une seule chose&nbsp;: merci d'être présent au rendez-vous, car nos coachs prennent du temps pour vous accueillir.</p>
+        <details class="faq-item faq-category">
+          <summary><h3>Cours et niveaux</h3></summary>
+          <div class="faq-questions">
+            <details class="faq-item">
+              <summary>Quels jours ont lieu les cours de Muay Thaï&nbsp;?</summary>
+              <div class="faq-answer">
+                <p>Les cours adultes ont lieu le lundi, le mercredi et le jeudi de 18h30 à 20h, le mardi de 20h à 21h et le vendredi de 18h à 19h30 (Muay Thaï et sparring). Les cours Kids ont lieu le mercredi de 13h30 à 14h30 et le vendredi de 17h à 18h.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Dès quel âge les enfants peuvent-ils commencer le Muay Thaï&nbsp;?</summary>
+              <div class="faq-answer">
+                <p>Les cours de Muay Thaï Kids sont ouverts aux enfants dès 6 ans. Ils ont lieu le mercredi de 13h30 à 14h30 et le vendredi de 17h à 18h.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Le cours de self-défense est-il réservé aux femmes&nbsp;?</summary>
+              <div class="faq-answer">
+                <p>Oui, ce cours est 100&nbsp;% femmes. Il a lieu le mercredi de 20h à 21h, avec Mélanie Jacquerez, instructrice de self-défense.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Le sparring et la compétition sont-ils obligatoires&nbsp;?</summary>
+              <div class="faq-answer">
+                <p>Non, ni l'un ni l'autre. Vous choisissez votre façon de pratiquer. Ceux qui le souhaitent peuvent se préparer à la compétition avec un encadrement dédié.</p>
+              </div>
+            </details>
           </div>
         </details>
-        <details class="faq-item">
-          <summary>Que dois-je apporter pour le cours d'essai&nbsp;?</summary>
-          <div class="faq-answer">
-            <p>Une simple tenue de sport suffit. Nous vous prêtons les gants, les bandes et le reste du matériel.</p>
+        <details class="faq-item faq-category">
+          <summary><h3>Tarifs et engagement</h3></summary>
+          <div class="faq-questions">
+            <details class="faq-item">
+              <summary>Combien coûte un abonnement au Prana Gym&nbsp;?</summary>
+              <div class="faq-answer">
+                <p>Pour les adultes, le Pack 2 séances par semaine coûte CHF&nbsp;79 par mois, l'Illimité CHF&nbsp;99 par mois et le Full access CHF&nbsp;140 par mois. Pour les enfants, comptez CHF&nbsp;75 par mois pour un cours par semaine et CHF&nbsp;90 pour deux. Des frais d'inscription uniques de CHF&nbsp;100.- s'ajoutent.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Y a-t-il un engagement&nbsp;?</summary>
+              <div class="faq-answer">
+                <p>L'abonnement se résilie avec un préavis de 3 mois. Une pause est possible selon votre situation&nbsp;: parlez-en simplement avec votre coach. Des frais d'inscription uniques de CHF&nbsp;100.- s'ajoutent au premier abonnement.</p>
+              </div>
+            </details>
           </div>
         </details>
-        <details class="faq-item">
-          <summary>Quel équipement faut-il après l'inscription&nbsp;?</summary>
-          <div class="faq-answer">
-            <p>Vous avez 3 mois après votre inscription pour vous équiper&nbsp;:</p>
-            <ul class="faq-checklist">
-              <li>un short de Muay Thaï</li>
-              <li>des bandes</li>
-              <li>des gants</li>
-              <li>des protège-tibias</li>
-              <li>un protège-dents</li>
-            </ul>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>Y a-t-il un engagement&nbsp;?</summary>
-          <div class="faq-answer">
-            <p>L'abonnement se résilie avec un préavis de 3 mois. Une pause est possible selon votre situation&nbsp;: parlez-en simplement avec votre coach. Des frais d'inscription uniques de CHF&nbsp;100.- s'ajoutent au premier abonnement.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>Le sparring et la compétition sont-ils obligatoires&nbsp;?</summary>
-          <div class="faq-answer">
-            <p>Non, ni l'un ni l'autre. Vous choisissez votre façon de pratiquer. Ceux qui le souhaitent peuvent se préparer à la compétition avec un encadrement dédié.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>Y a-t-il des vestiaires et une douche&nbsp;?</summary>
-          <div class="faq-answer">
-            <p>Oui, la salle dispose de vestiaires séparés pour les hommes et pour les femmes, ainsi que d'une douche commune.</p>
-          </div>
-        </details>
-        <details class="faq-item">
-          <summary>Le cours de self-défense est-il réservé aux femmes&nbsp;?</summary>
-          <div class="faq-answer">
-            <p>Oui, ce cours est 100&nbsp;% femmes. Il a lieu le mercredi de 20h à 21h, avec Mélanie Jacquerez, instructrice de self-défense.</p>
+        <details class="faq-item faq-category">
+          <summary><h3>La salle</h3></summary>
+          <div class="faq-questions">
+            <details class="faq-item">
+              <summary>Quels sont les horaires d'ouverture de la salle&nbsp;?</summary>
+              <div class="faq-answer">
+                <p>La salle est ouverte pendant les cours, selon le planning. Avec l'abonnement Full access, vous y accédez librement tous les jours de 7h à 22h, en dehors des créneaux de cours publics.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Où se trouve la salle et peut-on s'y garer&nbsp;?</summary>
+              <div class="faq-answer">
+                <p>Prana Gym se trouve à la Rue des Champs Lovats 15, 1400 Yverdon-les-Bains. Des places de parc sont disponibles devant la salle.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>Y a-t-il des vestiaires et une douche&nbsp;?</summary>
+              <div class="faq-answer">
+                <p>Oui, la salle dispose de vestiaires séparés pour les hommes et pour les femmes, ainsi que d'une douche commune.</p>
+              </div>
+            </details>
           </div>
         </details>
       </div>
